@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nova Escola: teste da laje</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="Teste de uma cena 3D em 360 graus: uma laje de quebrada ao nascer do sol. A pessoa arrasta para olhar em volta, escreve um apelido e solta uma pipa. Protótipo visual, com som provisório.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#07080c;color:#f4ede4;font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#k{pointer-events:none}
+.ui{position:fixed;left:0;right:0;padding:16px calc(18px + env(safe-area-inset-right)) 16px calc(18px + env(safe-area-inset-left));pointer-events:none}
+.ui>*{pointer-events:auto}
+#top{top:env(safe-area-inset-top);display:flex;justify-content:space-between;align-items:flex-start}
+#hora{font-size:30px;font-weight:700;line-height:1;text-shadow:0 1px 8px #0009}
+#hora small{display:block;font-size:13px;letter-spacing:.14em;font-weight:500;opacity:.85;margin-top:3px}
+button{font:inherit;font-size:17px;font-weight:600;letter-spacing:.04em;color:#f4ede4;background:#0b0c10cc;border:1px solid #f4ede440;border-radius:8px;padding:10px 16px;cursor:pointer}
+button.main{background:#ff4300;border-color:#ff4300;color:#0b0c10}
+#bot{bottom:env(safe-area-inset-bottom);display:flex;flex-direction:column;align-items:center;gap:10px}
+#dica{font-size:15px;text-shadow:0 1px 6px #000;transition:opacity .6s}
+#ficha{display:none;width:min(360px,100%);background:#0b0c10e8;border:1px solid #f4ede430;border-radius:12px;padding:16px;gap:12px;flex-direction:column}
+#ficha input{font:inherit;font-size:19px;background:#15171e;color:#f4ede4;border:1px solid #f4ede430;border-radius:8px;padding:10px 12px;width:100%}
+#cores{display:flex;gap:12px}
+#cores button{width:38px;height:38px;border-radius:50%;padding:0;border:2px solid transparent}
+#cores button[aria-pressed=true]{border-color:#fff}
+#inicio{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;gap:14px;padding:0 24px calc(48px + env(safe-area-inset-bottom));transition:opacity .9s}
+#inicio h1{font-size:clamp(52px,15vw,96px);line-height:.9;font-weight:800;text-transform:uppercase}
+#inicio p{font-size:19px;max-width:340px;line-height:1.35}
+#inicio .tag{font-size:14px;letter-spacing:.2em;color:#ff7a45}
+.hide{display:none!important}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap">
+</head>
+<body>
+<canvas id="c" aria-label="Laje em 360 graus ao nascer do sol. Arraste para olhar em volta."></canvas>
+<canvas id="k"></canvas>
+<div class="ui hide" id="top"><div id="hora">06h<small>A LAJE</small></div><button id="som">Som: ligado</button></div>
+<div class="ui hide" id="bot">
+  <div id="dica">Arraste para olhar em volta. Use dois dedos para aproximar.</div>
+  <button class="main" id="abrir">Soltar minha pipa</button>
+  <form id="ficha">
+    <input id="nome" maxlength="14" placeholder="Seu apelido" autocomplete="off" aria-label="Seu apelido">
+    <div id="cores" role="group" aria-label="Cor da pipa"></div>
+    <button class="main" type="submit">Soltar</button>
+  </form>
+</div>
+<div id="inicio">
+  <div class="tag">TESTE DE QUALIDADE</div>
+  <h1>Nova<br>Escola</h1>
+  <p>A noite ensina. A manhã cobra.</p>
+  <button class="main" id="entrar" disabled>Carregando a laje</button>
+</div>
+<script>
+const $=i=>document.getElementById(i),c=$("c"),k=$("k"),g=k.getContext("2d");
+const gl=c.getContext("webgl2")||c.getContext("webgl");
+const two=typeof WebGL2RenderingContext!=="undefined"&&gl instanceof WebGL2RenderingContext;
+const vs="attribute vec2 p;varying vec2 q;void main(){q=p;gl_Position=vec4(p,0.,1.);}";
+const fs=`precision highp float;varying vec2 q;uniform sampler2D t;uniform vec3 F,R,U;uniform vec2 T;uniform float D,S;
+void main(){vec3 d=normalize(F+R*q.x*T.x+U*q.y*T.y);
+vec2 uv=vec2(.5+atan(d.x,d.y)/6.2831853,.5-asin(clamp(d.z,-1.,1.))/3.1415927);
+vec3 col=texture2D(t,uv).rgb;
+float l=dot(col,vec3(.3,.6,.1));
+vec3 night=mix(vec3(l),col,.6)*vec3(.20,.27,.50)+smoothstep(.55,.9,col.r-col.b*.5)*col*.6;
+float glow=pow(max(dot(d,vec3(.240,.964,.113)),0.),30.);
+col=mix(night,col,smoothstep(0.,1.,D));
+col+=vec3(1.,.5,.2)*glow*.05*D*(1.+.25*sin(S*.7));
+float v=1.-.16*dot(q,q)*.5;
+float gr=fract(sin(dot(gl_FragCoord.xy+S,vec2(12.9898,78.233)))*43758.5453)-.5;
+gl_FragColor=vec4(col*v+gr*.012,1.);}`;
+const pr=gl.createProgram();
+for(const[s,y]of[[vs,gl.VERTEX_SHADER],[fs,gl.FRAGMENT_SHADER]]){const h=gl.createShader(y);gl.shaderSource(h,s);gl.compileShader(h);gl.attachShader(pr,h)}
+gl.linkProgram(pr);gl.useProgram(pr);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const ap=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
+const un=n=>gl.getUniformLocation(pr,n),uF=un("F"),uR=un("R"),uU=un("U"),uT=un("T"),uD=un("D"),uS=un("S");
+
+let ready=false;
+const img=new Image();
+img.onload=()=>{
+  const max=gl.getParameter(gl.MAX_TEXTURE_SIZE);let src=img;
+  if(img.width>max){src=document.createElement("canvas");src.width=max;src.height=max/2;src.getContext("2d").drawImage(img,0,0,max,max/2)}
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,src);
+  for(const[a,b]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,two?gl.REPEAT:gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]])gl.texParameteri(gl.TEXTURE_2D,a,b);
+  ready=true;$("entrar").disabled=false;$("entrar").textContent="Subir na laje";
+};
+img.src="pano.jpg";
+
+let yaw=.1,pitch=.03,zoom=1,vx=0,vy=0,W,H,tanX,tanY,started=0,follow=0,F,R,U;
+function size(){const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;for(const e of[c,k]){e.width=W*d;e.height=H*d}g.setTransform(d,0,0,d,0,0);gl.viewport(0,0,c.width,c.height)}
+addEventListener("resize",size);size();
+
+const pts=new Map();let pinch=0;
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);vx=vy=0;follow=0;pinch=0};
+c.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;
+  const dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;
+  if(pts.size>1){const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)setZoom(zoom*d/pinch);pinch=d;return}
+  const s=2*tanY/H;vx=-dx*s;vy=dy*s;yaw+=vx;pitch+=vy;$("dica").style.opacity=0};
+c.onpointerup=c.onpointercancel=e=>{pts.delete(e.pointerId);pinch=0};
+const setZoom=z=>zoom=Math.min(2.6,Math.max(.85,z));
+c.addEventListener("wheel",e=>{e.preventDefault();setZoom(zoom*Math.exp(-e.deltaY*.001))},{passive:false});
+addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;const m={ArrowLeft:[-.1,0],ArrowRight:[.1,0],ArrowUp:[0,.08],ArrowDown:[0,-.08]}[e.key];if(m){yaw+=m[0];pitch+=m[1]}});
+
+const COL=["#ff4300","#f4ede4","#2f6bd8","#f2b705","#1d8f5a"];
+let cor=COL[0];
+COL.forEach((h,i)=>{const b=document.createElement("button");b.type="button";b.style.background=h;b.setAttribute("aria-pressed",!i);b.setAttribute("aria-label","Cor "+(i+1));
+  b.onclick=()=>{cor=h;[...$("cores").children].forEach(x=>x.setAttribute("aria-pressed",x===b))};$("cores").append(b)});
+const kites=[[-.42,.33,"#2f6bd8","exemplo 1",55],[.36,.46,"#f2b705","exemplo 2",40],[.58,.24,"#1d8f5a","exemplo 3",70],[-.12,.52,"#f4ede4","exemplo 4",48],[2.5,.4,"#ff4300","exemplo 5",50],[-2.2,.3,"#f4ede4","exemplo 6",62]]
+  .map(([y,p,col,n,d],i)=>({y,p,col,n,d,ph:i*1.7}));
+let mine=null;
+
+function basis(){const cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);
+  F=[sy*cp,cy*cp,sp];R=[cy,-sy,0];U=[R[1]*F[2]-R[2]*F[1],R[2]*F[0]-R[0]*F[2],R[0]*F[1]-R[1]*F[0]]}
+function proj(y,p){const d=[Math.sin(y)*Math.cos(p),Math.cos(y)*Math.cos(p),Math.sin(p)],dot=v=>v[0]*d[0]+v[1]*d[1]+v[2]*d[2],z=dot(F);
+  if(z<.2)return null;return[(dot(R)/z/tanX+1)*W/2,(1-dot(U)/z/tanY)*H/2]}
+function kite(o,t,own){
+  let y=o.y+Math.sin(t*.5+o.ph)*.025,p=o.p+Math.sin(t*.8+o.ph*2)*.018;
+  if(own){const a=Math.min(1,(t-o.t0)/6),e=1-Math.pow(1-a,3);y=o.y+Math.sin(t*.6)*.03*e+(1-e)*-.08;p=-.25+(o.p+.25)*e+Math.sin(t*.9)*.02*e;o.cy=y;o.cp=p}
+  const s=proj(y,p);if(!s)return;
+  const r=(own?.05:.028*50/o.d+.004)*H/(2*tanY),[x,yy]=s,tilt=Math.sin(t*1.3+o.ph)*.22+.15;
+  const base=own?[W*.5,H+20]:proj(y-.05,-.04);
+  if(base){g.beginPath();g.moveTo(x,yy);g.quadraticCurveTo((x+base[0])/2+14,(yy+base[1])/2+40,base[0],base[1]);g.strokeStyle="#f4ede455";g.lineWidth=own?1:.6;g.stroke()}
+  g.save();g.translate(x,yy);g.rotate(tilt);
+  g.beginPath();g.moveTo(0,r*1.05);for(let i=1;i<=14;i++)g.lineTo(Math.sin(t*5-i*.7+o.ph)*r*.22*(i/8),r*1.05+i*r*.19);g.strokeStyle=o.col;g.lineWidth=Math.max(1,r*.07);g.stroke();
+  const q=(a,b,cl)=>{g.beginPath();g.moveTo(0,-r);g.lineTo(a,-r*.25);g.lineTo(0,r*1.05);g.closePath();g.fillStyle=cl;g.fill()};
+  q(-r*.8,0,o.col);q(r*.8,0,o.col);g.globalAlpha=.32;q(r*.8,0,"#000");g.globalAlpha=1;
+  g.strokeStyle="#1a1210";g.lineWidth=Math.max(.6,r*.035);g.beginPath();g.moveTo(0,-r);g.lineTo(0,r*1.05);g.moveTo(-r*.8,-r*.25);g.quadraticCurveTo(0,-r*.55,r*.8,-r*.25);g.stroke();
+  g.restore();
+  g.font=(own?"700 17px":"600 13px")+" 'Barlow Condensed',sans-serif";g.textAlign="center";g.shadowColor="#000b";g.shadowBlur=6;g.fillStyle="#f4ede4";g.fillText(o.n,x,yy-r-8);g.shadowBlur=0;
+}
+
+let ac,master;
+function audio(){
+  if(ac)return;ac=new(window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);master.gain.linearRampToValueAtTime(.7,ac.currentTime+3);
+  const n=ac.sampleRate*4,buf=ac.createBuffer(1,n,ac.sampleRate),d=buf.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.02*(Math.random()*2-1))/1.02;d[i]=l*3}
+  const s=ac.createBufferSource();s.buffer=buf;s.loop=true;const f=ac.createBiquadFilter();f.frequency.value=600;const wg=ac.createGain();wg.gain.value=.22;s.connect(f).connect(wg).connect(master);s.start();
+  [110,164.8,220,261.6].forEach((hz,i)=>{const o=ac.createOscillator(),a=ac.createGain(),lf=ac.createOscillator(),lg=ac.createGain();o.type="sine";o.frequency.value=hz;a.gain.value=.035;lf.frequency.value=.06+i*.025;lg.gain.value=.025;lf.connect(lg).connect(a.gain);o.connect(a).connect(master);o.start();lf.start()});
+  setInterval(()=>{if(ac.state!=="running"||Math.random()<.45)return;let t=ac.currentTime;const base=2400+Math.random()*1800,pan=ac.createStereoPanner?ac.createStereoPanner():ac.createGain();if(pan.pan)pan.pan.value=Math.random()*2-1;pan.connect(master);
+    for(let i=0;i<2+Math.random()*4;i++){const o=ac.createOscillator(),a=ac.createGain();o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*1.35,t+.07);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.025,t+.01);a.gain.exponentialRampToValueAtTime(.0005,t+.09);o.connect(a).connect(pan);o.start(t);o.stop(t+.1);t+=.12}},900);
+}
+let mute=false;
+$("som").onclick=()=>{mute=!mute;mute?ac?.suspend():ac?.resume();$("som").textContent="Som: "+(mute?"desligado":"ligado")};
+$("entrar").onclick=()=>{try{audio()}catch(e){}started=performance.now()/1000;const i=$("inicio");i.style.opacity=0;i.style.pointerEvents="none";setTimeout(()=>i.classList.add("hide"),900);$("top").classList.remove("hide");$("bot").classList.remove("hide")};
+$("abrir").onclick=()=>{$("abrir").classList.add("hide");$("ficha").style.display="flex"};
+function soltar(nome){mine={n:nome,col:cor,y:.1,p:.3,ph:0,t0:performance.now()/1000};follow=1;$("ficha").style.display="none";$("abrir").classList.remove("hide");$("abrir").textContent="Fazer outra pipa";$("dica").style.opacity=1;$("dica").textContent="Sua pipa subiu. Arraste para ver o céu."}
+$("ficha").onsubmit=e=>{e.preventDefault();$("nome").blur();soltar($("nome").value.trim()||"você")};
+
+function frame(ms){
+  const t=ms/1000;
+  if(ready){
+    if(!pts.size){yaw+=vx;pitch+=vy;vx*=.92;vy*=.92;if(!started)yaw=.1+Math.sin(t*.09)*.5}
+    if(follow&&mine){yaw+=Math.atan2(Math.sin(.1-yaw),Math.cos(.1-yaw))*.03;pitch+=(.17-pitch)*.03;if(t-mine.t0>5)follow=0}
+    pitch=Math.max(-1.25,Math.min(1.25,pitch));
+    const asp=W/H,base=Math.tan((asp<1?76:64)*Math.PI/360);tanY=base/zoom;tanX=tanY*asp;basis();
+    gl.uniform3fv(uF,F);gl.uniform3fv(uR,R);gl.uniform3fv(uU,U);gl.uniform2f(uT,tanX,tanY);
+    gl.uniform1f(uD,started?Math.min(1,(t-started)/9):.12);gl.uniform1f(uS,t%100);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+    g.clearRect(0,0,W,H);
+    if(started){g.globalAlpha=1;kites.forEach(o=>kite(o,t));if(mine)kite(mine,t,true)}
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.claude?.hot?.snapshot?.(()=>({mine:mine&&{n:mine.n,col:mine.col}}));
+</script>
+</body>
+</html>

@@ -63,7 +63,7 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 .open .stage{bottom:calc(var(--ph) + 8px)}
 .floor{position:absolute;left:-10%;right:-10%;bottom:-2px;height:calc(10*var(--u));background:radial-gradient(50% 100% at 50% 0,rgba(255,110,50,.35),transparent 70%);pointer-events:none}
 .fig{position:relative;width:calc(23*var(--u));height:100%;cursor:pointer;transition:opacity .7s,transform .7s}
-.fig .im{position:absolute;bottom:0;left:50%;width:calc(60*var(--u));height:calc(94*var(--u));transform:translateX(-50%);object-fit:contain;pointer-events:none}
+.fig .im{position:absolute;bottom:0;left:50%;width:calc(44*var(--u));height:calc(80*var(--u));transform:translateX(-50%);object-fit:contain;pointer-events:none}
 .fig .sh{filter:brightness(0) drop-shadow(0 0 2px rgba(255,90,30,.55))}
 .fig .lit{opacity:0;transition:opacity .5s}
 .fig.sel .lit{opacity:1;animation:acende 1.3s ease-out}
@@ -97,6 +97,12 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 .fadeC{animation:fc .6s ease both}
 @keyframes fc{from{opacity:0;transform:translateY(8px)}}
 
+#fichaWrap{position:absolute;inset:0;z-index:40;opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;background:#080606}
+#fichaWrap.on{opacity:1;visibility:visible}
+#fichaFrame{width:100%;height:100%;border:0;display:block}
+.fig .im{animation:bob 5s var(--d,0s) ease-in-out infinite}
+@keyframes bob{50%{transform:translateX(-50%) translateY(-.6%)}}
+.pn+.arq{display:block;margin-top:6px}
 /* ===== FIM DA PARTE 1 ===== */
 #fim{background:#060403;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 9vw}
 #fim .big{font-family:"Libre Caslon Text",serif;font-weight:700;font-size:calc(14*var(--u));margin:calc(3*var(--u)) 0;color:#fbf6ee}
@@ -137,19 +143,17 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
     <div class="sel-b" style="margin-top:7vw"><button class="btn pulse" id="voltar" style="width:auto;padding-left:8vw;padding-right:8vw;background:transparent;color:#fff"><i></i>Escolher outro</button></div>
   </section>
 
+  <div id="fichaWrap"><iframe id="fichaFrame" title="Ficha" src="about:blank"></iframe></div>
   <canvas id="grain" width="140" height="250"></canvas>
   <div class="vig"></div>
 </div>
 
+<script src="dados.js"></script>
 <script>
-/* ===== TEXTOS (rascunho: cada um deve ser confirmado/reescrito com o próprio artista) ===== */
-const ARTISTAS=[
- {id:"torres",nome:"Torres",arq:"O Sábio",hist:"Chega cedo e fala pouco. Enquanto a festa grita, ele escuta a noite inteira e guarda cada detalhe para depois transformar em verso.",inv:["Caderno de rimas","Fone com um lado só","Chave da laje","Moletom velho"]},
- {id:"prince",nome:"PrinceTheRich",arq:"O Criador",hist:"Vê o que ninguém vê. Os olhos brancos são a marca de quem enxerga a rua de outro jeito e já sai da porta com a ideia pronta.",inv:["Lentes brancas","Celular com a batida","Corrente fina","Jaqueta oversized"]},
- {id:"lipeh",nome:"MC Lipeh",arq:"O Anfitrião",hist:"Faz qualquer lugar virar festa. Se a noite esfria, é ele quem puxa o coro, acende a energia e garante que ninguém vá embora cedo.",inv:["Boné de aba reta","Corrente","Microfone emprestado","Isqueiro sem gás"]},
- {id:"lazzaro",nome:"Lazzaro",arq:"O Rebelde",hist:"Não pede licença para entrar. Cresceu ouvindo que não era para ele e transformou cada porta fechada em motivo para escrever mais forte.",inv:["Capuz","Bloco de notas amassado","Fone com fio","Cartão de visita sem nome"]}
-];
-const FRAMES=12, $=id=>document.getElementById(id);
+/* textos e imagens vêm de dados.js (rascunho) */
+const ORDEM=["torres","prince","lipeh","lazzaro"];
+const LISTA=ORDEM.map(k=>ARTISTAS[k]);
+const $=id=>document.getElementById(id);
 
 /* ===== GRÃO DE FILME ===== */
 const gc=$("grain"),gx=gc.getContext("2d"),gd=gx.createImageData(gc.width,gc.height);
@@ -168,52 +172,44 @@ function entrar(){
 }
 
 /* ===== PALCO ===== */
-const imgs={};
-function pre(){ ARTISTAS.forEach(a=>{imgs[a.id]=[];for(let i=0;i<FRAMES;i++){const im=new Image();im.src=`img/${a.id}_${String(i).padStart(2,"0")}.webp`;imgs[a.id].push(im)}}) }
-pre();
 let palcoOk=false,vistos=new Set(),atual=null;
+LISTA.forEach(a=>{const im=new Image();im.src=a.corpo;const r=new Image();r.src=a.retrato});
 function montaPalco(){
   if(palcoOk) return; palcoOk=true;
   const st=$("stage");
-  ARTISTAS.forEach(a=>{
-    const f=document.createElement("div"); f.className="fig"; f.dataset.id=a.id;
-    f.innerHTML=`<div class="cone"></div><div class="pool"></div><img class="im sh" alt=""><img class="im lit" alt="${a.nome}"><i class="dot"></i>`;
+  LISTA.forEach((a,i)=>{
+    const f=document.createElement("div"); f.className="fig"; f.dataset.id=a.id; f.style.setProperty("--d",(i*.9)+"s");
+    f.innerHTML=`<div class="cone"></div><div class="pool"></div><img class="im sh" src="${a.corpo}" alt=""><img class="im lit" src="${a.corpo}" alt="${a.nome}"><i class="dot"></i>`;
     f.onclick=()=>escolhe(a.id); st.appendChild(f); a.el=f;
   });
-  requestAnimationFrame(tick);
-}
-let ultimo=-1;
-function pp(n){const c=FRAMES*2-2;const k=((n%c)+c)%c;return k<FRAMES?k:c-k}
-function tick(t){
-  const n=Math.floor(t/130);
-  if(n!==ultimo){ ultimo=n;
-    ARTISTAS.forEach((a,i)=>{ const k=pp(n+i*3); const s=imgs[a.id][k].src;
-      const sh=a.el.querySelector(".sh"),lit=a.el.querySelector(".lit");
-      if(sh.dataset.k!=k){sh.dataset.k=k;sh.src=s;lit.src=s} });
-  }
-  requestAnimationFrame(tick);
 }
 function escolhe(id){
-  const a=ARTISTAS.find(x=>x.id===id); atual=a; vistos.add(id);
-  document.querySelector("#sel").classList.add("open");
-  ARTISTAS.forEach(x=>{x.el.classList.toggle("sel",x===a); if(vistos.has(x.id)&&x!==a)x.el.classList.add("seen"); });
+  const a=ARTISTAS[id]; atual=a; vistos.add(id);
+  $("sel").classList.add("open");
+  LISTA.forEach(x=>{x.el.classList.toggle("sel",x===a); if(vistos.has(x.id)&&x!==a)x.el.classList.add("seen"); });
   a.el.classList.add("seen");
   $("hint").style.opacity=0;
   $("prog").textContent=`${vistos.size} de 4 conhecidos`;
   const p=$("panel");
-  p.innerHTML=`<div class="fadeC"><div class="pn"><h2>${a.nome}</h2><span class="arq">${a.arq}</span></div>
-   <p class="hist">${a.hist}</p>
-   <div class="sec"><span class="mono">Na mochila desta noite</span><div class="inv">${a.inv.map(i=>`<span>${i}</span>`).join("")}</div></div>
-   <div class="sel-b"><button class="btn" id="ok"><i></i>Selecionar e começar a noite</button></div>
-   <div class="rasc">Textos em rascunho · a confirmar com cada artista</div></div>`;
-  $("ok").onclick=()=>fim(a);
+  p.innerHTML=`<div class="fadeC"><div class="pn"><h2>${a.nome} ${a.sub}</h2></div><span class="arq">${a.arq}</span>
+   <p class="hist">${a.frase}</p>
+   <div class="sel-b"><button class="btn" id="ok"><i></i>Abrir ficha</button></div></div>`;
+  $("ok").onclick=()=>abreFicha(a);
   requestAnimationFrame(()=>{ document.documentElement.style.setProperty("--ph",p.offsetHeight+"px") });
   setTimeout(()=>document.documentElement.style.setProperty("--ph",p.offsetHeight+"px"),120);
   try{localStorage.setItem("ne-vistos",JSON.stringify([...vistos]))}catch(e){}
 }
+function abreFicha(a){
+  const fr=$("fichaFrame"); fr.src=`ficha.html?a=${a.id}&embed=1`; $("fichaWrap").classList.add("on");
+}
+addEventListener("message",e=>{
+  const d=e.data||{}; if(!d.ne) return;
+  if(d.ne==="voltar"){ $("fichaWrap").classList.remove("on"); setTimeout(()=>{$("fichaFrame").src="about:blank"},500) }
+  if(d.ne==="selecionar"){ $("fichaWrap").classList.remove("on"); setTimeout(()=>{$("fichaFrame").src="about:blank"},500); fim(ARTISTAS[d.id]) }
+});
 function fim(a){
   try{localStorage.setItem("ne-personagem",a.id)}catch(e){}
-  $("fimNome").textContent=a.nome; $("sel").classList.add("off"); $("fim").classList.remove("off");
+  $("fimNome").textContent=a.nome+" "+a.sub; $("sel").classList.add("off"); $("fim").classList.remove("off");
 }
 $("voltar").onclick=()=>{ $("fim").classList.add("off"); $("sel").classList.remove("off") };
 addEventListener("resize",()=>{ if(atual) document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px") });

@@ -24,7 +24,7 @@ body{min-height:100vh;color:#efe7dc;font-family:"Special Elite","Courier New",mo
   repeating-linear-gradient(90deg,transparent 0 41px,#fff 41px 42px)}
 .page{position:relative;width:100%;max-width:560px;padding:calc(4*var(--u)) calc(4.5*var(--u)) calc(14*var(--u));z-index:2}
 .mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;font-size:calc(2.5*var(--u));color:#8c7f74}
-.top{display:flex;justify-content:space-between;padding:calc(1*var(--u)) 0 calc(4*var(--u))}
+.top{display:flex;justify-content:space-between;align-items:center;padding:calc(1*var(--u)) 0 calc(4*var(--u))}
 .sec{display:flex;align-items:center;gap:calc(2.5*var(--u));margin:calc(9*var(--u)) 0 calc(4*var(--u))}
 .sec b{font-family:"Anton",sans-serif;font-weight:400;font-size:calc(3.2*var(--u));color:var(--o);letter-spacing:.1em}
 .sec span{font-family:"Anton",sans-serif;font-size:calc(5.6*var(--u));letter-spacing:.08em;text-transform:uppercase;color:#f6efe5}
@@ -68,7 +68,9 @@ body{min-height:100vh;color:#efe7dc;font-family:"Special Elite","Courier New",mo
 .fio.hl{stroke:#ff5a2a;stroke-width:.7}
 .pin{fill:#e8e0d2;stroke:#000;stroke-width:.2}
 .pin.v{fill:var(--r)}
-.corpo{position:absolute;left:28.5%;top:15%;height:81%;z-index:2;filter:drop-shadow(0 1.2vw 1.4vw rgba(0,0,0,.7));animation:resp 4.6s ease-in-out infinite}
+.cw{position:absolute;left:50%;top:15%;height:81%;transform:translateX(-50%);z-index:2}
+.corpo{display:block;height:100%;width:auto;filter:drop-shadow(0 1.2vw 1.4vw rgba(0,0,0,.7));animation:resp 4.6s ease-in-out infinite}
+.vlt{background:none;border:0;color:#bfb2a6;font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;padding:6px 6px 6px 0}
 @keyframes resp{50%{transform:translateY(-.8%)}}
 .piso{position:absolute;left:18%;right:18%;bottom:1.5%;height:7%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,67,0,.35),transparent 70%);z-index:1}
 .card{position:absolute;width:22%;background:var(--paper);padding:1.4% 1.4% 1%;box-shadow:0 .9vw 1.6vw rgba(0,0,0,.65);z-index:2;opacity:0;animation:cai .6s cubic-bezier(.2,.9,.2,1) forwards;text-align:center;transition:box-shadow .3s}
@@ -101,92 +103,73 @@ body{min-height:100vh;color:#efe7dc;font-family:"Special Elite","Courier New",mo
 <body>
 <div class="wall"></div>
 <div class="page">
-  <div class="top mono"><span>Nova Escola · Ficha de aluno</span><span>Estilo em teste</span></div>
-
+  <div class="top mono"><button class="vlt" id="vlt">‹ Voltar</button><span>Nova Escola · Ficha de aluno</span></div>
   <div class="hero">
-    <div class="polaroid">
-      <div class="fita"></div>
-      <img src="ficha/retrato2.webp" alt="PrinceTheRich">
-      <em>prince.</em>
-      <div class="stamp">Matriculado</div>
-    </div>
+    <div class="polaroid"><div class="fita"></div><img id="retrato" alt=""><em id="curto"></em><div class="stamp">Matriculado</div></div>
     <div class="id">
       <div class="k">Aluno</div>
-      <h1 class="nome">Prince<small>The Rich</small></h1>
-      <div class="arq">O Louco</div>
-      <p>Doido por música.</p>
-      <dl class="campos">
-        <div><dt>Turno</dt><dd>Noite</dd></div>
-        <div><dt>Marca</dt><dd>Olhos brancos</dd></div>
-      </dl>
+      <h1 class="nome" id="nome"></h1>
+      <div class="arq" id="arq"></div>
+      <p id="frase"></p>
+      <dl class="campos"><div><dt>Turno</dt><dd id="turno"></dd></div><div><dt>Marca</dt><dd id="marca"></dd></div></dl>
     </div>
   </div>
-
   <div class="sec"><b>01</b><span>Notas da Nova Escola</span><i></i></div>
   <div id="notas"></div>
-
   <div class="sec"><b>02</b><span>Em campo</span><i></i></div>
-  <div class="quadro" id="quadro">
-    <div class="piso"></div>
-    <img class="corpo" src="ficha/corpo2.webp" alt="">
-    <svg viewBox="0 0 100 128" id="fios"></svg>
-  </div>
-
+  <div class="quadro" id="quadro"><div class="piso"></div><div class="cw" id="cw"><img class="corpo" id="corpo" alt=""></div><svg viewBox="0 0 100 128" id="fios"></svg></div>
   <div class="sec"><b>03</b><span>Inventário</span><i></i></div>
   <div class="inv" id="inv"></div>
   <div class="info" id="info"><h4>Toque num item</h4><p>Tudo o que ele leva pela noite.</p></div>
-
   <div class="sec"><b>04</b><span>História</span><i></i></div>
-  <p class="hist">Vive a música como quem vive um filme. Transforma o próprio guarda-roupa em obra, pinta a jaqueta à mão e leva o caos para dentro da batida. Se a ideia é doida, é por aqui que ela começa.</p>
-
-  <button class="btn"><i></i>Selecionar e começar a noite</button>
+  <p class="hist" id="hist"></p>
+  <button class="btn" id="ok"><i></i>Selecionar e começar a noite</button>
   <div class="rasc mono">Textos, notas e objetos em rascunho · a confirmar com o artista</div>
 </div>
 <canvas id="grain" width="140" height="250"></canvas><div class="vig"></div>
 
+<script src="dados.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const NOTAS=[["Rima",8],["Presença",9],["Estilo",10],["Visão",8],["Rua",9]];
-$("notas").innerHTML=NOTAS.map(([n,v])=>`<div class="nota${v==10?' top':''}"><label>${n}</label><div class="pips">${Array.from({length:10},(_,i)=>`<i class="${i<v?'on':''}" style="--i:${i}"></i>`).join("")}</div><b>${v}</b></div>`).join("");
-
-const ITENS=[
- {id:"fone",nome:"Fone grande",desc:"Nunca sai do pescoço. A batida vem primeiro."},
- {id:"corrente",nome:"Corrente fina",desc:"Prata fina, sempre à mostra."},
- {id:"jaqueta",nome:"Jaqueta customizada",desc:"Pintada e costurada por ele. Cada remendo é uma história."},
- {id:"isqueiro",nome:"Isqueiro",desc:"Faísca de ideia."},
- {id:"maco",nome:"Maço de cigarro",desc:"Companhia das madrugadas."},
- {id:"tinta",nome:"Pincel e tinta",desc:"Customiza tudo o que veste."},
- {id:"maca",nome:"Maçã vermelha",desc:"Uma mordida, outra ideia."},
- {id:"aneis",nome:"Anéis de prata",desc:"Prata nos dedos, sempre."}
-];
-const LIGADOS=[
- ["fone","c1","fone",47.4,41],["isqueiro","c2","isqueiro",44.4,49.2],["jaqueta","c3","jaqueta",37.1,60],
- ["corrente","c4","corrente",49.6,46.2],["aneis","c5","anéis",66.8,49.2],["maco","c6","maço",60.8,66]
-];
-const q=$("quadro"),svg=$("fios");
-let fios="";
-LIGADOS.forEach(([id,c,lab,px,py],k)=>{
-  const it=ITENS.find(x=>x.id===id);
-  q.insertAdjacentHTML("beforeend",`<div class="card ${c}" data-id="${id}"><div class="im"><img src="ficha/${id}.webp" alt="${it.nome}"></div><em>${lab}</em></div>`);
-  const esq=k<3, ys=[22,53,84][k%3], x0=esq?24:76;
-  const cx=(x0+px)/2, cy=(ys+py)/2+4;
-  fios+=`<path class="fio" data-id="${id}" style="animation-delay:${1+k*.15}s" d="M${x0} ${ys} Q${cx} ${cy} ${px} ${py}"/><circle class="pin v" cx="${x0}" cy="${ys}" r=".95"/><circle class="pin" cx="${px}" cy="${py}" r=".8"/>`;
+const P=new URLSearchParams(location.search), EMB=P.get("embed")==="1";
+const A=ARTISTAS[P.get("a")]||ARTISTAS.prince;
+document.title="Nova Escola · "+A.nome+" "+A.sub;
+$("retrato").src=A.retrato; $("retrato").alt=A.nome; $("curto").textContent=A.curto;
+$("nome").innerHTML=A.nome+"<small>"+A.sub+"</small>";
+$("arq").textContent=A.arq; $("frase").textContent=A.frase; $("turno").textContent=A.turno; $("marca").textContent=A.marca; $("hist").textContent=A.hist;
+$("notas").innerHTML=A.notas.map(([n,v])=>`<div class="nota${v==10?' top':''}"><label>${n}</label><div class="pips">${Array.from({length:10},(_,i)=>`<i class="${i<v?'on':''}" style="--i:${i}"></i>`).join("")}</div><b>${v}</b></div>`).join("");
+const q=$("quadro"),svg=$("fios"),corpo=$("corpo");
+A.lig.forEach(([id,lab],k)=>{
+  const it=A.itens.find(x=>x.id===id);
+  q.insertAdjacentHTML("beforeend",`<div class="card c${k+1}" data-id="${id}"><div class="im"><img src="${it.f}" alt="${it.nome}"></div><em>${lab}</em></div>`);
 });
-svg.innerHTML=fios;
-
+function fios(){
+  const qr=q.getBoundingClientRect(), cr=corpo.getBoundingClientRect(); if(!cr.width) return;
+  let h="";
+  A.lig.forEach(([id,lab,fx,fy],k)=>{
+    const px=((cr.left-qr.left)+fx*cr.width)/qr.width*100, py=((cr.top-qr.top)+fy*cr.height)/qr.height*128;
+    const esq=k<3, ys=[22,53,84][k%3], x0=esq?24:76, cx=(x0+px)/2, cy=(ys+py)/2+4;
+    h+=`<path class="fio" data-id="${id}" style="animation-delay:${1+k*.15}s" d="M${x0} ${ys} Q${cx} ${cy} ${px} ${py}"/><circle class="pin v" cx="${x0}" cy="${ys}" r=".95"/><circle class="pin" cx="${px}" cy="${py}" r=".8"/>`;
+  });
+  svg.innerHTML=h;
+}
+if(corpo.complete&&corpo.naturalWidth) fios(); corpo.onload=fios; corpo.src=A.corpo;
+addEventListener("resize",fios);
 const inv=$("inv");
-ITENS.forEach((it,i)=>{
+A.itens.forEach((it,i)=>{
   const b=document.createElement("button");b.className="slot";b.dataset.n=String(i+1).padStart(2,"0");b.dataset.id=it.id;
-  b.innerHTML=`<img src="ficha/${it.id}.webp" alt="${it.nome}">`;
-  b.onclick=()=>pick(it.id);inv.appendChild(b);
+  b.innerHTML=`<img src="${it.f}" alt="${it.nome}">`;b.onclick=()=>pick(it.id);inv.appendChild(b);
 });
 function pick(id){
-  const it=ITENS.find(x=>x.id===id);
+  const it=A.itens.find(x=>x.id===id);
   document.querySelectorAll(".slot").forEach(s=>s.classList.toggle("on",s.dataset.id===id));
   document.querySelectorAll(".card").forEach(s=>s.classList.toggle("hl",s.dataset.id===id));
   document.querySelectorAll(".fio").forEach(s=>s.classList.toggle("hl",s.dataset.id===id));
   $("info").innerHTML=`<h4>${it.nome}</h4><p>${it.desc}</p>`;
 }
+$("ok").onclick=()=>{ if(EMB) parent.postMessage({ne:"selecionar",id:A.id},"*"); };
+$("vlt").onclick=()=>{ if(EMB) parent.postMessage({ne:"voltar"},"*"); else history.back(); };
+if(!EMB) $("vlt").style.visibility="hidden";
 const gc=$("grain"),gx=gc.getContext("2d"),gd=gx.createImageData(gc.width,gc.height);
 setInterval(()=>{const d=gd.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(gd,0,0)},100);
 </script>

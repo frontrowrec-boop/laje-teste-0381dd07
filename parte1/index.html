@@ -69,8 +69,8 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 .stage{position:absolute;left:0;right:0;bottom:calc((100dvh - 94*var(--u))/2);height:calc(94*var(--u));display:flex;justify-content:center;transition:bottom .9s cubic-bezier(.6,0,.2,1)}
 .open .stage{bottom:calc(var(--ph) + 8px)}
 .floor{position:absolute;left:-10%;right:-10%;bottom:-2px;height:calc(10*var(--u));background:radial-gradient(50% 100% at 50% 0,rgba(255,110,50,.35),transparent 70%);pointer-events:none}
-.fig{position:relative;width:calc(23*var(--u));height:100%;cursor:pointer;transition:opacity .7s,transform .7s}
-.fig .im{position:absolute;bottom:0;left:50%;width:calc(44*var(--u));height:calc(80*var(--u));transform:translateX(-50%);object-fit:contain;pointer-events:none}
+.fig{position:relative;width:calc(19*var(--u));height:100%;cursor:pointer;transition:opacity .7s,transform .7s}
+.fig .im{position:absolute;bottom:0;left:50%;width:calc(38*var(--u));height:calc(70*var(--u));transform:translateX(-50%);object-fit:contain;pointer-events:none}
 .fig .sh{filter:brightness(0) drop-shadow(0 0 2px rgba(255,90,30,.55))}
 .fig .lit{opacity:0;transition:opacity .5s}
 .fig.sel .lit{opacity:1;animation:acende 1.3s ease-out}
@@ -110,10 +110,22 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 .fig .im{animation:bob 5s var(--d,0s) ease-in-out infinite}
 @keyframes bob{50%{transform:translateX(-50%) translateY(-.6%)}}
 .pn+.arq{display:block;margin-top:6px}
-/* ===== FIM DA PARTE 1 ===== */
-#fim{background:#060403;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 9vw}
-#fim .big{font-family:"Libre Caslon Text",serif;font-weight:700;font-size:calc(14*var(--u));margin:calc(3*var(--u)) 0;color:#fbf6ee}
-#fim p{font-family:"Libre Caslon Text",serif;font-style:italic;color:#a89c90;font-size:calc(4.2*var(--u));line-height:1.5}
+
+#fim{background:#060403;overflow:auto}
+.nt{max-width:560px;margin:0 auto;padding:calc(10*var(--u)) calc(6*var(--u)) calc(14*var(--u));text-align:center}
+#fim .big{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:max(34px,calc(15*var(--u)));margin:calc(2*var(--u)) 0 calc(2*var(--u));color:#fbf6ee;line-height:1}
+#fim .arq{display:inline-block}
+.fase{display:flex;align-items:center;gap:calc(4*var(--u));width:100%;text-align:left;background:rgba(255,255,255,.03);border:1px solid #33271f;border-left:4px solid var(--o);color:#f2ece4;padding:calc(3.4*var(--u)) calc(4*var(--u));margin-bottom:calc(2.6*var(--u));cursor:pointer;font:inherit}
+.fase .h{font-family:"Anton",sans-serif;font-size:max(24px,calc(8*var(--u)));color:var(--o);min-width:calc(17*var(--u))}
+.fase b{display:block;font-family:"Anton",sans-serif;font-weight:400;font-size:max(17px,calc(5*var(--u)));letter-spacing:.06em;text-transform:uppercase}
+.fase small{display:block;font:400 max(12px,calc(3.2*var(--u)))/1.3 "Special Elite",monospace;color:#a89c90;margin-top:3px}
+.fase.bloq{opacity:.45;border-left-color:#4a3a32}
+.fase.bloq .h{color:#7d7167}
+.fase.go2{background:rgba(255,67,0,.1)}
+.aviso{min-height:calc(14*var(--u));margin-top:calc(2*var(--u));font:400 max(13px,calc(3.6*var(--u)))/1.4 "Special Elite",monospace;color:#e7ddd0}
+.trocar{margin-top:calc(5*var(--u));background:none;border:0;color:#9d8f84;font:400 max(12px,calc(3.2*var(--u))) "Special Elite",monospace;letter-spacing:.08em;padding:12px}
+@keyframes tremer{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.tr{animation:tremer .3s}
 </style>
 </head>
 <body>
@@ -141,17 +153,22 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 
   <section class="scr off" id="sel">
     <div class="wall"></div>
-    <div class="hint" id="hint"><b>Quatro vultos esperam no escuro.</b><span class="mono">Toque em um para acender a luz</span></div>
+    <div class="hint" id="hint"><b>Cinco vultos esperam no escuro.</b><span class="mono">Toque em um para acender a luz</span></div>
     <div class="prog mono" id="prog"></div>
     <div class="stage" id="stage"><div class="floor"></div></div>
     <div class="panel" id="panel"></div>
   </section>
 
   <section class="scr off" id="fim">
-    <span class="mono">Parte 1 · escolha</span>
-    <div class="big" id="fimNome"></div>
-    <p>A noite começa às 23h.<br>A próxima parte ainda está sendo construída.</p>
-    <div class="sel-b" style="margin-top:7vw"><button class="btn pulse" id="voltar" style="width:auto;padding-left:8vw;padding-right:8vw;background:transparent;color:#fff"><i></i>Escolher outro</button></div>
+    <div class="nt">
+      <span class="mono">Você é</span>
+      <div class="big" id="fimNome"></div>
+      <div class="arq" id="fimArq"></div>
+      <div class="mono" style="margin:calc(6*var(--u)) 0 calc(2.5*var(--u))">A noite · toque numa hora</div>
+      <div id="fases"></div>
+      <div class="aviso" id="aviso"></div>
+      <button class="trocar" id="voltar">‹ Escolher outro personagem</button>
+    </div>
   </section>
 
   <div id="fichaWrap"><iframe id="fichaFrame" title="Ficha" src="about:blank"></iframe></div>
@@ -162,7 +179,7 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 <script src="dados.js"></script>
 <script>
 /* textos e imagens vêm de dados.js (rascunho) */
-const ORDEM=["torres","prince","lipeh","lazzaro"];
+const ORDEM=["torres","prince","mosca","lipeh","lazzaro"];
 const LISTA=ORDEM.map(k=>ARTISTAS[k]);
 const $=id=>document.getElementById(id);
 
@@ -220,7 +237,7 @@ function escolhe(id){
   LISTA.forEach(x=>{x.el.classList.toggle("sel",x===a); if(vistos.has(x.id)&&x!==a)x.el.classList.add("seen"); });
   a.el.classList.add("seen");
   $("hint").style.opacity=0;
-  $("prog").textContent=`${vistos.size} de 4 conhecidos`;
+  $("prog").textContent=`${vistos.size} de 5 conhecidos`;
   const p=$("panel");
   p.innerHTML=`<div class="fadeC"><div class="pn"><h2>${(a.nome+" "+a.sub).trim()}</h2></div><span class="arq">${a.arq}</span>
    <p class="hist">${a.frase}</p>
@@ -238,11 +255,31 @@ addEventListener("message",e=>{
   if(d.ne==="voltar"){ $("fichaWrap").classList.remove("on"); setTimeout(()=>{$("fichaFrame").src="about:blank"},500) }
   if(d.ne==="selecionar"){ $("fichaWrap").classList.remove("on"); setTimeout(()=>{$("fichaFrame").src="about:blank"},500); fim(ARTISTAS[d.id]) }
 });
+const FASES=[
+ {id:"rockstar",h:"23h",n:"O porão",f:"Rockstar",pronta:true,arq:"porao.html"},
+ {id:"festa",h:"01h",n:"A festa",f:"Festa Privada",pronta:false},
+ {id:"sombras",h:"03h",n:"O beco",f:"Sombras",pronta:false},
+ {id:"consequencias",h:"06h",n:"A laje",f:"Consequências do Trap",pronta:false}];
 function fim(a){
   try{localStorage.setItem("ne-personagem",a.id)}catch(e){}
-  $("fimNome").textContent=(a.nome+" "+a.sub).trim(); $("sel").classList.add("off"); $("fim").classList.remove("off");
+  $("fimNome").textContent=(a.nome+" "+a.sub).trim(); $("fimArq").className="arq"; $("fimArq").textContent=a.arq;
+  $("aviso").textContent="";
+  $("fases").innerHTML="";
+  FASES.forEach(f=>{
+    const nela=a.faixas.includes(f.id);
+    const b=document.createElement("button");b.className="fase"+(nela?" go2":" bloq");
+    b.innerHTML=`<span class="h">${f.h}</span><span><b>${f.n}</b><small>${f.f}${nela?(f.pronta?" · jogar agora":" · em construção"):" · você não está nesta faixa"}</small></span>`;
+    b.onclick=()=>{
+      if(!nela){ $("aviso").textContent=`${a.nome} não está em ${f.f}. Escolha outro personagem para jogar esta hora, ou jogue as horas da sua faixa.`; b.classList.remove("tr");void b.offsetWidth;b.classList.add("tr"); return }
+      if(!f.pronta){ $("aviso").textContent=`${f.n} ainda está sendo construído.`; return }
+      location.href=f.arq+"?a="+a.id;
+    };
+    $("fases").appendChild(b);
+  });
+  $("sel").classList.add("off"); $("fim").classList.remove("off");
 }
 $("voltar").onclick=()=>{ $("fim").classList.add("off"); $("sel").classList.remove("off") };
+if(new URLSearchParams(location.search).get("noite")){ const a=ARTISTAS[new URLSearchParams(location.search).get("noite")]; if(a){ $("intro").classList.add("off"); $("skip").style.display="none"; introOk=true; montaPalco(); fim(a) } }
 addEventListener("resize",()=>{ if(atual) document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px") });
 </script>
 </body>

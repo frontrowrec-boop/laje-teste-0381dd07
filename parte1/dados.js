@@ -1,6 +1,6 @@
 /* Textos, notas e objetos = RASCUNHO. A confirmar com cada artista. */
 const ARTISTAS={
-prince:{id:"prince",nome:"Prince",sub:"The Rich",curto:"prince.",arq:"O Louco",frase:"Doido por música.",turno:"Noite",marca:"Olhos brancos",
+prince:{faixas:["rockstar","sombras","consequencias"],id:"prince",nome:"Prince",sub:"The Rich",curto:"prince.",arq:"O Louco",frase:"Doido por música.",turno:"Noite",marca:"Olhos brancos",
  corpo:"ficha/corpo2.webp",retrato:"ficha/retrato2.webp",
  notas:[["Rima",8],["Presença",9],["Estilo",10],["Visão",8],["Rua",9]],
  hist:"Vive a música como quem vive um filme. Transforma o próprio guarda-roupa em obra, pinta a jaqueta à mão e leva o caos para dentro da batida. Se a ideia é doida, é por aqui que ela começa.",
@@ -14,7 +14,7 @@ prince:{id:"prince",nome:"Prince",sub:"The Rich",curto:"prince.",arq:"O Louco",f
   {id:"maca",f:"ficha/maca.webp",nome:"Maçã vermelha",desc:"Uma mordida, outra ideia."},
   {id:"aneis",f:"ficha/aneis.webp",nome:"Anéis de prata",desc:"Prata nos dedos, sempre."}],
  lig:[["fone","fone",.44,.21],["isqueiro","isqueiro",.37,.29],["jaqueta","jaqueta",.20,.39],["corrente","corrente",.49,.26],["aneis","anéis",.89,.29],["maco","maço",.75,.45]]},
-torres:{id:"torres",nome:"Torres",sub:"",curto:"torres.",arq:"O Menino Rei",frase:"Fez da igreja da rua uma catedral.",turno:"Madrugada",marca:"Coroa no peito",
+torres:{faixas:["rockstar","festa","sombras"],id:"torres",nome:"Torres",sub:"",curto:"torres.",arq:"O Menino Rei",frase:"Fez da igreja da rua uma catedral.",turno:"Madrugada",marca:"Coroa no peito",
  corpo:"ficha/torres_corpo.webp",retrato:"ficha/torres_retrato.webp",
  notas:[["Rima",10],["Presença",8],["Estilo",8],["Visão",9],["Rua",9]],
  hist:"Comunicativo e extrovertido, rei por dentro e por fora. Cresceu na frente de uma igreja e decidiu que a rua também podia ter a sua catedral. Escreve de madrugada e entra no palco como quem já nasceu com a coroa.",
@@ -28,7 +28,7 @@ torres:{id:"torres",nome:"Torres",sub:"",curto:"torres.",arq:"O Menino Rei",fras
   {id:"microfone",f:"ficha/torres_microfone.webp",nome:"Microfone",desc:"O cetro do reinado."},
   {id:"vela",f:"ficha/torres_vela.webp",nome:"Vela acesa",desc:"Luz de igreja. A calma antes do show."}],
  lig:[["colar","colar",.56,.30],["moletom","moletom",.20,.45],["caderno","caderno",.27,.57],["coroa","coroa",.75,.31],["relogio","relógio",.88,.58],["tenis","tênis",.84,.92]]},
-lipeh:{id:"lipeh",nome:"MC",sub:"Lipeh",curto:"o L.",arq:"O Cara da Vibe",frase:"É o L que traz a vibe.",turno:"Noite",marca:"Braço pro alto",
+lipeh:{faixas:["rockstar","festa","consequencias"],id:"lipeh",nome:"MC",sub:"Lipeh",curto:"o L.",arq:"O Cara da Vibe",frase:"É o L que traz a vibe.",turno:"Noite",marca:"Braço pro alto",
  corpo:"ficha/lipeh_corpo.webp",retrato:"ficha/lipeh_retrato.webp",
  notas:[["Rima",8],["Presença",10],["Estilo",9],["Visão",9],["Rua",8]],
  hist:"Quando ele chega, o lugar muda de clima. Levanta o braço, puxa o coro e transforma qualquer cantinho em festa. Se a noite esfria, é o L que traz a vibe de volta.",
@@ -42,7 +42,7 @@ lipeh:{id:"lipeh",nome:"MC",sub:"Lipeh",curto:"o L.",arq:"O Cara da Vibe",frase:
   {id:"pulseira",f:"ficha/lipeh_pulseira.webp",nome:"Pulseira de balada",desc:"A da última festa. Fica no braço como troféu."},
   {id:"caixa",f:"ficha/lipeh_caixa.webp",nome:"Caixinha de som",desc:"Onde ele está, tem música."}],
  lig:[["bone","boné",.57,.08],["moletom","moletom",.28,.38],["pochete","pochete",.40,.58],["oculos","óculos",.65,.135],["corrente","corrente",.50,.235],["relogio","relógio",.93,.52]]},
-lazzaro:{id:"lazzaro",nome:"Lazzaro",sub:"",curto:"lz.",arq:"O Malandro Rebelde",frase:"Zona Ouro de SP.",turno:"Madrugada",marca:"Óculos vermelhos",
+lazzaro:{faixas:["festa","sombras","consequencias"],id:"lazzaro",nome:"Lazzaro",sub:"",curto:"lz.",arq:"O Malandro Rebelde",frase:"Zona Ouro de SP.",turno:"Madrugada",marca:"Óculos vermelhos",
  corpo:"ficha/lazzaro_corpo.webp",retrato:"ficha/lazzaro_retrato.webp",
  notas:[["Rima",9],["Presença",8],["Estilo",9],["Visão",8],["Rua",10]],
  hist:"Não pede licença: entra. Sempre um passo à frente, de óculos escuros e a mente sempre acesa, carrega a Zona Oeste no peito. Para ele, regra é só um convite pra quebrar com estilo.",
@@ -55,7 +55,21 @@ lazzaro:{id:"lazzaro",nome:"Lazzaro",sub:"",curto:"lz.",arq:"O Malandro Rebelde"
   {id:"moeda",f:"ficha/lazzaro_moeda.webp",nome:"Moeda dourada",desc:"Cara ou coroa? Ele já virou o jogo."},
   {id:"baralho",f:"ficha/lazzaro_baralho.webp",nome:"Baralho e coringa",desc:"Sempre tem uma carta na manga."},
   {id:"spray",f:"ficha/lazzaro_spray.webp",nome:"Spray amarelo",desc:"Assina o muro antes de assinar o contrato."}],
- lig:[["oculos","óculos",.45,.105],["dichavador","dichavador",.20,.50],["moeda","moeda",.27,.58],["baseado","baseado",.68,.30],["corrente","corrente",.60,.25],["bone","boné",.90,.70]]}
+ lig:[["oculos","óculos",.45,.105],["dichavador","dichavador",.20,.50],["moeda","moeda",.27,.58],["baseado","baseado",.68,.30],["corrente","corrente",.60,.25],["bone","boné",.90,.70]]},
+mosca:{faixas:["rockstar","festa","sombras","consequencias"],id:"mosca",nome:"m0sca",sub:"Produtor",curto:"m0.",arq:"O Arquiteto do Som",frase:"Fez a batida de tudo.",turno:"Madrugada",marca:"Fone no pescoço",
+ corpo:"ficha/mosca_corpo.webp",retrato:"ficha/mosca_retrato.webp",
+ notas:[["Beat",10],["Mix",9],["Ouvido",10],["Visão",9],["Rua",8]],
+ hist:"Zona Oeste, fone no pescoço e a cabeça sempre numa batida. Produziu a mixtape inteira e prefere o estúdio ao palco: primeiro vem o som, depois o nome. Quando a cabeça cansa, pega o skate e deixa a ideia chegar sozinha.",
+ itens:[
+  {id:"fone",f:"ficha/mosca_fone.webp",nome:"Fone de estúdio",desc:"No pescoço o dia todo. É onde a mixtape nasceu."},
+  {id:"notebook",f:"ficha/mosca_notebook.webp",nome:"Notebook",desc:"Cada faixa começou aqui, numa sessão aberta."},
+  {id:"controlador",f:"ficha/mosca_controlador.webp",nome:"Controlador de pads",desc:"Onde a batida ganha mão."},
+  {id:"monitor",f:"ficha/mosca_monitor.webp",nome:"Monitor de áudio",desc:"Se soa bem aqui, soa bem em qualquer lugar."},
+  {id:"skate",f:"ficha/mosca_skate.webp",nome:"Skate",desc:"Pra limpar a cabeça entre um beat e outro."},
+  {id:"guitarra",f:"ficha/mosca_guitarra.webp",nome:"Guitarra",desc:"A cordinha escondida em meio ao trap."},
+  {id:"bone",f:"ficha/mosca_bone.webp",nome:"Boné desbotado",desc:"Já viu mais madrugadas que muita gente."},
+  {id:"caderno",f:"ficha/mosca_caderno.webp",nome:"Caderno de beats",desc:"Ideias de batida que ainda não viraram nada. Ainda."}],
+ lig:[["bone","boné",.50,.04],["guitarra","guitarra",.13,.20],["skate","skate",.36,.94],["fone","fone",.55,.215],["notebook","notebook",.80,.40],["controlador","pads",.92,.58]]}
 };
 
 /* versão das imagens (evita cache antigo) */

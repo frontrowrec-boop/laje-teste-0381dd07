@@ -56,10 +56,10 @@ lazzaro:{faixas:["festa","sombras","consequencias"],id:"lazzaro",nome:"Lazzaro",
   {id:"baralho",f:"ficha/lazzaro_baralho.webp",nome:"Baralho e coringa",desc:"Sempre tem uma carta na manga."},
   {id:"spray",f:"ficha/lazzaro_spray.webp",nome:"Spray amarelo",desc:"Assina o muro antes de assinar o contrato."}],
  lig:[["oculos","óculos",.45,.105],["dichavador","dichavador",.20,.50],["moeda","moeda",.27,.58],["baseado","baseado",.68,.30],["corrente","corrente",.60,.25],["bone","boné",.90,.70]]},
-mosca:{faixas:["rockstar","festa","sombras","consequencias"],id:"mosca",nome:"m0sca",sub:"Produtor",curto:"m0.",arq:"O Arquiteto do Som",frase:"Fez a batida de tudo.",turno:"Madrugada",marca:"Fone no pescoço",
+mosca:{faixas:["rockstar","festa","sombras","consequencias"],id:"mosca",nome:"m0sca",sub:"Produtor",curto:"m0.",arq:"O Arquiteto do Som",frase:"Fez a batida de tudo.",turno:"Madrugada",marca:"Braços fechados em tinta",
  corpo:"ficha/mosca_corpo.webp",retrato:"ficha/mosca_retrato.webp",
  notas:[["Beat",10],["Mix",9],["Ouvido",10],["Visão",9],["Rua",8]],
- hist:"Zona Oeste, fone no pescoço e a cabeça sempre numa batida. Produziu a mixtape inteira e prefere o estúdio ao palco: primeiro vem o som, depois o nome. Quando a cabeça cansa, pega o skate e deixa a ideia chegar sozinha.",
+ hist:"Zona Oeste, boné baixo e a cabeça sempre numa batida. Produziu a mixtape inteira e prefere o estúdio ao palco: primeiro vem o som, depois o nome. Quando a cabeça cansa, pega o skate e deixa a ideia chegar sozinha.",
  itens:[
   {id:"fone",f:"ficha/mosca_fone.webp",nome:"Fone de estúdio",desc:"No pescoço o dia todo. É onde a mixtape nasceu."},
   {id:"notebook",f:"ficha/mosca_notebook.webp",nome:"Notebook",desc:"Cada faixa começou aqui, numa sessão aberta."},
@@ -69,7 +69,7 @@ mosca:{faixas:["rockstar","festa","sombras","consequencias"],id:"mosca",nome:"m0
   {id:"guitarra",f:"ficha/mosca_guitarra.webp",nome:"Guitarra",desc:"A cordinha escondida em meio ao trap."},
   {id:"bone",f:"ficha/mosca_bone.webp",nome:"Boné desbotado",desc:"Já viu mais madrugadas que muita gente."},
   {id:"caderno",f:"ficha/mosca_caderno.webp",nome:"Caderno de beats",desc:"Ideias de batida que ainda não viraram nada. Ainda."}],
- lig:[["bone","boné",.50,.04],["guitarra","guitarra",.13,.20],["skate","skate",.36,.94],["fone","fone",.55,.215],["notebook","notebook",.80,.40],["controlador","pads",.92,.58]]}
+ lig:[["bone","boné",.52,.05],["guitarra","guitarra",.10,.38],["skate","skate",.20,.95],["fone","fone",.50,.19],["notebook","notebook",.58,.32],["controlador","pads",.84,.55]]}
 };
 
 /* versão das imagens (evita cache antigo) */

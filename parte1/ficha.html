@@ -4,121 +4,191 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#050505">
+<meta name="theme-color" content="#080606">
 <title>Nova Escola · Ficha de teste</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Libre+Caslon+Text:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Permanent+Marker&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&family=Permanent+Marker&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-:root{--o:#ff4300;--u:min(1vw,5.6px)}
+:root{--o:#ff4300;--r:#d1141c;--paper:#d9d2c3;--u:min(1vw,5.6px)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{min-height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
-body{display:flex;justify-content:center}
-.page{width:100%;max-width:560px;padding:calc(4*var(--u)) calc(3.5*var(--u)) calc(10*var(--u));overflow:hidden}
-.mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;font-size:calc(2.5*var(--u))}
-.top{display:flex;justify-content:space-between;align-items:center;color:#8c7f74;padding:0 calc(1*var(--u)) calc(3*var(--u))}
+html{background:#080606}
+body{min-height:100vh;color:#efe7dc;font-family:"Special Elite","Courier New",monospace;display:flex;justify-content:center;position:relative;overflow-x:hidden;
+  background:
+   radial-gradient(90% 40% at 50% 0,rgba(209,20,28,.22),transparent 70%),
+   radial-gradient(70% 30% at 100% 55%,rgba(255,67,0,.08),transparent 70%),
+   radial-gradient(70% 30% at 0 80%,rgba(209,20,28,.1),transparent 70%),#080606}
+#grain{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;opacity:.07;mix-blend-mode:screen;z-index:60}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:59;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.7))}
+.wall{position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:
+  repeating-linear-gradient(0deg,transparent 0 17px,#fff 17px 18px),
+  repeating-linear-gradient(90deg,transparent 0 41px,#fff 41px 42px)}
+.page{position:relative;width:100%;max-width:560px;padding:calc(4*var(--u)) calc(4.5*var(--u)) calc(14*var(--u));z-index:2}
+.mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;font-size:calc(2.5*var(--u));color:#8c7f74}
+.top{display:flex;justify-content:space-between;padding:calc(1*var(--u)) 0 calc(4*var(--u))}
+.sec{display:flex;align-items:center;gap:calc(2.5*var(--u));margin:calc(9*var(--u)) 0 calc(4*var(--u))}
+.sec b{font-family:"Anton",sans-serif;font-weight:400;font-size:calc(3.2*var(--u));color:var(--o);letter-spacing:.1em}
+.sec span{font-family:"Anton",sans-serif;font-size:calc(5.6*var(--u));letter-spacing:.08em;text-transform:uppercase;color:#f6efe5}
+.sec i{flex:1;height:1px;background:linear-gradient(90deg,#4a3a32,transparent)}
 
-/* cartão: parede de concreto com cantos de tijolo */
-.card{position:relative;padding:calc(4.5*var(--u));border-radius:calc(2*var(--u));background:
-  radial-gradient(120% 70% at 50% 0,rgba(255,255,255,.1),transparent 60%),
-  linear-gradient(180deg,#8d9293,#767b7d 55%,#6c7173);
-  box-shadow:0 20px 50px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.06)}
-.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.55'/></svg>")}
-.tijolo{position:absolute;width:30%;height:calc(18*var(--u));background:
-  repeating-linear-gradient(0deg,transparent 0 calc(5*var(--u) - 2px),rgba(60,25,15,.55) calc(5*var(--u) - 2px) calc(5*var(--u))),
-  repeating-linear-gradient(90deg,transparent 0 calc(11*var(--u) - 2px),rgba(60,25,15,.55) calc(11*var(--u) - 2px) calc(11*var(--u))),#c0603f;
-  clip-path:polygon(0 0,100% 0,88% 40%,100% 62%,70% 100%,0 100%)}
-.t1{left:0;top:0}.t2{right:0;bottom:0;transform:rotate(180deg)}
-.tag{position:absolute;font-family:"Permanent Marker",cursive;pointer-events:none;filter:blur(.4px);opacity:.82;white-space:nowrap}
-.tag.a{top:calc(1.5*var(--u));right:calc(5*var(--u));font-size:calc(11*var(--u));color:#e9d36a;transform:rotate(-4deg);text-shadow:0 0 6px rgba(233,211,106,.5)}
-.tag.b{bottom:calc(2*var(--u));left:calc(5*var(--u));font-size:calc(9*var(--u));color:#74c7e8;transform:rotate(-3deg);text-shadow:0 0 6px rgba(116,199,232,.5)}
-.tag.c{bottom:calc(2*var(--u));right:calc(6*var(--u));font-size:calc(6*var(--u));color:#9bd8a6;transform:rotate(3deg)}
+.hero{position:relative;display:flex;gap:calc(4*var(--u));align-items:flex-start;margin-top:calc(2*var(--u))}
+.polaroid{position:relative;flex:none;width:calc(41*var(--u));background:#ece6d8;padding:calc(1.8*var(--u)) calc(1.8*var(--u)) calc(7*var(--u));transform:rotate(-3.5deg);box-shadow:0 14px 30px rgba(0,0,0,.65);opacity:0;animation:pol .9s .1s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes pol{from{opacity:0;transform:rotate(-12deg) translateY(30px)}to{opacity:1;transform:rotate(-3.5deg)}}
+.polaroid img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:contrast(1.04) saturate(1.05)}
+.polaroid em{position:absolute;left:0;right:0;bottom:calc(1.6*var(--u));text-align:center;font:400 calc(4.2*var(--u))/1 "Permanent Marker",cursive;color:#1a1514;font-style:normal;transform:rotate(1deg)}
+.fita{position:absolute;left:50%;top:calc(-2.6*var(--u));width:calc(15*var(--u));height:calc(5.5*var(--u));transform:translateX(-50%) rotate(2deg);background:rgba(255,230,160,.5);box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.stamp{position:absolute;right:calc(-7*var(--u));top:calc(1*var(--u));transform:rotate(-12deg);border:calc(.9*var(--u)) solid var(--r);color:var(--r);font:400 calc(3.3*var(--u))/1 "Anton",sans-serif;letter-spacing:.12em;padding:calc(.8*var(--u)) calc(1.6*var(--u));text-transform:uppercase;opacity:0;animation:carimbo .35s 1.1s cubic-bezier(.2,1.6,.4,1) forwards;background:rgba(236,230,216,.85)}
+@keyframes carimbo{from{opacity:0;transform:rotate(-12deg) scale(2.2)}to{opacity:.95;transform:rotate(-12deg) scale(1)}}
+.id{flex:1;padding-top:calc(1.5*var(--u))}
+.id .k{font-family:"IBM Plex Mono",monospace;font-size:calc(2.4*var(--u));letter-spacing:.2em;text-transform:uppercase;color:#8c7f74}
+.nome{font-family:"Anton",sans-serif;font-weight:400;font-size:calc(13.5*var(--u));line-height:.95;letter-spacing:.02em;text-transform:uppercase;margin:calc(1*var(--u)) 0 calc(3.5*var(--u));color:#fbf4e9}
+.nome small{display:block;font-size:calc(6.6*var(--u));color:var(--o);letter-spacing:.14em;margin-top:calc(.6*var(--u))}
+.arq{display:inline-block;background:var(--o);color:#120a07;font:400 calc(5*var(--u))/1 "Anton",sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:calc(1.4*var(--u)) calc(3*var(--u));transform:rotate(-1.5deg)}
+.arq+p{margin-top:calc(1.6*var(--u));font:italic 400 calc(3.7*var(--u))/1.3 "Libre Caslon Text",serif;color:#bfb2a4}
+.campos{margin-top:calc(4*var(--u));display:grid;gap:calc(1.6*var(--u))}
+.campos div{display:flex;gap:calc(2*var(--u));align-items:baseline;border-bottom:1px dashed #3a2f29;padding-bottom:calc(1.2*var(--u));font-size:calc(3.9*var(--u))}
+.campos dt{font-family:"IBM Plex Mono",monospace;font-size:calc(2.3*var(--u));letter-spacing:.18em;text-transform:uppercase;color:#8c7f74;width:calc(16*var(--u))}
+.campos dd{color:#f1e9dd}
 
-.inner{position:relative;border:calc(1*var(--u)) solid #2e3335;background:#4a5053;box-shadow:inset 0 0 30px rgba(0,0,0,.45);padding:calc(3*var(--u));margin-top:calc(9*var(--u));margin-bottom:calc(9*var(--u))}
-.head{display:flex;gap:calc(3*var(--u))}
-.ret{position:relative;width:calc(39*var(--u));flex:none;border:calc(.9*var(--u)) solid #111;background:#222}
-.ret img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
-.plate{position:absolute;left:50%;top:calc(-3.2*var(--u));transform:translateX(-50%);background:#f4d34a;color:#111;border:2px solid #111;font:700 calc(3.6*var(--u))/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:calc(.8*var(--u)) calc(2.5*var(--u));white-space:nowrap;text-transform:uppercase}
-.info{flex:1;display:flex;flex-direction:column;justify-content:space-between;font-size:calc(3.7*var(--u));letter-spacing:.05em;text-transform:uppercase;color:#f3efe8;line-height:1.35}
-.info b{font-weight:600;color:#f3efe8}.info span{color:#c6d0d3}
-.notas{margin-top:calc(2.5*var(--u))}
-.n{display:flex;align-items:center;gap:calc(2*var(--u));margin:calc(1*var(--u)) 0;font-size:calc(3.4*var(--u));letter-spacing:.05em;text-transform:uppercase}
-.n em{font-style:normal;width:calc(19*var(--u));color:#d9e0e2}
-.n i{flex:1;height:calc(2.2*var(--u));background:#2a2f31;position:relative;overflow:hidden}
-.n i::after{content:"";position:absolute;inset:0;width:var(--v);background:linear-gradient(90deg,#c43a0c,var(--o));transform-origin:left;animation:barra 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
-@keyframes barra{from{transform:scaleX(0)}}
-.n u{text-decoration:none;background:#0e0e0e;color:#fff;width:calc(7*var(--u));text-align:center;font-weight:700;padding:1px 0}
+.nota{display:flex;align-items:center;gap:calc(3*var(--u));margin:calc(1.4*var(--u)) 0;height:calc(8*var(--u))}
+.nota label{width:calc(22*var(--u));font-size:calc(4.3*var(--u));text-transform:uppercase;letter-spacing:.06em;color:#e7ddd0}
+.pips{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:calc(.9*var(--u))}
+.pips i{height:calc(4.2*var(--u));background:#1d1816;border:1px solid #2c231f;transform:skewX(-14deg)}
+.pips i.on{background:linear-gradient(180deg,#ff6a2a,#e03a00);border-color:#ff7a40;box-shadow:0 0 10px rgba(255,67,0,.5);animation:pip .35s both;animation-delay:calc(var(--i)*60ms + .4s)}
+@keyframes pip{from{opacity:0;transform:skewX(-14deg) scaleY(.2)}to{opacity:1;transform:skewX(-14deg)}}
+.nota b{width:calc(8.5*var(--u));text-align:right;font:400 calc(6*var(--u))/1 "Anton",sans-serif;color:#fff}
+.nota.top b{color:var(--o)}
 
-.lab{margin:calc(3*var(--u)) 0 calc(1.5*var(--u));color:#e1e8ea}
-.board{position:relative;height:calc(128*var(--u));background:#5a6063;border:calc(.9*var(--u)) solid #2a2f31;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
-.board svg{position:absolute;inset:0;width:100%;height:100%}
-.board svg path{stroke:#20262a;stroke-width:1.5;fill:none;vector-effect:non-scaling-stroke}
-.corpo{position:absolute;left:50%;bottom:calc(3*var(--u));height:calc(94*var(--u));transform:translateX(-50%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));animation:resp 4.2s ease-in-out infinite}
-@keyframes resp{50%{transform:translateX(-50%) translateY(-3px)}}
-.it{position:absolute;width:calc(21*var(--u));height:calc(24*var(--u));display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));opacity:0;animation:entra .6s ease forwards}
-.it img{max-width:100%;max-height:calc(20*var(--u));display:block}
-@keyframes entra{from{opacity:0;transform:scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
-.it:nth-of-type(1){left:calc(3*var(--u));top:calc(5*var(--u));animation-delay:.2s}
-.it:nth-of-type(2){left:calc(3*var(--u));top:calc(47*var(--u));animation-delay:.35s}
-.it:nth-of-type(3){left:calc(3*var(--u));top:calc(89*var(--u));animation-delay:.5s}
-.it:nth-of-type(4){right:calc(3*var(--u));top:calc(5*var(--u));animation-delay:.65s}
-.it:nth-of-type(5){right:calc(3*var(--u));top:calc(47*var(--u));animation-delay:.8s}
-.it:nth-of-type(6){right:calc(3*var(--u));top:calc(89*var(--u));animation-delay:.95s}
-.rot{position:absolute;left:0;right:0;text-align:center;bottom:calc(1.5*var(--u));color:#a9b4b7;font-size:calc(2.5*var(--u))}
+.quadro{position:relative;aspect-ratio:100/128;border:calc(1.2*var(--u)) solid #1b1513;border-radius:calc(1*var(--u));background:
+  radial-gradient(60% 45% at 50% 62%,rgba(255,67,0,.18),transparent 70%),
+  radial-gradient(100% 100% at 50% 50%,#2a2220,#15100e);
+  box-shadow:inset 0 0 50px rgba(0,0,0,.8),0 0 0 1px #3a2c25,0 18px 40px rgba(0,0,0,.6);overflow:hidden}
+.quadro svg{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.fio{fill:none;stroke:var(--r);stroke-width:.42;stroke-linecap:round;stroke-dasharray:90;stroke-dashoffset:90;animation:fio 1.2s ease forwards;filter:drop-shadow(0 .3px .3px rgba(0,0,0,.7))}
+@keyframes fio{to{stroke-dashoffset:0}}
+.fio.hl{stroke:#ff5a2a;stroke-width:.7}
+.pin{fill:#e8e0d2;stroke:#000;stroke-width:.2}
+.pin.v{fill:var(--r)}
+.corpo{position:absolute;left:28.5%;top:15%;height:81%;z-index:2;filter:drop-shadow(0 1.2vw 1.4vw rgba(0,0,0,.7));animation:resp 4.6s ease-in-out infinite}
+@keyframes resp{50%{transform:translateY(-.8%)}}
+.piso{position:absolute;left:18%;right:18%;bottom:1.5%;height:7%;background:radial-gradient(50% 50% at 50% 50%,rgba(255,67,0,.35),transparent 70%);z-index:1}
+.card{position:absolute;width:22%;background:var(--paper);padding:1.4% 1.4% 1%;box-shadow:0 .9vw 1.6vw rgba(0,0,0,.65);z-index:2;opacity:0;animation:cai .6s cubic-bezier(.2,.9,.2,1) forwards;text-align:center;transition:box-shadow .3s}
+@keyframes cai{from{opacity:0;transform:translateY(-14px) rotate(var(--rt)) scale(.85)}to{opacity:1;transform:rotate(var(--rt))}}
+.card .im{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:#e6e0d3}
+.card img{max-width:86%;max-height:86%}
+.card em{display:block;font:400 calc(2.9*var(--u))/1.1 "Permanent Marker",cursive;color:#1a1514;font-style:normal;margin-top:4%;white-space:nowrap}
+.card::before{content:"";position:absolute;left:50%;top:-4%;width:36%;height:9%;transform:translateX(-50%) rotate(-3deg);background:rgba(255,230,160,.55)}
+.card.hl{box-shadow:0 0 0 .5vw var(--o),0 .9vw 2vw rgba(0,0,0,.7);z-index:5}
+.c1{left:2%;top:6%;--rt:-4deg;animation-delay:.3s}.c2{left:2%;top:37%;--rt:3deg;animation-delay:.45s}.c3{left:2%;top:68%;--rt:-2deg;animation-delay:.6s}
+.c4{right:2%;top:6%;--rt:4deg;animation-delay:.75s}.c5{right:2%;top:37%;--rt:-3deg;animation-delay:.9s}.c6{right:2%;top:68%;--rt:2deg;animation-delay:1.05s}
 
-.hist{margin:calc(5*var(--u)) calc(1*var(--u)) 0;font-family:"Libre Caslon Text",serif;font-size:calc(4.2*var(--u));line-height:1.55;color:#d6cbbd}
-.hist b{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:calc(2.5*var(--u));letter-spacing:.18em;text-transform:uppercase;color:var(--o);margin-bottom:calc(1.5*var(--u))}
-.btn{display:block;width:100%;margin-top:calc(5*var(--u));background:var(--o);border:0;color:#0b0706;font:700 calc(4.6*var(--u))/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:calc(3.8*var(--u)) 0;cursor:pointer}
-.rasc{margin-top:calc(2.5*var(--u));text-align:center;color:#5c524a;font-size:calc(2.2*var(--u))}
+.inv{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(2.4*var(--u))}
+.slot{position:relative;aspect-ratio:1;background:var(--paper);border:calc(.9*var(--u)) solid #0d0a09;box-shadow:inset 0 0 0 1px #aaa294,0 6px 12px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .2s,box-shadow .2s;padding:0;font:inherit}
+.slot img{max-width:74%;max-height:74%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.slot::after{content:attr(data-n);position:absolute;left:6%;top:3%;font:400 calc(2.6*var(--u))/1 "Anton",sans-serif;color:#7a7266}
+.slot.on{transform:translateY(-3px);box-shadow:inset 0 0 0 calc(.6*var(--u)) var(--o),0 10px 18px rgba(0,0,0,.6)}
+.info{margin-top:calc(3.5*var(--u));min-height:calc(18*var(--u));border-left:calc(1*var(--u)) solid var(--o);background:linear-gradient(90deg,rgba(255,67,0,.08),transparent);padding:calc(2.4*var(--u)) calc(3.5*var(--u))}
+.info h4{font:400 calc(6*var(--u))/1 "Anton",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fbf4e9}
+.info p{margin-top:calc(1.4*var(--u));font:italic 400 calc(3.9*var(--u))/1.4 "Libre Caslon Text",serif;color:#c3b6a7}
+
+.hist{font-family:"Libre Caslon Text",serif;font-size:calc(4.4*var(--u));line-height:1.65;color:#d9cdbd}
+.hist::first-letter{float:left;font:400 calc(17*var(--u))/.8 "Anton",sans-serif;color:var(--o);padding:calc(1.5*var(--u)) calc(2*var(--u)) 0 0}
+.btn{position:relative;display:block;width:100%;margin-top:calc(9*var(--u));background:var(--o);border:0;color:#120a07;font:400 calc(5.6*var(--u))/1 "Anton",sans-serif;letter-spacing:.18em;text-transform:uppercase;padding:calc(4.4*var(--u)) 0;cursor:pointer;overflow:hidden;clip-path:polygon(2% 0,100% 0,98% 100%,0 100%)}
+.btn i{position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.2s infinite}
+@keyframes shine{0%,40%{left:-50%}100%{left:130%}}
+.rasc{margin-top:calc(3*var(--u));text-align:center;color:#5c524a;font-size:calc(2.2*var(--u))}
 </style>
 </head>
 <body>
+<div class="wall"></div>
 <div class="page">
-  <div class="top mono"><span>Nova Escola · ficha de teste</span><span>Estilo em avaliação</span></div>
+  <div class="top mono"><span>Nova Escola · Ficha de aluno</span><span>Estilo em teste</span></div>
 
-  <div class="card">
-    <div class="tijolo t1"></div><div class="tijolo t2"></div>
-    <div class="tag a">PRINCE</div><div class="tag b">Nova Escola</div><div class="tag c">2026</div>
-
-    <div class="inner">
-      <div class="head">
-        <div class="ret"><div class="plate">Prince</div><img src="ficha/retrato.webp" alt="PrinceTheRich"></div>
-        <div class="info">
-          <div><b>Nome:</b> <span>PrinceTheRich</span></div>
-          <div><b>Arquétipo:</b> <span>O Criador</span></div>
-          <div><b>Turno:</b> <span>Noite</span></div>
-          <div><b>Marca:</b> <span>Olhos brancos</span></div>
-        </div>
-      </div>
-
-      <div class="notas">
-        <div class="mono lab" style="margin:0 0 6px">Notas da Nova Escola</div>
-        <div class="n"><em>Rima</em><i style="--v:80%"></i><u>8</u></div>
-        <div class="n"><em>Presença</em><i style="--v:90%"></i><u>9</u></div>
-        <div class="n"><em>Estilo</em><i style="--v:100%"></i><u>10</u></div>
-        <div class="n"><em>Visão</em><i style="--v:100%"></i><u>10</u></div>
-        <div class="n"><em>Rua</em><i style="--v:70%"></i><u>7</u></div>
-      </div>
-
-      <div class="mono lab">Na mochila desta noite</div>
-      <div class="board">
-        <svg viewBox="0 0 76 128" preserveAspectRatio="none">
-          <path d="M24 17 L32 42"/><path d="M24 59 L29 66"/><path d="M24 101 L31 92"/>
-          <path d="M52 17 L44 42"/><path d="M52 59 L47 66"/><path d="M52 101 L45 92"/>
-        </svg>
-        <img class="corpo" src="ficha/corpo.webp" alt="">
-        <div class="it"><img src="ficha/lentes.webp" alt="Lentes brancas"></div>
-        <div class="it"><img src="ficha/celular.webp" alt="Celular com a batida"></div>
-        <div class="it"><img src="ficha/corrente.webp" alt="Corrente fina"></div>
-        <div class="it"><img src="ficha/fone.webp" alt="Fone grande"></div>
-        <div class="it"><img src="ficha/jaqueta.webp" alt="Jaqueta oversized"></div>
-        <div class="it"><img src="ficha/chave.webp" alt="Chave de casa"></div>
-      </div>
+  <div class="hero">
+    <div class="polaroid">
+      <div class="fita"></div>
+      <img src="ficha/retrato2.webp" alt="PrinceTheRich">
+      <em>prince.</em>
+      <div class="stamp">Matriculado</div>
+    </div>
+    <div class="id">
+      <div class="k">Aluno</div>
+      <h1 class="nome">Prince<small>The Rich</small></h1>
+      <div class="arq">O Louco</div>
+      <p>Doido por música.</p>
+      <dl class="campos">
+        <div><dt>Turno</dt><dd>Noite</dd></div>
+        <div><dt>Marca</dt><dd>Olhos brancos</dd></div>
+      </dl>
     </div>
   </div>
 
-  <div class="hist"><b>História</b>Vê o que ninguém vê. Os olhos brancos são a marca de quem enxerga a rua de outro jeito e já sai da porta com a ideia pronta.</div>
-  <button class="btn">Selecionar e começar a noite</button>
+  <div class="sec"><b>01</b><span>Notas da Nova Escola</span><i></i></div>
+  <div id="notas"></div>
+
+  <div class="sec"><b>02</b><span>Em campo</span><i></i></div>
+  <div class="quadro" id="quadro">
+    <div class="piso"></div>
+    <img class="corpo" src="ficha/corpo2.webp" alt="">
+    <svg viewBox="0 0 100 128" id="fios"></svg>
+  </div>
+
+  <div class="sec"><b>03</b><span>Inventário</span><i></i></div>
+  <div class="inv" id="inv"></div>
+  <div class="info" id="info"><h4>Toque num item</h4><p>Tudo o que ele leva pela noite.</p></div>
+
+  <div class="sec"><b>04</b><span>História</span><i></i></div>
+  <p class="hist">Vive a música como quem vive um filme. Transforma o próprio guarda-roupa em obra, pinta a jaqueta à mão e leva o caos para dentro da batida. Se a ideia é doida, é por aqui que ela começa.</p>
+
+  <button class="btn"><i></i>Selecionar e começar a noite</button>
   <div class="rasc mono">Textos, notas e objetos em rascunho · a confirmar com o artista</div>
 </div>
+<canvas id="grain" width="140" height="250"></canvas><div class="vig"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const NOTAS=[["Rima",8],["Presença",9],["Estilo",10],["Visão",8],["Rua",9]];
+$("notas").innerHTML=NOTAS.map(([n,v])=>`<div class="nota${v==10?' top':''}"><label>${n}</label><div class="pips">${Array.from({length:10},(_,i)=>`<i class="${i<v?'on':''}" style="--i:${i}"></i>`).join("")}</div><b>${v}</b></div>`).join("");
+
+const ITENS=[
+ {id:"fone",nome:"Fone grande",desc:"Nunca sai do pescoço. A batida vem primeiro."},
+ {id:"corrente",nome:"Corrente fina",desc:"Prata fina, sempre à mostra."},
+ {id:"jaqueta",nome:"Jaqueta customizada",desc:"Pintada e costurada por ele. Cada remendo é uma história."},
+ {id:"isqueiro",nome:"Isqueiro",desc:"Faísca de ideia."},
+ {id:"maco",nome:"Maço de cigarro",desc:"Companhia das madrugadas."},
+ {id:"tinta",nome:"Pincel e tinta",desc:"Customiza tudo o que veste."},
+ {id:"maca",nome:"Maçã vermelha",desc:"Uma mordida, outra ideia."},
+ {id:"aneis",nome:"Anéis de prata",desc:"Prata nos dedos, sempre."}
+];
+const LIGADOS=[
+ ["fone","c1","fone",47.4,41],["isqueiro","c2","isqueiro",44.4,49.2],["jaqueta","c3","jaqueta",37.1,60],
+ ["corrente","c4","corrente",49.6,46.2],["aneis","c5","anéis",66.8,49.2],["maco","c6","maço",60.8,66]
+];
+const q=$("quadro"),svg=$("fios");
+let fios="";
+LIGADOS.forEach(([id,c,lab,px,py],k)=>{
+  const it=ITENS.find(x=>x.id===id);
+  q.insertAdjacentHTML("beforeend",`<div class="card ${c}" data-id="${id}"><div class="im"><img src="ficha/${id}.webp" alt="${it.nome}"></div><em>${lab}</em></div>`);
+  const esq=k<3, ys=[22,53,84][k%3], x0=esq?24:76;
+  const cx=(x0+px)/2, cy=(ys+py)/2+4;
+  fios+=`<path class="fio" data-id="${id}" style="animation-delay:${1+k*.15}s" d="M${x0} ${ys} Q${cx} ${cy} ${px} ${py}"/><circle class="pin v" cx="${x0}" cy="${ys}" r=".95"/><circle class="pin" cx="${px}" cy="${py}" r=".8"/>`;
+});
+svg.innerHTML=fios;
+
+const inv=$("inv");
+ITENS.forEach((it,i)=>{
+  const b=document.createElement("button");b.className="slot";b.dataset.n=String(i+1).padStart(2,"0");b.dataset.id=it.id;
+  b.innerHTML=`<img src="ficha/${it.id}.webp" alt="${it.nome}">`;
+  b.onclick=()=>pick(it.id);inv.appendChild(b);
+});
+function pick(id){
+  const it=ITENS.find(x=>x.id===id);
+  document.querySelectorAll(".slot").forEach(s=>s.classList.toggle("on",s.dataset.id===id));
+  document.querySelectorAll(".card").forEach(s=>s.classList.toggle("hl",s.dataset.id===id));
+  document.querySelectorAll(".fio").forEach(s=>s.classList.toggle("hl",s.dataset.id===id));
+  $("info").innerHTML=`<h4>${it.nome}</h4><p>${it.desc}</p>`;
+}
+const gc=$("grain"),gx=gc.getContext("2d"),gd=gx.createImageData(gc.width,gc.height);
+setInterval(()=>{const d=gd.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(gd,0,0)},100);
+</script>
 </body>
 </html>

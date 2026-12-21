@@ -106,7 +106,7 @@ fetch("audio/rockstar.json").then(r=>r.json()).then(j=>{notas=j.map(([t,l])=>({t
 
 function tempo(){return audio?audio.currentTime-OFFSET:0}
 function comeca(){
-  novo();fimF=false;
+  novo();fimF=false;if(typeof tvis!=="undefined"){tvis=-1;abre=0;hitIdx=0}
   audio=new Audio("audio/rockstar.mp3");audio.preload="auto";
   audio.onended=()=>{ if(!fimF) acaba() };
   const t0=performance.now();
@@ -126,7 +126,7 @@ function tap(l){
   for(const n of notas){ if(n.s||n.l!==l)continue; const d=Math.abs(n.t-t); if(d<md){md=d;melhor=n} if(n.t-t>.3)break }
   fx.push({l,t:performance.now(),ok:!!melhor});
   if(!melhor){ return }
-  melhor.s=1; S.ok++;
+  melhor.s=1; S.ok++; if(window.trigger)trigger(l);
   let g_,p;
   if(md<.065){g_="PERFEITO";p=300;S.perf++;hype+=4}else if(md<.115){g_="BOM";p=150;hype+=3}else{g_="OK";p=60;hype+=2}
   S.combo++;S.melhor=Math.max(S.melhor,S.combo);S.pts+=p+Math.min(S.combo,30)*3;
@@ -177,7 +177,7 @@ function loop(ts){
   if(rodando&&!fimF){
     // contagem inicial: notas só a partir de 1.3s então ok
     while(bi<beats.length&&beats[bi]<=t){pulse=1;bi++}
-    for(const n of notas){ if(n.s===0&&t-n.t>.17){n.s=-1;S.miss++;S.combo=0;hype-=7;pops.push({txt:"ERROU",l:n.l,t:performance.now(),c:"#888"})} if(n.t-t>FT)break }
+    for(const n of notas){ if(n.s===0&&t-n.t>.17){n.s=-1;S.miss++;S.combo=0;hype-=7;if(window.stumble)stumble();pops.push({txt:"ERROU",l:n.l,t:performance.now(),c:"#888"})} if(n.t-t>FT)break }
     if(notas.length&&t>notas[notas.length-1].t+1.6&&!fimF)acaba();
   }
   hype=Math.max(0,Math.min(100,hype));hypeS+=(hype-hypeS)*Math.min(1,dt*3);pulse=Math.max(0,pulse-dt*3.2);
@@ -305,5 +305,6 @@ function pistas(t){
 }
 rs();
 </script>
+<script src="mundo.js?v=1"></script>
 </body>
 </html>

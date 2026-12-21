@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#050505">
 <title>Nova Escola · Parte 1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Anton&family=Permanent+Marker&family=Special+Elite&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{--o:#ff4300;--u:min(1vw,5.6px);--ph:340px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -20,39 +20,46 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 .mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;font-size:calc(2.6*var(--u));color:#9d8f84}
 
 /* ===== ABERTURA ===== */
-#intro{background:#050403}
-.beam{position:absolute;top:-10%;left:50%;width:70%;height:130%;transform:translateX(-50%) rotate(0deg);background:linear-gradient(180deg,rgba(255,150,80,.16),transparent 70%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:0;animation:beam 9s ease-in-out forwards;filter:blur(6px)}
-@keyframes beam{0%{opacity:0;transform:translateX(-50%) rotate(-14deg)}25%{opacity:.9}60%{opacity:.5;transform:translateX(-50%) rotate(8deg)}100%{opacity:.7;transform:translateX(-50%) rotate(0)}}
-.line{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--o);transform:scaleX(0);box-shadow:0 0 14px var(--o);animation:line 1.4s .3s cubic-bezier(.7,0,.2,1) forwards}
-@keyframes line{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
-.i-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8vw}
-.logo{width:calc(58*var(--u));opacity:0;filter:blur(14px);animation:logo 2.6s 1.5s ease forwards}
-@keyframes logo{0%{opacity:0;filter:blur(14px);transform:scale(1.12)}60%{opacity:1;filter:blur(0)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
-.slogan{margin-top:calc(5*var(--u));font-family:"IBM Plex Mono",monospace;font-size:calc(3.1*var(--u));letter-spacing:.34em;text-transform:uppercase;color:#bfb2a6;opacity:0;animation:slog 2.2s 3.6s ease forwards}
-@keyframes slog{0%{opacity:0;letter-spacing:.7em}100%{opacity:1;letter-spacing:.34em}}
-.i-logo,.i-bem{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.i-logo{animation:fadeout .9s 6.2s ease forwards}
-@keyframes fadeout{to{opacity:0;filter:blur(8px)}}
-.i-bem{opacity:0;animation:fadein 1s 6.8s ease forwards}
+#intro{background:#040302;overflow:hidden}
+#embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.i-wall{position:absolute;inset:0;opacity:0;animation:wallin 2.4s 4.1s ease forwards;background:
+  radial-gradient(80% 50% at 50% 55%,rgba(255,67,0,.28),transparent 70%),
+  repeating-linear-gradient(0deg,transparent 0 calc(9*var(--u)),rgba(255,255,255,.045) calc(9*var(--u)) calc(9*var(--u) + 1px)),
+  repeating-linear-gradient(90deg,transparent 0 calc(21*var(--u)),rgba(255,255,255,.035) calc(21*var(--u)) calc(21*var(--u) + 1px))}
+@keyframes wallin{to{opacity:1}}
+.sweep{position:absolute;top:-20%;bottom:-20%;width:34%;left:-50%;transform:skewX(-18deg);background:linear-gradient(90deg,transparent,rgba(255,120,60,.22),transparent);animation:sw 1.6s 1.3s ease-in-out forwards;z-index:2}
+@keyframes sw{to{left:130%}}
+.i-logo{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fadeout .8s 3.3s ease forwards}
+@keyframes fadeout{to{opacity:0;filter:blur(10px);transform:scale(1.06)}}
+.logo{width:calc(60*var(--u));opacity:0;animation:logo 1.7s .5s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes logo{0%{opacity:0;filter:blur(18px) brightness(2.2);transform:scale(1.25)}55%{opacity:1;filter:blur(0) brightness(1.6)}100%{opacity:1;filter:none;transform:scale(1)}}
+.slogan{margin-top:calc(6*var(--u));font-family:"Special Elite","Courier New",monospace;font-size:calc(4.4*var(--u));letter-spacing:.06em;color:#d9cdbf;white-space:nowrap;overflow:hidden;width:0;border-right:2px solid var(--o);animation:type 1.5s 1.7s steps(26,end) forwards,blink .5s 1.7s 5 step-end}
+@keyframes type{to{width:calc(55*var(--u))}}
+@keyframes blink{50%{border-color:transparent}}
+.i-bem{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;visibility:hidden;animation:show 0s 4.1s forwards}
+@keyframes show{to{visibility:visible}}
+.flash{position:absolute;inset:0;z-index:4;background:radial-gradient(60% 40% at 50% 50%,#ffd2b0,#ff4300 50%,transparent 75%);opacity:0;pointer-events:none;animation:fl .9s 5s ease-out forwards}
+@keyframes fl{0%{opacity:.85}100%{opacity:0}}
+.bem1{font-family:"Permanent Marker",cursive;font-size:calc(9*var(--u));color:var(--o);transform:rotate(-4deg);margin-bottom:calc(1*var(--u));clip-path:inset(0 100% 0 0);animation:draw .9s 4.2s cubic-bezier(.6,0,.2,1) forwards;text-shadow:0 0 18px rgba(255,67,0,.5)}
+@keyframes draw{to{clip-path:inset(0 -5% 0 0)}}
+.bem2{display:flex;flex-direction:column;align-items:center;font-family:"Anton",Impact,sans-serif;text-transform:uppercase;color:#f8f1e6;line-height:.9}
+.bem2 .l1{font-size:calc(40*var(--u))}.bem2 .l2{font-size:calc(31*var(--u));margin-top:calc(-1*var(--u))}
+.bem2 b{display:inline-block;font-weight:400;opacity:0;transform:translateY(-140%) rotate(var(--r)) scale(1.5);animation:slam .55s cubic-bezier(.2,1.1,.3,1) forwards;animation-delay:calc(4.9s + var(--i)*.08s);text-shadow:calc(.7*var(--u)) calc(.7*var(--u)) 0 var(--o)}
+@keyframes slam{0%{opacity:0;transform:translateY(-140%) rotate(var(--r)) scale(1.5)}70%{opacity:1;transform:translateY(4%) rotate(0) scale(.98)}100%{opacity:1;transform:none}}
+.bem2{animation:shake .5s 5.9s ease}
+@keyframes shake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(2px,2px)}}
+.fita{margin-top:calc(5*var(--u));background:var(--o);color:#120904;font-family:"Anton",sans-serif;font-size:calc(4.4*var(--u));letter-spacing:.22em;text-transform:uppercase;padding:calc(1.4*var(--u)) calc(4.5*var(--u));transform:rotate(-2deg) scaleX(0);transform-origin:left;animation:fita .6s 6.5s cubic-bezier(.6,0,.2,1) forwards;white-space:nowrap}
+@keyframes fita{to{transform:rotate(-2deg) scaleX(1)}}
+.bem4{margin-top:calc(5*var(--u));font-family:"Special Elite","Courier New",monospace;font-size:calc(4.2*var(--u));color:#cdbfb1;opacity:0;animation:fadein .9s 7.1s ease forwards;text-align:center;padding:0 6vw}
 @keyframes fadein{to{opacity:1}}
-.bem1{font-family:"IBM Plex Mono",monospace;font-size:calc(3.2*var(--u));letter-spacing:.5em;text-transform:uppercase;color:var(--o);margin-bottom:calc(3*var(--u))}
-.bem2{font-family:"Libre Caslon Text",serif;font-weight:700;font-size:calc(21*var(--u));line-height:.92;text-align:center;letter-spacing:-.01em;color:#f7f1e9;position:relative}
-.bem2 span{display:block;animation:glitch 6s 8s infinite}
-@keyframes glitch{0%,92%,100%{transform:none;text-shadow:none}93%{transform:translateX(-5px);text-shadow:3px 0 var(--o),-3px 0 #0ff3}95%{transform:translateX(4px);text-shadow:-3px 0 var(--o)}97%{transform:none}}
-.bem3{margin-top:calc(5*var(--u));width:calc(34*var(--u));height:2px;background:var(--o);transform:scaleX(0);animation:ul 1s 8s ease forwards;box-shadow:0 0 12px var(--o)}
-@keyframes ul{to{transform:scaleX(1)}}
-.bem4{margin-top:calc(4*var(--u));font-family:"Libre Caslon Text",serif;font-style:italic;font-size:calc(4.2*var(--u));color:#a89c90;opacity:0;animation:fadein 1s 8.4s ease forwards}
-.go{position:absolute;left:0;right:0;bottom:calc(14*var(--u) + env(safe-area-inset-bottom));display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1s}
+.go{position:absolute;left:0;right:0;bottom:calc(11*var(--u) + env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity .9s}
 .go.on{opacity:1;pointer-events:auto}
-.btn{position:relative;background:transparent;border:0;color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:calc(4.6*var(--u));letter-spacing:.2em;white-space:nowrap;text-transform:uppercase;padding:calc(4.2*var(--u)) calc(7*var(--u));cursor:pointer;overflow:hidden}
-.btn::before,.btn::after{content:"";position:absolute;width:14px;height:14px;border:1.5px solid var(--o);transition:.4s}
-.btn::before{left:0;top:0;border-right:0;border-bottom:0}.btn::after{right:0;bottom:0;border-left:0;border-top:0}
-.btn:active::before,.btn:active::after{width:100%;height:100%}
-.btn i{position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,110,50,.35),transparent);animation:shine 3.2s infinite}
-@keyframes shine{0%,40%{left:-60%}100%{left:130%}}
-.btn.pulse{animation:pulse 2.4s infinite}
-@keyframes pulse{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 18px rgba(255,67,0,.8)}}
-.skip{position:absolute;top:calc(5*var(--u) + env(safe-area-inset-top));right:calc(5*var(--u));z-index:60;background:none;border:0;color:#6e645b;font:500 calc(3*var(--u))/1 "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;padding:10px}
+.btn{position:relative;background:var(--o);border:0;color:#120904;font-family:"Anton",sans-serif;font-weight:400;font-size:calc(5.2*var(--u));letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;padding:calc(3.8*var(--u)) calc(7*var(--u));cursor:pointer;overflow:hidden;clip-path:polygon(2% 0,100% 0,98% 100%,0 100%)}
+.btn i{position:absolute;top:0;bottom:0;width:35%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.6),transparent);animation:shine 2.8s infinite}
+@keyframes shine{0%,40%{left:-50%}100%{left:130%}}
+.btn.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{filter:drop-shadow(0 0 0 rgba(255,67,0,0))}50%{filter:drop-shadow(0 0 14px rgba(255,67,0,.8))}}
+.skip{position:absolute;top:calc(5*var(--u) + env(safe-area-inset-top));right:calc(5*var(--u));z-index:60;background:none;border:0;color:#7d7167;font:400 calc(3.2*var(--u))/1 "Special Elite",monospace;letter-spacing:.14em;text-transform:uppercase;padding:12px}
 
 /* ===== SELEÇÃO ===== */
 #sel{background:#070504}
@@ -114,17 +121,21 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
   <button class="skip" id="skip">Pular</button>
 
   <section class="scr" id="intro">
-    <div class="beam"></div><div class="line"></div>
+    <div class="i-wall"></div><canvas id="embers"></canvas><div class="sweep"></div>
     <div class="i-logo">
       <img class="logo" src="logo-frontrow-g.png" alt="FRONTROW Records">
       <div class="slogan">Do asfalto à primeira fileira</div>
     </div>
     <div class="i-bem">
       <div class="bem1">Bem-vindos à</div>
-      <div class="bem2"><span>Nova</span><span>Escola</span></div>
-      <div class="bem3"></div>
+      <div class="bem2">
+        <div class="l1"><b style="--i:0;--r:-8deg">N</b><b style="--i:1;--r:6deg">O</b><b style="--i:2;--r:-5deg">V</b><b style="--i:3;--r:9deg">A</b></div>
+        <div class="l2"><b style="--i:4;--r:-7deg">E</b><b style="--i:5;--r:5deg">S</b><b style="--i:6;--r:-9deg">C</b><b style="--i:7;--r:6deg">O</b><b style="--i:8;--r:-4deg">L</b><b style="--i:9;--r:8deg">A</b></div>
+      </div>
+      <div class="fita">FRR · Mixtape</div>
       <div class="bem4">A noite ensina. A manhã cobra.</div>
     </div>
+    <div class="flash"></div>
     <div class="go" id="go"><button class="btn pulse" id="goBtn"><i></i>Selecione quem te representa</button></div>
   </section>
 
@@ -159,15 +170,35 @@ const $=id=>document.getElementById(id);
 const gc=$("grain"),gx=gc.getContext("2d"),gd=gx.createImageData(gc.width,gc.height);
 setInterval(()=>{const d=gd.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(gd,0,0)},90);
 
+
+/* ===== BRASAS ===== */
+(function(){
+  const c=$("embers"),x=c.getContext("2d");let W,H,P=[],run=true;
+  function rs(){W=c.width=c.clientWidth*devicePixelRatio;H=c.height=c.clientHeight*devicePixelRatio}
+  rs();addEventListener("resize",rs);
+  for(let i=0;i<46;i++)P.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*2,v:.0007+Math.random()*.0016,s:Math.random()*6,a:.3+Math.random()*.7});
+  function f(t){
+    if(!run) return;
+    x.clearRect(0,0,W,H);
+    P.forEach(p=>{p.y-=p.v;if(p.y<-.05){p.y=1.05;p.x=Math.random()}
+      const px=(p.x+Math.sin(t/900+p.s)*.02)*W,py=p.y*H,r=p.r*devicePixelRatio;
+      x.globalAlpha=p.a*Math.min(1,p.y*2);x.fillStyle=p.r>1.8?"#ffb27a":"#ff5a1a";
+      x.shadowColor="#ff4300";x.shadowBlur=8*devicePixelRatio;x.beginPath();x.arc(px,py,r,0,7);x.fill()});
+    requestAnimationFrame(f)
+  }
+  requestAnimationFrame(f);
+  window.paraBrasas=()=>{run=false};
+})();
+
 /* ===== ABERTURA ===== */
 let introOk=false;
 function mostraBotao(){ $("go").classList.add("on") }
-const tBtn=setTimeout(mostraBotao,9300);
+const tBtn=setTimeout(mostraBotao,7900);
 $("skip").onclick=()=>{ if(!introOk){ clearTimeout(tBtn); entrar() } else $("go").classList.add("on") };
 $("goBtn").onclick=entrar;
 function entrar(){
   if(introOk) return; introOk=true; clearTimeout(tBtn);
-  $("intro").classList.add("off"); $("sel").classList.remove("off"); $("skip").style.display="none";
+  $("intro").classList.add("off"); setTimeout(()=>window.paraBrasas&&window.paraBrasas(),1000); $("sel").classList.remove("off"); $("skip").style.display="none";
   montaPalco();
 }
 
@@ -191,7 +222,7 @@ function escolhe(id){
   $("hint").style.opacity=0;
   $("prog").textContent=`${vistos.size} de 4 conhecidos`;
   const p=$("panel");
-  p.innerHTML=`<div class="fadeC"><div class="pn"><h2>${a.nome} ${a.sub}</h2></div><span class="arq">${a.arq}</span>
+  p.innerHTML=`<div class="fadeC"><div class="pn"><h2>${(a.nome+" "+a.sub).trim()}</h2></div><span class="arq">${a.arq}</span>
    <p class="hist">${a.frase}</p>
    <div class="sel-b"><button class="btn" id="ok"><i></i>Abrir ficha</button></div></div>`;
   $("ok").onclick=()=>abreFicha(a);
@@ -209,7 +240,7 @@ addEventListener("message",e=>{
 });
 function fim(a){
   try{localStorage.setItem("ne-personagem",a.id)}catch(e){}
-  $("fimNome").textContent=a.nome+" "+a.sub; $("sel").classList.add("off"); $("fim").classList.remove("off");
+  $("fimNome").textContent=(a.nome+" "+a.sub).trim(); $("sel").classList.add("off"); $("fim").classList.remove("off");
 }
 $("voltar").onclick=()=>{ $("fim").classList.add("off"); $("sel").classList.remove("off") };
 addEventListener("resize",()=>{ if(atual) document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px") });

@@ -1,4 +1,4 @@
-﻿/* Textos, notas e objetos = RASCUNHO. A confirmar com cada artista. */
+/* Textos, notas e objetos = RASCUNHO. A confirmar com cada artista. */
 const ARTISTAS={
 prince:{id:"prince",nome:"Prince",sub:"The Rich",curto:"prince.",arq:"O Louco",frase:"Doido por música.",turno:"Noite",marca:"Olhos brancos",
  corpo:"ficha/corpo2.webp",retrato:"ficha/retrato2.webp",
@@ -34,26 +34,29 @@ lipeh:{id:"lipeh",nome:"MC",sub:"Lipeh",curto:"o L.",arq:"O Cara da Vibe",frase:
  hist:"Quando ele chega, o lugar muda de clima. Levanta o braço, puxa o coro e transforma qualquer cantinho em festa. Se a noite esfria, é o L que traz a vibe de volta.",
  itens:[
   {id:"bone",f:"ficha/lipeh_bone.webp",nome:"Boné cinza",desc:"Aba curva, sempre na cabeça."},
+  {id:"oculos",f:"ficha/lipeh_oculos.webp",nome:"Óculos escuros",desc:"Pretos e retangulares. A vibe chega antes dele."},
+  {id:"moletom",f:"ficha/lipeh_moletom.webp",nome:"Moletom oversized",desc:"Verde-oliva e largão. O look de quem chega e domina."},
   {id:"pochete",f:"ficha/lipeh_pochete.webp",nome:"Pochete preta",desc:"Cabe o essencial: letra, isqueiro e a chave do estúdio."},
-  {id:"regata",f:"ficha/lipeh_regata.webp",nome:"Regata preta",desc:"Pra mostrar as tatuagens e suar no palco."},
-  {id:"cargo",f:"ficha/lipeh_cargo.webp",nome:"Calça cargo",desc:"Bolso pra tudo. Menos pra desistir."},
   {id:"corrente",f:"ficha/lipeh_corrente.webp",nome:"Corrente com L",desc:"O L que traz a vibe, pendurado no peito."},
   {id:"relogio",f:"ficha/lipeh_relogio.webp",nome:"Relógio",desc:"Nunca atrasa pro palco."},
-  {id:"caixa",f:"ficha/lipeh_caixa.webp",nome:"Caixinha de som",desc:"Onde ele está, tem música."},
-  {id:"copo",f:"ficha/lipeh_copo.webp",nome:"Copo com gelo",desc:"Pra esfriar a cabeça entre um refrão e outro."}],
- lig:[["bone","boné",.60,.08],["regata","regata",.30,.40],["cargo","cargo",.30,.75],["corrente","corrente",.52,.21],["relogio","relógio",.93,.52],["pochete","pochete",.60,.60]]},
+  {id:"pulseira",f:"ficha/lipeh_pulseira.webp",nome:"Pulseira de balada",desc:"A da última festa. Fica no braço como troféu."},
+  {id:"caixa",f:"ficha/lipeh_caixa.webp",nome:"Caixinha de som",desc:"Onde ele está, tem música."}],
+ lig:[["bone","boné",.57,.08],["moletom","moletom",.28,.38],["pochete","pochete",.40,.58],["oculos","óculos",.65,.135],["corrente","corrente",.50,.235],["relogio","relógio",.93,.52]]},
 lazzaro:{id:"lazzaro",nome:"Lazzaro",sub:"",curto:"lz.",arq:"O Malandro Rebelde",frase:"Zona Ouro de SP.",turno:"Madrugada",marca:"Óculos vermelhos",
  corpo:"ficha/lazzaro_corpo.webp",retrato:"ficha/lazzaro_retrato.webp",
  notas:[["Rima",9],["Presença",8],["Estilo",9],["Visão",8],["Rua",10]],
- hist:"Não pede licença: entra. Sempre um passo à frente, de óculos escuros e baseado no canto da boca, carrega a Zona Oeste no peito. Para ele, regra é só um convite pra quebrar com estilo.",
+ hist:"Não pede licença: entra. Sempre um passo à frente, de óculos escuros e a mente sempre acesa, carrega a Zona Oeste no peito. Para ele, regra é só um convite pra quebrar com estilo.",
  itens:[
   {id:"oculos",f:"ficha/lazzaro_oculos.webp",nome:"Óculos vermelhos",desc:"A noite inteira é um filme visto por eles."},
   {id:"bone",f:"ficha/lazzaro_bone.webp",nome:"Boné branco",desc:"Quase nunca na cabeça. Sempre na mão."},
   {id:"dichavador",f:"ficha/lazzaro_dichavador.webp",nome:"Dichavador",desc:"Sempre no bolso. A pausa antes de a ideia vir."},
   {id:"corrente",f:"ficha/lazzaro_corrente.webp",nome:"Corrente dourada",desc:"Zona Ouro de SP."},
-  {id:"baseado",f:"ficha/lazzaro_baseado.webp",nome:"Baseado",desc:"Fica no canto da boca. A mente fica acesa."},
+  {id:"baseado",f:"ficha/lazzaro_baseado.webp",nome:"Baseado",desc:"Guardado pro depois do corre. A mente fica acesa."},
   {id:"moeda",f:"ficha/lazzaro_moeda.webp",nome:"Moeda dourada",desc:"Cara ou coroa? Ele já virou o jogo."},
   {id:"baralho",f:"ficha/lazzaro_baralho.webp",nome:"Baralho e coringa",desc:"Sempre tem uma carta na manga."},
   {id:"spray",f:"ficha/lazzaro_spray.webp",nome:"Spray amarelo",desc:"Assina o muro antes de assinar o contrato."}],
- lig:[["oculos","óculos",.57,.105],["dichavador","dichavador",.30,.52],["bone","boné",.24,.67],["baseado","baseado",.70,.175],["corrente","corrente",.57,.27],["moeda","moeda",.86,.57]]}
+ lig:[["oculos","óculos",.45,.105],["dichavador","dichavador",.20,.50],["moeda","moeda",.27,.58],["baseado","baseado",.68,.30],["corrente","corrente",.60,.25],["bone","boné",.90,.70]]}
 };
+
+/* versão das imagens (evita cache antigo) */
+Object.values(ARTISTAS).forEach(a=>{const v=s=>s+"?v=2212";a.corpo=v(a.corpo);a.retrato=v(a.retrato);a.itens.forEach(i=>i.f=v(i.f))});

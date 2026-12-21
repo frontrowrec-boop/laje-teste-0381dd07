@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050505">
+<title>Nova Escola · Parte 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--o:#ff4300;--u:min(1vw,5.6px);--ph:340px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+#app{position:fixed;inset:0;margin:auto;max-width:560px;overflow:hidden;background:#060505}
+#grain{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;opacity:.05;mix-blend-mode:screen;z-index:50}
+.vig{position:absolute;inset:0;pointer-events:none;z-index:49;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.75))}
+.scr{position:absolute;inset:0;transition:opacity .9s ease,visibility .9s}
+.scr.off{opacity:0;visibility:hidden;pointer-events:none}
+.mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.18em;text-transform:uppercase;font-size:calc(2.6*var(--u));color:#9d8f84}
+
+/* ===== ABERTURA ===== */
+#intro{background:#050403}
+.beam{position:absolute;top:-10%;left:50%;width:70%;height:130%;transform:translateX(-50%) rotate(0deg);background:linear-gradient(180deg,rgba(255,150,80,.16),transparent 70%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);opacity:0;animation:beam 9s ease-in-out forwards;filter:blur(6px)}
+@keyframes beam{0%{opacity:0;transform:translateX(-50%) rotate(-14deg)}25%{opacity:.9}60%{opacity:.5;transform:translateX(-50%) rotate(8deg)}100%{opacity:.7;transform:translateX(-50%) rotate(0)}}
+.line{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--o);transform:scaleX(0);box-shadow:0 0 14px var(--o);animation:line 1.4s .3s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes line{0%{transform:scaleX(0);opacity:1}60%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+.i-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 8vw}
+.logo{width:calc(58*var(--u));opacity:0;filter:blur(14px);animation:logo 2.6s 1.5s ease forwards}
+@keyframes logo{0%{opacity:0;filter:blur(14px);transform:scale(1.12)}60%{opacity:1;filter:blur(0)}100%{opacity:1;filter:blur(0);transform:scale(1)}}
+.slogan{margin-top:calc(5*var(--u));font-family:"IBM Plex Mono",monospace;font-size:calc(3.1*var(--u));letter-spacing:.34em;text-transform:uppercase;color:#bfb2a6;opacity:0;animation:slog 2.2s 3.6s ease forwards}
+@keyframes slog{0%{opacity:0;letter-spacing:.7em}100%{opacity:1;letter-spacing:.34em}}
+.i-logo,.i-bem{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.i-logo{animation:fadeout .9s 6.2s ease forwards}
+@keyframes fadeout{to{opacity:0;filter:blur(8px)}}
+.i-bem{opacity:0;animation:fadein 1s 6.8s ease forwards}
+@keyframes fadein{to{opacity:1}}
+.bem1{font-family:"IBM Plex Mono",monospace;font-size:calc(3.2*var(--u));letter-spacing:.5em;text-transform:uppercase;color:var(--o);margin-bottom:calc(3*var(--u))}
+.bem2{font-family:"Libre Caslon Text",serif;font-weight:700;font-size:calc(21*var(--u));line-height:.92;text-align:center;letter-spacing:-.01em;color:#f7f1e9;position:relative}
+.bem2 span{display:block;animation:glitch 6s 8s infinite}
+@keyframes glitch{0%,92%,100%{transform:none;text-shadow:none}93%{transform:translateX(-5px);text-shadow:3px 0 var(--o),-3px 0 #0ff3}95%{transform:translateX(4px);text-shadow:-3px 0 var(--o)}97%{transform:none}}
+.bem3{margin-top:calc(5*var(--u));width:calc(34*var(--u));height:2px;background:var(--o);transform:scaleX(0);animation:ul 1s 8s ease forwards;box-shadow:0 0 12px var(--o)}
+@keyframes ul{to{transform:scaleX(1)}}
+.bem4{margin-top:calc(4*var(--u));font-family:"Libre Caslon Text",serif;font-style:italic;font-size:calc(4.2*var(--u));color:#a89c90;opacity:0;animation:fadein 1s 8.4s ease forwards}
+.go{position:absolute;left:0;right:0;bottom:calc(14*var(--u) + env(safe-area-inset-bottom));display:flex;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1s}
+.go.on{opacity:1;pointer-events:auto}
+.btn{position:relative;background:transparent;border:0;color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:calc(4.6*var(--u));letter-spacing:.2em;white-space:nowrap;text-transform:uppercase;padding:calc(4.2*var(--u)) calc(7*var(--u));cursor:pointer;overflow:hidden}
+.btn::before,.btn::after{content:"";position:absolute;width:14px;height:14px;border:1.5px solid var(--o);transition:.4s}
+.btn::before{left:0;top:0;border-right:0;border-bottom:0}.btn::after{right:0;bottom:0;border-left:0;border-top:0}
+.btn:active::before,.btn:active::after{width:100%;height:100%}
+.btn i{position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,110,50,.35),transparent);animation:shine 3.2s infinite}
+@keyframes shine{0%,40%{left:-60%}100%{left:130%}}
+.btn.pulse{animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 18px rgba(255,67,0,.8)}}
+.skip{position:absolute;top:calc(5*var(--u) + env(safe-area-inset-top));right:calc(5*var(--u));z-index:60;background:none;border:0;color:#6e645b;font:500 calc(3*var(--u))/1 "IBM Plex Mono",monospace;letter-spacing:.2em;text-transform:uppercase;padding:10px}
+
+/* ===== SELEÇÃO ===== */
+#sel{background:#070504}
+.wall{position:absolute;inset:0;background:radial-gradient(70% 38% at 50% 62%,rgba(255,92,24,.5),rgba(255,67,0,.14) 55%,transparent 80%),radial-gradient(90% 60% at 50% 100%,#1a0d07,transparent 70%),#070504;transition:opacity .8s}
+.hint{position:absolute;left:0;right:0;top:calc(14*var(--u) + env(safe-area-inset-top));text-align:center;transition:opacity .5s}
+.hint b{display:block;font-family:"Libre Caslon Text",serif;font-weight:400;font-style:italic;font-size:calc(5.2*var(--u));color:#e8ddd0;letter-spacing:0;text-transform:none;margin-bottom:6px}
+.stage{position:absolute;left:0;right:0;bottom:calc((100dvh - 94*var(--u))/2);height:calc(94*var(--u));display:flex;justify-content:center;transition:bottom .9s cubic-bezier(.6,0,.2,1)}
+.open .stage{bottom:calc(var(--ph) + 8px)}
+.floor{position:absolute;left:-10%;right:-10%;bottom:-2px;height:calc(10*var(--u));background:radial-gradient(50% 100% at 50% 0,rgba(255,110,50,.35),transparent 70%);pointer-events:none}
+.fig{position:relative;width:calc(23*var(--u));height:100%;cursor:pointer;transition:opacity .7s,transform .7s}
+.fig .im{position:absolute;bottom:0;left:50%;width:calc(60*var(--u));height:calc(94*var(--u));transform:translateX(-50%);object-fit:contain;pointer-events:none}
+.fig .sh{filter:brightness(0) drop-shadow(0 0 2px rgba(255,90,30,.55))}
+.fig .lit{opacity:0;transition:opacity .5s}
+.fig.sel .lit{opacity:1;animation:acende 1.3s ease-out}
+.fig.sel .sh{opacity:0;transition:opacity .4s .1s}
+@keyframes acende{0%{opacity:0}8%{opacity:.9}14%{opacity:.05}24%{opacity:.8}30%{opacity:.1}40%,100%{opacity:1}}
+.open .fig:not(.sel){opacity:.5;transform:scale(.94)}
+.cone{position:absolute;left:50%;bottom:0;width:calc(48*var(--u));height:calc(150*var(--u));transform:translateX(-50%);clip-path:polygon(38% 0,62% 0,100% 100%,0 100%);background:linear-gradient(180deg,rgba(255,236,210,.62),rgba(255,190,120,.16) 60%,rgba(255,150,70,.06));mix-blend-mode:screen;opacity:0;pointer-events:none;filter:blur(2px)}
+.fig.sel .cone{animation:acende 1.3s ease-out forwards;opacity:1}
+.pool{position:absolute;left:50%;bottom:6%;width:calc(44*var(--u));height:calc(9*var(--u));transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,225,190,.7),transparent 70%);opacity:0}
+.fig.sel .pool{opacity:1;transition:opacity .6s .3s}
+.dot{position:absolute;left:50%;bottom:calc(-7*var(--u));width:6px;height:6px;border-radius:50%;background:#3a302a;transform:translateX(-50%);transition:.4s}
+.fig.seen .dot{background:var(--o);box-shadow:0 0 8px var(--o)}
+.prog{position:absolute;left:0;right:0;top:calc(7*var(--u) + env(safe-area-inset-top));text-align:center;opacity:0;transition:opacity .6s}
+.open .prog{opacity:1}
+
+.panel{position:absolute;left:0;right:0;bottom:0;padding:calc(6*var(--u)) calc(6*var(--u)) calc(6*var(--u) + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(8,6,5,.0),rgba(8,6,5,.92) 14%,#0a0706);transform:translateY(105%);transition:transform .9s cubic-bezier(.6,0,.2,1);z-index:5}
+.open .panel{transform:none}
+.pn{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pn h2{font-family:"Libre Caslon Text",serif;font-weight:700;font-size:calc(11*var(--u));line-height:1;color:#fbf6ee}
+.arq{font-family:"IBM Plex Mono",monospace;font-size:calc(2.7*var(--u));letter-spacing:.22em;text-transform:uppercase;color:var(--o)}
+.hist{margin-top:calc(3*var(--u));font-family:"Libre Caslon Text",serif;font-size:calc(4.1*var(--u));line-height:1.5;color:#cfc3b6}
+.sec{margin-top:calc(4*var(--u))}
+.inv{display:flex;flex-wrap:wrap;gap:calc(2*var(--u));margin-top:calc(2*var(--u))}
+.inv span{border:1px solid #3a2e27;background:rgba(255,255,255,.025);padding:calc(1.7*var(--u)) calc(3*var(--u));font-size:calc(3.9*var(--u));letter-spacing:.06em;color:#e2d6c9;display:flex;align-items:center;gap:7px}
+.inv span::before{content:"";width:5px;height:5px;background:var(--o);transform:rotate(45deg)}
+.sel-b{margin-top:calc(5*var(--u));display:flex;justify-content:center}
+.sel-b .btn{width:100%;background:var(--o);color:#0b0706;font-weight:700;padding:calc(3.6*var(--u)) 0;font-size:calc(4.6*var(--u))}
+.sel-b .btn::before,.sel-b .btn::after{border-color:#fff}
+.sel-b .btn i{background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent)}
+.rasc{margin-top:calc(2.2*var(--u));text-align:center;font-family:"IBM Plex Mono",monospace;font-size:calc(2.2*var(--u));letter-spacing:.14em;color:#5c524a;text-transform:uppercase}
+.fadeC{animation:fc .6s ease both}
+@keyframes fc{from{opacity:0;transform:translateY(8px)}}
+
+/* ===== FIM DA PARTE 1 ===== */
+#fim{background:#060403;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 9vw}
+#fim .big{font-family:"Libre Caslon Text",serif;font-weight:700;font-size:calc(14*var(--u));margin:calc(3*var(--u)) 0;color:#fbf6ee}
+#fim p{font-family:"Libre Caslon Text",serif;font-style:italic;color:#a89c90;font-size:calc(4.2*var(--u));line-height:1.5}
+</style>
+</head>
+<body>
+<div id="app">
+  <button class="skip" id="skip">Pular</button>
+
+  <section class="scr" id="intro">
+    <div class="beam"></div><div class="line"></div>
+    <div class="i-logo">
+      <img class="logo" src="logo-frontrow-g.png" alt="FRONTROW Records">
+      <div class="slogan">Do asfalto à primeira fileira</div>
+    </div>
+    <div class="i-bem">
+      <div class="bem1">Bem-vindos à</div>
+      <div class="bem2"><span>Nova</span><span>Escola</span></div>
+      <div class="bem3"></div>
+      <div class="bem4">A noite ensina. A manhã cobra.</div>
+    </div>
+    <div class="go" id="go"><button class="btn pulse" id="goBtn"><i></i>Selecione quem te representa</button></div>
+  </section>
+
+  <section class="scr off" id="sel">
+    <div class="wall"></div>
+    <div class="hint" id="hint"><b>Quatro vultos esperam no escuro.</b><span class="mono">Toque em um para acender a luz</span></div>
+    <div class="prog mono" id="prog"></div>
+    <div class="stage" id="stage"><div class="floor"></div></div>
+    <div class="panel" id="panel"></div>
+  </section>
+
+  <section class="scr off" id="fim">
+    <span class="mono">Parte 1 · escolha</span>
+    <div class="big" id="fimNome"></div>
+    <p>A noite começa às 23h.<br>A próxima parte ainda está sendo construída.</p>
+    <div class="sel-b" style="margin-top:7vw"><button class="btn pulse" id="voltar" style="width:auto;padding-left:8vw;padding-right:8vw;background:transparent;color:#fff"><i></i>Escolher outro</button></div>
+  </section>
+
+  <canvas id="grain" width="140" height="250"></canvas>
+  <div class="vig"></div>
+</div>
+
+<script>
+/* ===== TEXTOS (rascunho: cada um deve ser confirmado/reescrito com o próprio artista) ===== */
+const ARTISTAS=[
+ {id:"torres",nome:"Torres",arq:"O Sábio",hist:"Chega cedo e fala pouco. Enquanto a festa grita, ele escuta a noite inteira e guarda cada detalhe para depois transformar em verso.",inv:["Caderno de rimas","Fone com um lado só","Chave da laje","Moletom velho"]},
+ {id:"prince",nome:"PrinceTheRich",arq:"O Criador",hist:"Vê o que ninguém vê. Os olhos brancos são a marca de quem enxerga a rua de outro jeito e já sai da porta com a ideia pronta.",inv:["Lentes brancas","Celular com a batida","Corrente fina","Jaqueta oversized"]},
+ {id:"lipeh",nome:"MC Lipeh",arq:"O Anfitrião",hist:"Faz qualquer lugar virar festa. Se a noite esfria, é ele quem puxa o coro, acende a energia e garante que ninguém vá embora cedo.",inv:["Boné de aba reta","Corrente","Microfone emprestado","Isqueiro sem gás"]},
+ {id:"lazzaro",nome:"Lazzaro",arq:"O Rebelde",hist:"Não pede licença para entrar. Cresceu ouvindo que não era para ele e transformou cada porta fechada em motivo para escrever mais forte.",inv:["Capuz","Bloco de notas amassado","Fone com fio","Cartão de visita sem nome"]}
+];
+const FRAMES=12, $=id=>document.getElementById(id);
+
+/* ===== GRÃO DE FILME ===== */
+const gc=$("grain"),gx=gc.getContext("2d"),gd=gx.createImageData(gc.width,gc.height);
+setInterval(()=>{const d=gd.data;for(let i=0;i<d.length;i+=4){const v=Math.random()*255;d[i]=d[i+1]=d[i+2]=v;d[i+3]=255}gx.putImageData(gd,0,0)},90);
+
+/* ===== ABERTURA ===== */
+let introOk=false;
+function mostraBotao(){ $("go").classList.add("on") }
+const tBtn=setTimeout(mostraBotao,9300);
+$("skip").onclick=()=>{ if(!introOk){ clearTimeout(tBtn); entrar() } else $("go").classList.add("on") };
+$("goBtn").onclick=entrar;
+function entrar(){
+  if(introOk) return; introOk=true; clearTimeout(tBtn);
+  $("intro").classList.add("off"); $("sel").classList.remove("off"); $("skip").style.display="none";
+  montaPalco();
+}
+
+/* ===== PALCO ===== */
+const imgs={};
+function pre(){ ARTISTAS.forEach(a=>{imgs[a.id]=[];for(let i=0;i<FRAMES;i++){const im=new Image();im.src=`img/${a.id}_${String(i).padStart(2,"0")}.webp`;imgs[a.id].push(im)}}) }
+pre();
+let palcoOk=false,vistos=new Set(),atual=null;
+function montaPalco(){
+  if(palcoOk) return; palcoOk=true;
+  const st=$("stage");
+  ARTISTAS.forEach(a=>{
+    const f=document.createElement("div"); f.className="fig"; f.dataset.id=a.id;
+    f.innerHTML=`<div class="cone"></div><div class="pool"></div><img class="im sh" alt=""><img class="im lit" alt="${a.nome}"><i class="dot"></i>`;
+    f.onclick=()=>escolhe(a.id); st.appendChild(f); a.el=f;
+  });
+  requestAnimationFrame(tick);
+}
+let ultimo=-1;
+function pp(n){const c=FRAMES*2-2;const k=((n%c)+c)%c;return k<FRAMES?k:c-k}
+function tick(t){
+  const n=Math.floor(t/130);
+  if(n!==ultimo){ ultimo=n;
+    ARTISTAS.forEach((a,i)=>{ const k=pp(n+i*3); const s=imgs[a.id][k].src;
+      const sh=a.el.querySelector(".sh"),lit=a.el.querySelector(".lit");
+      if(sh.dataset.k!=k){sh.dataset.k=k;sh.src=s;lit.src=s} });
+  }
+  requestAnimationFrame(tick);
+}
+function escolhe(id){
+  const a=ARTISTAS.find(x=>x.id===id); atual=a; vistos.add(id);
+  document.querySelector("#sel").classList.add("open");
+  ARTISTAS.forEach(x=>{x.el.classList.toggle("sel",x===a); if(vistos.has(x.id)&&x!==a)x.el.classList.add("seen"); });
+  a.el.classList.add("seen");
+  $("hint").style.opacity=0;
+  $("prog").textContent=`${vistos.size} de 4 conhecidos`;
+  const p=$("panel");
+  p.innerHTML=`<div class="fadeC"><div class="pn"><h2>${a.nome}</h2><span class="arq">${a.arq}</span></div>
+   <p class="hist">${a.hist}</p>
+   <div class="sec"><span class="mono">Na mochila desta noite</span><div class="inv">${a.inv.map(i=>`<span>${i}</span>`).join("")}</div></div>
+   <div class="sel-b"><button class="btn" id="ok"><i></i>Selecionar e começar a noite</button></div>
+   <div class="rasc">Textos em rascunho · a confirmar com cada artista</div></div>`;
+  $("ok").onclick=()=>fim(a);
+  requestAnimationFrame(()=>{ document.documentElement.style.setProperty("--ph",p.offsetHeight+"px") });
+  setTimeout(()=>document.documentElement.style.setProperty("--ph",p.offsetHeight+"px"),120);
+  try{localStorage.setItem("ne-vistos",JSON.stringify([...vistos]))}catch(e){}
+}
+function fim(a){
+  try{localStorage.setItem("ne-personagem",a.id)}catch(e){}
+  $("fimNome").textContent=a.nome; $("sel").classList.add("off"); $("fim").classList.remove("off");
+}
+$("voltar").onclick=()=>{ $("fim").classList.add("off"); $("sel").classList.remove("off") };
+addEventListener("resize",()=>{ if(atual) document.documentElement.style.setProperty("--ph",$("panel").offsetHeight+"px") });
+</script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050505">
+<title>Nova Escola · Ficha de teste</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Libre+Caslon+Text:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Permanent+Marker&display=swap">
+<style>
+:root{--o:#ff4300;--u:min(1vw,5.6px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+body{display:flex;justify-content:center}
+.page{width:100%;max-width:560px;padding:calc(4*var(--u)) calc(3.5*var(--u)) calc(10*var(--u));overflow:hidden}
+.mono{font-family:"IBM Plex Mono",monospace;letter-spacing:.16em;text-transform:uppercase;font-size:calc(2.5*var(--u))}
+.top{display:flex;justify-content:space-between;align-items:center;color:#8c7f74;padding:0 calc(1*var(--u)) calc(3*var(--u))}
+
+/* cartão: parede de concreto com cantos de tijolo */
+.card{position:relative;padding:calc(4.5*var(--u));border-radius:calc(2*var(--u));background:
+  radial-gradient(120% 70% at 50% 0,rgba(255,255,255,.1),transparent 60%),
+  linear-gradient(180deg,#8d9293,#767b7d 55%,#6c7173);
+  box-shadow:0 20px 50px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.06)}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='220' height='220' filter='url(%23n)' opacity='.55'/></svg>")}
+.tijolo{position:absolute;width:30%;height:calc(18*var(--u));background:
+  repeating-linear-gradient(0deg,transparent 0 calc(5*var(--u) - 2px),rgba(60,25,15,.55) calc(5*var(--u) - 2px) calc(5*var(--u))),
+  repeating-linear-gradient(90deg,transparent 0 calc(11*var(--u) - 2px),rgba(60,25,15,.55) calc(11*var(--u) - 2px) calc(11*var(--u))),#c0603f;
+  clip-path:polygon(0 0,100% 0,88% 40%,100% 62%,70% 100%,0 100%)}
+.t1{left:0;top:0}.t2{right:0;bottom:0;transform:rotate(180deg)}
+.tag{position:absolute;font-family:"Permanent Marker",cursive;pointer-events:none;filter:blur(.4px);opacity:.82;white-space:nowrap}
+.tag.a{top:calc(1.5*var(--u));right:calc(5*var(--u));font-size:calc(11*var(--u));color:#e9d36a;transform:rotate(-4deg);text-shadow:0 0 6px rgba(233,211,106,.5)}
+.tag.b{bottom:calc(2*var(--u));left:calc(5*var(--u));font-size:calc(9*var(--u));color:#74c7e8;transform:rotate(-3deg);text-shadow:0 0 6px rgba(116,199,232,.5)}
+.tag.c{bottom:calc(2*var(--u));right:calc(6*var(--u));font-size:calc(6*var(--u));color:#9bd8a6;transform:rotate(3deg)}
+
+.inner{position:relative;border:calc(1*var(--u)) solid #2e3335;background:#4a5053;box-shadow:inset 0 0 30px rgba(0,0,0,.45);padding:calc(3*var(--u));margin-top:calc(9*var(--u));margin-bottom:calc(9*var(--u))}
+.head{display:flex;gap:calc(3*var(--u))}
+.ret{position:relative;width:calc(39*var(--u));flex:none;border:calc(.9*var(--u)) solid #111;background:#222}
+.ret img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.plate{position:absolute;left:50%;top:calc(-3.2*var(--u));transform:translateX(-50%);background:#f4d34a;color:#111;border:2px solid #111;font:700 calc(3.6*var(--u))/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;padding:calc(.8*var(--u)) calc(2.5*var(--u));white-space:nowrap;text-transform:uppercase}
+.info{flex:1;display:flex;flex-direction:column;justify-content:space-between;font-size:calc(3.7*var(--u));letter-spacing:.05em;text-transform:uppercase;color:#f3efe8;line-height:1.35}
+.info b{font-weight:600;color:#f3efe8}.info span{color:#c6d0d3}
+.notas{margin-top:calc(2.5*var(--u))}
+.n{display:flex;align-items:center;gap:calc(2*var(--u));margin:calc(1*var(--u)) 0;font-size:calc(3.4*var(--u));letter-spacing:.05em;text-transform:uppercase}
+.n em{font-style:normal;width:calc(19*var(--u));color:#d9e0e2}
+.n i{flex:1;height:calc(2.2*var(--u));background:#2a2f31;position:relative;overflow:hidden}
+.n i::after{content:"";position:absolute;inset:0;width:var(--v);background:linear-gradient(90deg,#c43a0c,var(--o));transform-origin:left;animation:barra 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes barra{from{transform:scaleX(0)}}
+.n u{text-decoration:none;background:#0e0e0e;color:#fff;width:calc(7*var(--u));text-align:center;font-weight:700;padding:1px 0}
+
+.lab{margin:calc(3*var(--u)) 0 calc(1.5*var(--u));color:#e1e8ea}
+.board{position:relative;height:calc(128*var(--u));background:#5a6063;border:calc(.9*var(--u)) solid #2a2f31;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.board svg{position:absolute;inset:0;width:100%;height:100%}
+.board svg path{stroke:#20262a;stroke-width:1.5;fill:none;vector-effect:non-scaling-stroke}
+.corpo{position:absolute;left:50%;bottom:calc(3*var(--u));height:calc(94*var(--u));transform:translateX(-50%);filter:drop-shadow(0 6px 8px rgba(0,0,0,.4));animation:resp 4.2s ease-in-out infinite}
+@keyframes resp{50%{transform:translateX(-50%) translateY(-3px)}}
+.it{position:absolute;width:calc(21*var(--u));height:calc(24*var(--u));display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35));opacity:0;animation:entra .6s ease forwards}
+.it img{max-width:100%;max-height:calc(20*var(--u));display:block}
+@keyframes entra{from{opacity:0;transform:scale(.7) rotate(-6deg)}to{opacity:1;transform:none}}
+.it:nth-of-type(1){left:calc(3*var(--u));top:calc(5*var(--u));animation-delay:.2s}
+.it:nth-of-type(2){left:calc(3*var(--u));top:calc(47*var(--u));animation-delay:.35s}
+.it:nth-of-type(3){left:calc(3*var(--u));top:calc(89*var(--u));animation-delay:.5s}
+.it:nth-of-type(4){right:calc(3*var(--u));top:calc(5*var(--u));animation-delay:.65s}
+.it:nth-of-type(5){right:calc(3*var(--u));top:calc(47*var(--u));animation-delay:.8s}
+.it:nth-of-type(6){right:calc(3*var(--u));top:calc(89*var(--u));animation-delay:.95s}
+.rot{position:absolute;left:0;right:0;text-align:center;bottom:calc(1.5*var(--u));color:#a9b4b7;font-size:calc(2.5*var(--u))}
+
+.hist{margin:calc(5*var(--u)) calc(1*var(--u)) 0;font-family:"Libre Caslon Text",serif;font-size:calc(4.2*var(--u));line-height:1.55;color:#d6cbbd}
+.hist b{display:block;font-family:"IBM Plex Mono",monospace;font-weight:500;font-size:calc(2.5*var(--u));letter-spacing:.18em;text-transform:uppercase;color:var(--o);margin-bottom:calc(1.5*var(--u))}
+.btn{display:block;width:100%;margin-top:calc(5*var(--u));background:var(--o);border:0;color:#0b0706;font:700 calc(4.6*var(--u))/1 "Barlow Condensed",sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:calc(3.8*var(--u)) 0;cursor:pointer}
+.rasc{margin-top:calc(2.5*var(--u));text-align:center;color:#5c524a;font-size:calc(2.2*var(--u))}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top mono"><span>Nova Escola · ficha de teste</span><span>Estilo em avaliação</span></div>
+
+  <div class="card">
+    <div class="tijolo t1"></div><div class="tijolo t2"></div>
+    <div class="tag a">PRINCE</div><div class="tag b">Nova Escola</div><div class="tag c">2026</div>
+
+    <div class="inner">
+      <div class="head">
+        <div class="ret"><div class="plate">Prince</div><img src="ficha/retrato.webp" alt="PrinceTheRich"></div>
+        <div class="info">
+          <div><b>Nome:</b> <span>PrinceTheRich</span></div>
+          <div><b>Arquétipo:</b> <span>O Criador</span></div>
+          <div><b>Turno:</b> <span>Noite</span></div>
+          <div><b>Marca:</b> <span>Olhos brancos</span></div>
+        </div>
+      </div>
+
+      <div class="notas">
+        <div class="mono lab" style="margin:0 0 6px">Notas da Nova Escola</div>
+        <div class="n"><em>Rima</em><i style="--v:80%"></i><u>8</u></div>
+        <div class="n"><em>Presença</em><i style="--v:90%"></i><u>9</u></div>
+        <div class="n"><em>Estilo</em><i style="--v:100%"></i><u>10</u></div>
+        <div class="n"><em>Visão</em><i style="--v:100%"></i><u>10</u></div>
+        <div class="n"><em>Rua</em><i style="--v:70%"></i><u>7</u></div>
+      </div>
+
+      <div class="mono lab">Na mochila desta noite</div>
+      <div class="board">
+        <svg viewBox="0 0 76 128" preserveAspectRatio="none">
+          <path d="M24 17 L32 42"/><path d="M24 59 L29 66"/><path d="M24 101 L31 92"/>
+          <path d="M52 17 L44 42"/><path d="M52 59 L47 66"/><path d="M52 101 L45 92"/>
+        </svg>
+        <img class="corpo" src="ficha/corpo.webp" alt="">
+        <div class="it"><img src="ficha/lentes.webp" alt="Lentes brancas"></div>
+        <div class="it"><img src="ficha/celular.webp" alt="Celular com a batida"></div>
+        <div class="it"><img src="ficha/corrente.webp" alt="Corrente fina"></div>
+        <div class="it"><img src="ficha/fone.webp" alt="Fone grande"></div>
+        <div class="it"><img src="ficha/jaqueta.webp" alt="Jaqueta oversized"></div>
+        <div class="it"><img src="ficha/chave.webp" alt="Chave de casa"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hist"><b>História</b>Vê o que ninguém vê. Os olhos brancos são a marca de quem enxerga a rua de outro jeito e já sai da porta com a ideia pronta.</div>
+  <button class="btn">Selecionar e começar a noite</button>
+  <div class="rasc mono">Textos, notas e objetos em rascunho · a confirmar com o artista</div>
+</div>
+</body>
+</html>

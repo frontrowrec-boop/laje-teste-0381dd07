@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#050505">
-<title>Nova Escola · Parte 1</title>
+<title>Nova Escola</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icone/icone.svg"><link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Nova Escola">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Permanent+Marker&display=swap">
 <style>
@@ -19,7 +22,7 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 .mono{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:max(13px,calc(3.5*var(--u)));color:#b9aa9d}
 
 /* ===== ABERTURA ===== */
-#intro{background:#040302;overflow:hidden}
+#intro{--u:min(1vw,5.6px,.57vh);background:#040302;overflow:hidden}
 #embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 .i-wall{position:absolute;inset:0;opacity:0;animation:wallin 2.4s 4.1s ease forwards;background:
   radial-gradient(95% 48% at 50% 48%,rgba(255,67,0,.42),rgba(255,67,0,.10) 55%,transparent 78%),
@@ -33,8 +36,13 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 @keyframes logo{0%{opacity:0;filter:blur(18px) brightness(2.2);transform:scale(1.25)}55%{opacity:1;filter:blur(0) brightness(1.6)}100%{opacity:1;filter:none;transform:scale(1)}}
 .slogan{margin-top:calc(6*var(--u));font-family:"Barlow",system-ui,sans-serif;font-size:calc(4.3*var(--u));letter-spacing:0;color:#d9cdbf;font-weight:500;white-space:nowrap;clip-path:inset(0 100% 0 0);animation:type 1.1s 1.6s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes type{to{clip-path:inset(0 -2% 0 0)}}
-.i-bem{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;visibility:hidden;animation:show 0s 4.1s forwards}
+.i-bem{position:absolute;inset:0;padding-bottom:calc(12*var(--u));z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;visibility:hidden;animation:show 0s 4.1s forwards}
 @keyframes show{to{visibility:visible}}
+.ne{height:calc(17*var(--u));overflow:visible;margin-bottom:calc(4*var(--u))}
+.ne .n{fill:#fbf4ea;clip-path:inset(100% 0 0 0);animation:nsobe .5s 4.1s cubic-bezier(.3,.9,.2,1) forwards}
+@keyframes nsobe{to{clip-path:inset(0)}}
+.ne .e{fill:var(--o);opacity:0;transform:translateX(260px);animation:fileira .38s calc(4.42s + var(--i)*.12s) cubic-bezier(.2,1.2,.3,1) forwards}
+@keyframes fileira{to{opacity:1;transform:none}}
 .flash{position:absolute;inset:0;z-index:4;background:radial-gradient(60% 40% at 50% 50%,#ffd2b0,#ff4300 50%,transparent 75%);opacity:0;pointer-events:none;animation:fl .9s 5s ease-out forwards}
 @keyframes fl{0%{opacity:.85}100%{opacity:0}}
 .bem1{font-family:"Permanent Marker",cursive;font-size:calc(9*var(--u));color:var(--o);transform:rotate(-4deg);margin-bottom:calc(1*var(--u));clip-path:inset(0 100% 0 0);animation:draw .9s 4.2s cubic-bezier(.6,0,.2,1) forwards;text-shadow:0 0 18px rgba(255,67,0,.5)}
@@ -143,6 +151,7 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
       <div class="slogan">Do asfalto à primeira fileira</div>
     </div>
     <div class="i-bem">
+      <svg class="ne" viewBox="0 0 590 600" aria-hidden="true"><path class="n" d="M0 0H118L232 330V0H350V600H232L118 270V600H0Z"/><path class="e" style="--i:0" d="M372 0H590V128H372Z"/><path class="e" style="--i:1" d="M372 236H556V364H372Z"/><path class="e" style="--i:2" d="M372 472H590V600H372Z"/></svg>
       <div class="bem1">Bem-vindos à</div>
       <div class="bem2">
         <div class="l1"><b style="--i:0;--r:-8deg">N</b><b style="--i:1;--r:6deg">O</b><b style="--i:2;--r:-5deg">V</b><b style="--i:3;--r:9deg">A</b></div>

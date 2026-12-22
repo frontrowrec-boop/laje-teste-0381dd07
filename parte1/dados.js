@@ -78,7 +78,7 @@ Object.values(ARTISTAS).forEach(a=>{const v=s=>s+"?v=2215";a.corpo=v(a.corpo);a.
 Object.keys(ARTISTAS).forEach(k=>{const a=ARTISTAS[k];a.palco=a.corpo="palco/"+k+".webp?v=3";a.retrato="palco/"+k+"_retrato.webp?v=3"});
 /* video girando na selecao: caixa do corpo no primeiro quadro (cx, topo e base em pixels de 512x1120) */
 const GIRA={mosca:{cx:.5059,topo:64,base:1080},torres:{cx:.5039,topo:134,base:1072},prince:{cx:.4941,topo:114,base:1072},lipeh:{cx:.4668,topo:56,base:1064},lazzaro:{cx:.5117,topo:134,base:1076}};
-Object.keys(GIRA).forEach(k=>{ARTISTAS[k].palco="palco/"+k+"_sel.webp?v=2";GIRA[k].v="palco/"+k+"_gira.mp4?v=2"});
+Object.keys(GIRA).forEach(k=>{ARTISTAS[k].palco="palco/"+k+"_sel.webp?v=3";GIRA[k].v="palco/"+k+"_gira.mp4?v=3"});
 /* pontos do corpo (pose nova) onde cada fio da ficha prende */
 const PONTOS={
  torres:{colar:[.5,.28],moletom:[.2,.4],caderno:[.3,.58],coroa:[.62,.275],relogio:[.92,.5],tenis:[.8,.97]},

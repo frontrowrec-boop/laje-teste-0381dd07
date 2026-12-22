@@ -292,6 +292,7 @@ function fim(a){
     };
     $("fases").appendChild(b);
   });
+  try{const q=JSON.parse(localStorage.getItem("ne-rockstar")||"[]");if(["torres","prince","lipeh"].every(x=>q.includes(x))){const b=document.createElement("button");b.className="fase go2";b.innerHTML='<span class="h">▶</span><span><b>Rockstar</b><small>A faixa completa</small></span>';b.onclick=()=>location.href="porao.html?a="+a.id+"&completa=1";$("fases").appendChild(b)}}catch(e){}
   $("sel").classList.add("off"); $("fim").classList.remove("off");
 }
 $("voltar").onclick=()=>{ $("fim").classList.add("off"); $("sel").classList.remove("off") };

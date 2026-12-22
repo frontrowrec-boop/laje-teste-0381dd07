@@ -73,4 +73,14 @@ mosca:{faixas:["rockstar","festa","sombras","consequencias"],id:"mosca",nome:"m0
 };
 
 /* versão das imagens (evita cache antigo) */
-Object.values(ARTISTAS).forEach(a=>{const v=s=>s+"?v=2212";a.corpo=v(a.corpo);a.retrato=v(a.retrato);a.itens.forEach(i=>i.f=v(i.f))});
+Object.values(ARTISTAS).forEach(a=>{const v=s=>s+"?v=2213";a.corpo=v(a.corpo);a.retrato=v(a.retrato);a.itens.forEach(i=>i.f=v(i.f))});
+/* personagens em render: selecao, fichas e porao */
+Object.keys(ARTISTAS).forEach(k=>{const a=ARTISTAS[k];a.palco=a.corpo="palco/"+k+".webp?v=1";a.retrato="palco/"+k+"_retrato.webp?v=1"});
+/* pontos do corpo (pose nova) onde cada fio da ficha prende */
+const PONTOS={
+ torres:{colar:[.5,.28],moletom:[.2,.4],caderno:[.3,.58],coroa:[.62,.275],relogio:[.92,.5],tenis:[.8,.97]},
+ prince:{fone:[.42,.2],isqueiro:[.06,.55],jaqueta:[.2,.4],corrente:[.5,.26],aneis:[.95,.56],maco:[.7,.6]},
+ lipeh:{bone:[.47,.02],moletom:[.25,.35],pochete:[.32,.56],oculos:[.56,.085],corrente:[.5,.26],relogio:[.93,.49]},
+ lazzaro:{oculos:[.45,.055],dichavador:[.3,.58],moeda:[.05,.57],baseado:[.68,.42],corrente:[.54,.25],bone:[.95,.58]},
+ mosca:{bone:[.52,.05],guitarra:[.05,.56],skate:[.2,.97],fone:[.5,.19],notebook:[.58,.32],controlador:[.95,.56]}};
+Object.keys(PONTOS).forEach(k=>ARTISTAS[k].lig.forEach(l=>{const p=PONTOS[k][l[0]];if(p){l[2]=p[0];l[3]=p[1]}}));

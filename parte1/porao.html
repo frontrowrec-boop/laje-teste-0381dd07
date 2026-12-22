@@ -100,6 +100,25 @@ const IM={},SIL={};
 const CAST=["torres","prince","lipeh"].map(k=>ARTISTAS[k]);
 const MOSCA=ARTISTAS.mosca;
 [...CAST,MOSCA].forEach(a=>{const i=new Image();i.onload=()=>{const o=document.createElement("canvas");o.width=i.naturalWidth;o.height=i.naturalHeight;const x=o.getContext("2d");x.drawImage(i,0,0);x.globalCompositeOperation="source-in";x.fillStyle="#050302";x.fillRect(0,0,o.width,o.height);SIL[a.id]=o};i.src="palco/"+a.id+"_show.webp?v=3";IM[a.id]=i});
+/* os quatro no palco em movimento: um video so (cor em cima, transparencia embaixo); quem voce escolheu canta */
+const SHOW=(()=>{
+  const V="?v=1",ORD=["mosca","torres","prince","lipeh"],CX={mosca:[27,463,109.5],torres:[42,461,109.5],prince:[60,459,109],lipeh:[27,458,109.5]},c=document.createElement("canvas"),v=document.createElement("video"),s={ok:false,c,v,lit:[0,0,0,0]};
+  c.width=880;c.height=480;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";
+  const x=c.getContext("webgl",{premultipliedAlpha:true,alpha:true});let vivo=!!x,uL;
+  if(vivo){const sh=(t,q)=>{const o=x.createShader(t);x.shaderSource(o,q);x.compileShader(o);return o},p=x.createProgram();
+    x.attachShader(p,sh(x.VERTEX_SHADER,"attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}"));
+    x.attachShader(p,sh(x.FRAGMENT_SHADER,"precision mediump float;varying vec2 u;uniform sampler2D t;uniform vec4 l;void main(){float y=clamp(u.y,.003,.997)*.5;float a=smoothstep(.05,.96,texture2D(t,vec2(u.x,y+.5)).r);vec3 c=min(texture2D(t,vec2(u.x,y)).rgb,vec3(a));float k=u.x<.25?l.x:u.x<.5?l.y:u.x<.75?l.z:l.w;gl_FragColor=vec4(c*k,a);}"));
+    x.bindAttribLocation(p,0,"p");x.linkProgram(p);vivo=x.getProgramParameter(p,x.LINK_STATUS);
+    if(vivo){x.useProgram(p);x.bindBuffer(x.ARRAY_BUFFER,x.createBuffer());x.bufferData(x.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),x.STATIC_DRAW);x.enableVertexAttribArray(0);x.vertexAttribPointer(0,2,x.FLOAT,false,0,0);uL=x.getUniformLocation(p,"l");
+      x.bindTexture(x.TEXTURE_2D,x.createTexture());[[x.TEXTURE_WRAP_S,x.CLAMP_TO_EDGE],[x.TEXTURE_WRAP_T,x.CLAMP_TO_EDGE],[x.TEXTURE_MIN_FILTER,x.LINEAR],[x.TEXTURE_MAG_FILTER,x.LINEAR]].forEach(([a,b])=>x.texParameteri(x.TEXTURE_2D,a,b))}
+    c.addEventListener("webglcontextlost",()=>{vivo=false;s.ok=false})}
+  s.liga=()=>{if(vivo&&v.paused)v.play().catch(()=>{})};
+  s.pinta=()=>{if(!vivo||v.readyState<2)return s.ok=false;try{x.texImage2D(x.TEXTURE_2D,0,x.RGB,x.RGB,x.UNSIGNED_BYTE,v);x.uniform4fv(uL,s.lit);x.drawArrays(x.TRIANGLE_STRIP,0,4);s.ok=true}catch(e){vivo=false;s.ok=false}};
+  /* desenha a pessoa com os pes em (cx,base) e altura ah */
+  s.poe=(id,cx,base,ah)=>{const i=ORD.indexOf(id),[t,b,m]=CX[id],k=ah/(b-t);g.drawImage(c,i*220,0,220,480,cx-m*k,base-b*k,220*k,480*k)};
+  s.luz=(id,l)=>{s.lit[ORD.indexOf(id)]=l};
+  if(vivo){v.src="palco/show_"+(ORD.includes(ID)?ID:"torres")+".mp4"+V;s.liga();document.addEventListener("visibilitychange",()=>{if(document.hidden)v.pause();else s.liga()})}
+  return s})();
 /* porao em 3D (duas luzes: apagado e quente), mesa e plateia */
 const CEN={};["porao_a","porao_b","mesa","plateia"].forEach(k=>{const i=new Image();i.onload=()=>{CEN[k]=i;if(window.createImageBitmap)createImageBitmap(i).then(b=>CEN[k]=b).catch(()=>{})};i.src="palco/"+k+".webp?v=2"});
 function fundo(img,al){ // 1380x1200 = 4.6 x 4.0 m; pes dos artistas a 79.2% da altura
@@ -137,7 +156,7 @@ fetch(ARQ+".json"+VER).then(r=>r.json()).then(d=>{BPM=d.bpm;FASE=d.fase;CONTA=d.
 
 function tempo(){return audio?audio.currentTime-OFFSET:0}
 function comeca(){
-  novo();fimF=false;if(typeof tvis!=="undefined"){tvis=-1;abre=0;hitIdx=0}
+  SHOW.liga();novo();fimF=false;if(typeof tvis!=="undefined"){tvis=-1;abre=0;hitIdx=0}
   audio=new Audio(ARQ+".mp3"+VER);audio.preload="auto";
   audio.onended=()=>{ if(!fimF) acaba() };
   const t0=performance.now();
@@ -221,6 +240,7 @@ function cena(t,dt){
   // frase pichada
   {const F=frase();F.l.forEach((L,i)=>{const x=W/2-L.wd/2,y=H*(.122+i*.054)-F.fs*1.15;g.drawImage(L.c[0],x,y,L.wd,L.hg);const u=Math.max(0,Math.min(1,prog*2-i));if(u>0){const lg=12+(L.wd-24)*u;g.drawImage(L.c[1],0,0,lg*DPR,L.c[1].height,x,y,lg,L.hg)}})}
   // palco: artistas e m0sca
+  SHOW.pinta();
   const base=H*.475,ah=Math.min(H*.262,W*.245/.48);
   const pos=[.362,.617,.872];
   CAST.forEach((a,i)=>cantor(a,W*pos[i],base,ah,t,hy));
@@ -250,16 +270,18 @@ function cantor(a,cx,base,ah,t,hy){
   const gr=g.createLinearGradient(cx,0,cx,base);gr.addColorStop(0,`rgba(255,210,150,${.0})`);gr.addColorStop(1,`rgba(255,170,90,${.35*lit})`);
   g.save();g.translate(cx,base);g.scale(1,.16);const ch=g.createRadialGradient(0,0,2,0,0,w*.62);ch.addColorStop(0,`rgba(255,150,80,${.55*lit})`);ch.addColorStop(1,"rgba(255,90,20,0)");g.fillStyle=ch;g.beginPath();g.arc(0,0,w*.62,0,7);g.fill();g.restore();
   const y=base-ah+bob;
-  if(SIL[a.id]){g.drawImage(SIL[a.id],cx-w/2,y,w,ah)}
-  g.globalAlpha=lit;g.drawImage(im,cx-w/2,y,w,ah);g.globalAlpha=1;
+  SHOW.luz(a.id,Math.min(1,.10+lit*.95));
+  if(SHOW.ok)SHOW.poe(a.id,cx,base-pulse*ah*.008,ah);
+  else{if(SIL[a.id])g.drawImage(SIL[a.id],cx-w/2,y,w,ah);g.globalAlpha=lit;g.drawImage(im,cx-w/2,y,w,ah);g.globalAlpha=1}
   if(eu){g.fillStyle="#ff4300";g.font=`${Math.round(W*.034)}px Anton, sans-serif`;g.textAlign="center";const ty=y-6;g.lineWidth=4;g.strokeStyle="rgba(5,3,2,.85)";g.lineJoin="round";g.strokeText("VOCÊ",cx,ty);g.fillStyle="#fff3e4";g.fillText("VOCÊ",cx,ty);g.fillStyle="#ff4300";g.beginPath();g.moveTo(cx-6,ty+4);g.lineTo(cx+6,ty+4);g.lineTo(cx,ty+11);g.fill()}
 }
 function mosca(cx,base,ah,t,hy){
   const im=IM.mosca;if(!im||!im.naturalWidth)return;
   const w=ah*im.naturalWidth/im.naturalHeight,eu=!SECRETA&&EU.id==="mosca";
   const lit=Math.min(1,.18+hy*.9+(eu?.4:0));
-  if(SIL.mosca)g.drawImage(SIL.mosca,cx-w/2,base-ah,w,ah);
-  g.globalAlpha=lit;g.drawImage(im,cx-w/2,base-ah-pulse*3,w,ah);g.globalAlpha=1;
+  SHOW.luz("mosca",Math.min(1,.10+lit*.95));
+  if(SHOW.ok)SHOW.poe("mosca",cx,base,ah);
+  else{if(SIL.mosca)g.drawImage(SIL.mosca,cx-w/2,base-ah,w,ah);g.globalAlpha=lit;g.drawImage(im,cx-w/2,base-ah-pulse*3,w,ah);g.globalAlpha=1}
   const mw=w*1.22,my=base-ah*.52;
   if(CEN.mesa)g.drawImage(CEN.mesa,cx-mw/2,base-mw*.985,mw,mw);
   if(eu){g.fillStyle="#ff4300";g.font=`${Math.round(W*.034)}px Anton, sans-serif`;g.textAlign="center";const ty=base-ah-8;g.lineWidth=4;g.strokeStyle="rgba(5,3,2,.85)";g.lineJoin="round";g.strokeText("VOCÊ",cx,ty);g.fillStyle="#fff3e4";g.fillText("VOCÊ",cx,ty);g.fillStyle="#ff4300";g.beginPath();g.moveTo(cx-6,ty+4);g.lineTo(cx+6,ty+4);g.lineTo(cx,ty+11);g.fill()}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="../icone/icone.svg"><link rel="apple-touch-icon" href="../icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Nova Escola">
+<meta name="theme-color" content="#050403">
+<title>Nova Escola · 01h · A festa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Permanent+Marker&display=swap">
+<style>
+:root{--o:#ff4300;--u:min(1vw,5.2px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{height:100%;background:#030201;color:#f2ece4;font-family:"Barlow",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+#app{position:fixed;inset:0;margin:auto;max-width:520px;background:#050403;overflow:hidden;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+.ov{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 calc(6*var(--u)) calc(env(safe-area-inset-bottom) + 6*var(--u));transition:opacity .5s,visibility .5s}
+.ov::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,3,2,.15),rgba(5,3,2,.80) 38%,#050302 62%)}
+.ov>*{position:relative}
+.ov.off{opacity:0;visibility:hidden;pointer-events:none}
+.mono{font:600 max(14px,calc(3.8*var(--u)))/1.3 "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#c4b5a8}
+.t1{font-family:"Anton",sans-serif;font-weight:400;font-size:max(44px,calc(17*var(--u)));line-height:.98;text-transform:uppercase;margin:calc(1.5*var(--u)) 0;color:#fbf6ee;text-shadow:calc(.6*var(--u)) calc(.6*var(--u)) 0 var(--o)}
+.p{font:500 max(16px,calc(4.2*var(--u)))/1.45 "Barlow",system-ui,sans-serif;color:#d9ccbe;max-width:34ch}
+.lic{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(2.4*var(--u));width:100%;margin:calc(5*var(--u)) 0}
+.lic div{border-top:2px solid var(--o);padding-top:calc(2*var(--u));text-align:left}
+.lic b{display:block;font:400 max(18px,calc(5.2*var(--u)))/1 "Anton",sans-serif;text-transform:uppercase;color:#fff3e4;margin-bottom:5px}
+.lic span{font:500 max(14px,calc(3.7*var(--u)))/1.3 "Barlow",sans-serif;color:#cdbfb1;display:block}
+.quem{display:flex;gap:calc(2.6*var(--u));margin:calc(2.4*var(--u)) 0 0}
+.quem button{background:none;border:0;padding:0;color:#b8a99c;cursor:pointer;width:calc(17*var(--u));min-width:62px;font:600 max(14px,calc(3.6*var(--u)))/1.2 "Barlow Condensed",sans-serif;letter-spacing:.04em}
+.quem i{display:block;aspect-ratio:1;background-size:cover;background-position:50% 20%;filter:grayscale(1) brightness(.55);outline:2px solid #3a2a22;margin-bottom:6px;transition:filter .2s,outline-color .2s}
+.quem .on{color:#fff3e4}.quem .on i{filter:none;outline:3px solid var(--o)}
+.btn{background:var(--o);border:0;color:#120904;font:400 max(19px,calc(5.2*var(--u))) "Anton",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:calc(3.4*var(--u)) calc(9*var(--u));cursor:pointer;clip-path:polygon(2% 0,100% 0,98% 100%,0 100%);margin-top:calc(5*var(--u));min-height:52px}
+a.btn{text-decoration:none;display:inline-block}
+.btn.sec{background:none;color:#e7dacb;border:1px solid #6a5143;clip-path:none;font-size:max(16px,calc(4*var(--u)));padding:calc(2.6*var(--u)) calc(7*var(--u));margin-top:calc(3*var(--u))}
+.btn:disabled{background:#4b2412;color:#d9b7a4}
+.btn:focus-visible,.quem button:focus-visible{outline:3px solid #fff3e4;outline-offset:3px}
+.res{display:flex;gap:calc(7*var(--u));margin:calc(3*var(--u)) 0 calc(1*var(--u))}
+.res b{display:block;font:400 max(28px,calc(9*var(--u)))/1.1 "Anton",sans-serif;color:var(--o)}
+#fim::before{background:linear-gradient(180deg,transparent 30%,rgba(5,3,2,.86) 58%,#050302 80%)}
+.sair{position:absolute;left:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:12;background:none;border:0;color:#e7ddd0;text-shadow:0 1px 4px #000;font:600 16px "Barlow",system-ui,sans-serif;letter-spacing:.08em;padding:12px;min-height:44px;text-transform:uppercase;cursor:pointer;clip-path:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas>
+  <video id="v" muted loop playsinline preload="auto"></video>
+  <div class="ov" id="ini">
+    <button class="sair" id="sair">‹ Sair</button>
+    <div class="mono">01h · Festa Privada</div>
+    <h1 class="t1">A cabine</h1>
+    <p class="p">Agora o DJ é você. A casa está quase vazia: segure a festa até lotar.</p>
+    <div class="lic">
+      <div><b>Segura</b><span>Dedo parado no disco da esquerda</span></div>
+      <div><b>Risca</b><span>Vai e volta no disco da direita</span></div>
+      <div><b>Puxa</b><span>Suba o botão e solte no drop</span></div>
+    </div>
+    <div class="mono">Quem está na pista com você</div>
+    <div class="quem" id="quem"></div>
+    <button class="btn" id="go" disabled>Carregando</button>
+  </div>
+  <div class="ov off" id="fim">
+    <div class="mono" id="fq"></div>
+    <div class="t1" id="ft">Casa cheia</div>
+    <div class="res"><div><b id="fa">0</b><span class="mono">na casa</span></div><div><b id="fb">0/15</b><span class="mono">no tempo</span></div></div>
+    <p class="p" id="fala" style="margin-top:8px">A luz da janela não era farol. Pega o carro.</p>
+    <a class="btn" id="seg" href="../sombras/">Fugir · 03h Sombras</a>
+    <button class="btn sec" id="de">Tocar de novo</button>
+    <button class="btn sec" id="noite">Voltar para a noite</button>
+  </div>
+</div>
+<script src="jogo.js?v=1"></script>
+<script>
+/* ligacao com o app da noite */
+function neLembra(id){try{localStorage.setItem("ne-personagem",id)}catch(e){}}
+function neFeito(k,id){try{const f=JSON.parse(localStorage.getItem(k)||"[]");if(!f.includes(id))f.push(id);localStorage.setItem(k,JSON.stringify(f))}catch(e){}}
+const naNoite=()=>location.href="../index.html?noite="+EU;
+document.getElementById("sair").onclick=document.getElementById("noite").onclick=naNoite;
+new MutationObserver(()=>{const f=document.getElementById("fim");if(f.classList.contains("off"))return;neFeito("ne-festa",EU);
+  const corre=EU!=="lipeh",s=document.getElementById("seg");s.style.display=corre?"":"none";s.href="../sombras/?a="+EU;
+  document.getElementById("fala").textContent=corre?"A luz da janela não era farol. Pega o carro.":"A luz da janela não era farol. Quem foge de carro são os outros.";}).observe(document.getElementById("fim"),{attributes:true,attributeFilter:["class"]});
+document.getElementById("quem").addEventListener("click",()=>neLembra(EU));
+</script>
+</body>
+</html>

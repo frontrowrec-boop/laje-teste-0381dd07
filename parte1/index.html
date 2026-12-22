@@ -338,15 +338,15 @@ addEventListener("message",e=>{
 });
 const FASES=[
  {id:"rockstar",h:"23h",n:"O porão",f:"Rockstar",pronta:true,arq:"porao.html",im:"porao",px:"50%",cor:"#ff4300"},
- {id:"festa",h:"01h",n:"A festa",f:"Festa Privada",pronta:false,im:"festa",cor:"#ff5a1a"},
- {id:"sombras",h:"03h",n:"O beco",f:"Sombras",pronta:false,im:"beco",cor:"#ff8a3d"},
+ {id:"festa",h:"01h",n:"A festa",f:"Festa Privada",pronta:true,arq:"festa/index.html",im:"festa",cor:"#ff5a1a"},
+ {id:"sombras",h:"03h",n:"A fuga",f:"Sombras",pronta:true,arq:"sombras/index.html",im:"beco",cor:"#ff8a3d"},
  {id:"consequencias",h:"06h",n:"A laje",f:"Consequências do Trap",pronta:false,im:"laje",cor:"#ffd0a0"}];
 const cara=(x,eu)=>`<i class="cr${eu?" eu":""}" style="background-image:url('${x.retrato}')"></i>`;
 const NUM=["nenhuma hora","uma hora","duas horas","três horas","quatro horas"];
 function fim(a){
   try{localStorage.setItem("ne-personagem",a.id)}catch(e){}
   $("heroi").src=a.retrato; $("fimNome").textContent=nomeDe(a); $("fimNome").style.textTransform=a.id==="mosca"?"none":""; $("fimNome").style.fontSize=nomeDe(a).length>11?"calc(14.2*var(--u))":""; $("fimArq").textContent=a.arq;
-  let feitos=[];try{feitos=JSON.parse(localStorage.getItem("ne-rockstar")||"[]")}catch(e){}
+  const ja=k=>{try{return JSON.parse(localStorage.getItem("ne-"+k)||"[]")}catch(e){return []}},feitos=ja("rockstar");
   const minhas=FASES.filter(f=>a.faixas.includes(f.id)).length;
   $("resumo").textContent=`${nomeDe(a)} está em ${NUM[minhas]} desta noite.`;
   const cx=$("fases");cx.innerHTML="";
@@ -354,7 +354,7 @@ function fim(a){
     const nela=a.faixas.includes(f.id),joga=nela&&f.pronta,quem=LISTA.filter(x=>x.faixas.includes(f.id)).sort((x,y)=>(x.id==="mosca")-(y.id==="mosca"));
     const d=document.createElement("div");d.className="hora"+(joga?" jogar":nela?"":" fora");d.style.setProperty("--i",i);d.style.setProperty("--cor",f.cor);if(f.px)d.style.setProperty("--px",f.px);
     d.innerHTML=`<button class="cena"><img src="palco/hora_${f.im}.webp?v=3" alt=""><span class="hr">${f.h}</span><span class="caras">${quem.map(x=>cara(x,x===a)).join("")}</span>
-      <span class="leg"><span><b>${f.n}</b><small>${f.f}</small></span>${joga?`<span class="joga">${feitos.includes(a.id)?"Jogar de novo":"Jogar"}</span>`:`<span class="breve">${nela?"Em breve":"Fora desta faixa"}</span>`}</span></button>${nela?"":`<div class="troca"><p>${nomeDe(a)} não está em ${f.f}. Entre como:</p><div>${quem.map(x=>`<button data-id="${x.id}">${cara(x)}${nomeDe(x)}</button>`).join("")}</div></div>`}`;
+      <span class="leg"><span><b>${f.n}</b><small>${f.f}</small></span>${joga?`<span class="joga">${ja(f.id).includes(a.id)?"Jogar de novo":"Jogar"}</span>`:`<span class="breve">${nela?"Em breve":"Fora desta faixa"}</span>`}</span></button>${nela?"":`<div class="troca"><p>${nomeDe(a)} não está em ${f.f}. Entre como:</p><div>${quem.map(x=>`<button data-id="${x.id}">${cara(x)}${nomeDe(x)}</button>`).join("")}</div></div>`}`;
     const b=d.querySelector(".cena");
     b.onclick=()=>{ if(joga){location.href=f.arq+"?a="+a.id;return} if(!nela){d.classList.toggle("ab");return} b.classList.remove("tr");void b.offsetWidth;b.classList.add("tr") };
     d.querySelectorAll(".troca button").forEach(t=>t.onclick=()=>{ const n=ARTISTAS[t.dataset.id]; if(atual)atual=n; fim(n); $("fim").scrollTo({top:0,behavior:"smooth"}) });

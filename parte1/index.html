@@ -127,52 +127,53 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 
 #fim{background:#060403;overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #fim::-webkit-scrollbar{display:none}
-.heroi{position:absolute;left:0;right:0;top:0;height:calc(96*var(--u));overflow:hidden;background:radial-gradient(80% 66% at 66% 44%,rgba(196,56,10,.85),rgba(120,34,6,.5) 50%,transparent 88%)}
-.heroi img{position:absolute;right:calc(-9*var(--u));bottom:0;width:calc(92*var(--u));height:calc(92*var(--u));object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 34%),linear-gradient(180deg,transparent,#000 16%,#000 58%,transparent 97%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 2%,#000 34%),linear-gradient(180deg,transparent,#000 16%,#000 58%,transparent 97%);mask-composite:intersect}
-.heroi::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,4,3,.72),transparent 46%),linear-gradient(180deg,transparent 52%,#060403 98%)}
+.heroi{position:absolute;left:0;right:0;top:0;height:calc(122*var(--u));overflow:hidden;background:radial-gradient(62% 46% at 62% 40%,rgba(255,84,14,.82),rgba(140,38,6,.55) 52%,transparent 100%),#0a0503}
+.heroi::before{content:"";position:absolute;inset:0;background:conic-gradient(from 150deg at 62% -12%,transparent 0deg,rgba(255,176,110,.20) 9deg,transparent 18deg,transparent 23deg,rgba(255,176,110,.24) 31deg,transparent 39deg,transparent 44deg,rgba(255,176,110,.17) 52deg,transparent 60deg);-webkit-mask-image:linear-gradient(180deg,#000,transparent 86%);mask-image:linear-gradient(180deg,#000,transparent 86%)}
+.heroi img{position:absolute;left:0;top:calc(1*var(--u));width:100%;height:auto;aspect-ratio:5/6}
+.heroi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,4,3,.5),transparent 15%,transparent 50%,rgba(6,4,3,.80) 80%,#060403 96%)}
 .nt{position:relative;padding:0 calc(5*var(--u)) calc(10*var(--u) + env(safe-area-inset-bottom))}
 .volta{position:absolute;z-index:3;left:calc(2*var(--u));top:calc(3*var(--u) + env(safe-area-inset-top));background:none;border:0;color:#f2e8dc;font:600 max(14px,calc(3.7*var(--u)))/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:14px 12px;cursor:pointer;text-shadow:0 1px 6px #000}
-.quem{height:calc(94*var(--u));display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.quem{height:calc(116*var(--u));display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
 #fim .big{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:max(46px,calc(19*var(--u)));line-height:.98;color:#fbf6ee;letter-spacing:.005em;text-shadow:0 3px 22px rgba(0,0,0,.65);margin:calc(1*var(--u)) 0 calc(2*var(--u))}
-.tit{margin:calc(9*var(--u)) 0 calc(5*var(--u))}
-.tit h3{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:max(25px,calc(7.6*var(--u)));line-height:1.1;color:#fbf4ea}
-.tit p{margin-top:6px;font:400 max(15px,calc(4*var(--u)))/1.45 "Barlow",system-ui,sans-serif;color:#c2b5a8;text-wrap:pretty}
-#fases{position:relative;padding-left:calc(6.5*var(--u))}
-#fases::before{content:"";position:absolute;left:calc(1.15*var(--u));top:calc(8*var(--u));bottom:calc(8*var(--u));width:2px;background:linear-gradient(180deg,#5a1d08,#ff4300 45%,#ff8a3d 75%,#ffd9a8)}
-.hora{position:relative;margin-bottom:calc(4*var(--u));animation:sobe .7s calc(.15s + var(--i)*.1s) cubic-bezier(.2,.8,.2,1) both}
-@keyframes sobe{from{opacity:0;transform:translateY(26px)}}
-.hora::before{content:"";position:absolute;left:calc(-6.5*var(--u) + 1.15*var(--u) - 5px);top:calc(6*var(--u));width:12px;height:12px;border-radius:50%;background:#1a0f0a;border:2px solid var(--cor)}
-.hora.jogar::before{background:var(--cor);box-shadow:0 0 0 4px rgba(255,67,0,.25)}
-.cena{position:relative;display:block;width:100%;height:calc(47*var(--u));min-height:172px;border:0;padding:0;overflow:hidden;background:#120a07;color:#fbf4ea;text-align:left;font:inherit;cursor:pointer}
-.cena>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px,50%) 40%}
-.cena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,4,3,.30),transparent 26%,rgba(6,4,3,.12) 48%,rgba(6,4,3,.62) 72%,rgba(6,4,3,.90))}
-.jogar .cena{height:calc(60*var(--u));min-height:216px}
-.jogar .cena>img{animation:respira 9s ease-in-out infinite alternate}
-@keyframes respira{to{transform:scale(1.07)}}
-.fora .cena>img{filter:grayscale(1) brightness(.5) contrast(1.1)}
-.leg{position:absolute;z-index:2;left:calc(4*var(--u));right:calc(4*var(--u));bottom:calc(3.6*var(--u));display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.hr{position:absolute;z-index:2;left:calc(4*var(--u));top:calc(3*var(--u));font-family:"Anton",sans-serif;font-size:max(27px,calc(8.4*var(--u)));line-height:1;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.75)}
-.leg b{display:block;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:max(23px,calc(7*var(--u)));line-height:1.05;letter-spacing:.01em}
-.leg small{display:block;margin-top:4px;font:500 max(14px,calc(3.8*var(--u)))/1.25 "Barlow",system-ui,sans-serif;color:#e0d4c7}
-.fora .hr,.fora .leg b{color:#b5a99e}.fora .leg small{color:#a3978c}
-.caras{position:absolute;z-index:2;right:calc(3.4*var(--u));top:calc(3*var(--u));display:flex}
-.cr{width:max(30px,calc(8.6*var(--u)));height:max(30px,calc(8.6*var(--u)));border-radius:50%;background:#2a1710 50% 24%/168% no-repeat;border:2px solid #120a07;margin-left:-8px;flex:none}
+.linha{display:grid;grid-template-columns:repeat(4,1fr);gap:calc(1.6*var(--u));margin:calc(6*var(--u)) 0 calc(9*var(--u))}
+.linha button{background:none;border:0;padding:0 0 6px;min-height:48px;text-align:left;color:#f4ebe0;font:400 max(21px,calc(6.2*var(--u)))/1 "Anton",sans-serif;cursor:pointer;display:flex;flex-direction:column;gap:9px}
+.linha i{display:block;width:100%;height:4px;background:#46291c;position:relative;overflow:hidden}
+.linha i::after{content:"";position:absolute;inset:0;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .7s .5s cubic-bezier(.2,.8,.2,1)}
+.linha .ok i::after{transform:none}.linha .nao{color:#75675c}.linha .nao i{background:#251812}
+#fases{margin:0 calc(-5*var(--u))}
+.hora{position:relative;margin-bottom:calc(2.4*var(--u));scroll-margin-top:12px}
+.cena{position:relative;display:block;width:100%;aspect-ratio:5/6;border:0;padding:0;overflow:hidden;background:#120a07;color:#fbf4ea;text-align:left;font:inherit;cursor:pointer}
+.cena>img{position:absolute;left:0;top:-4%;width:100%;height:108%;object-fit:cover;will-change:transform}
+.cena .hr{position:absolute;left:calc(4*var(--u));top:calc(3.4*var(--u));font:400 calc(43*var(--u))/1 "Anton",sans-serif;letter-spacing:-.015em;color:#fff3e4;will-change:transform}
+.h06 .hr{color:#47190a}
+.cena::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,rgba(6,4,3,.55) 68%,rgba(6,4,3,.93) 88%,#060403)}
+.cena:active>img{filter:brightness(1.12)}
+.leg{position:absolute;z-index:2;left:calc(5*var(--u));right:calc(5*var(--u));bottom:calc(5*var(--u))}
+.leg b{display:block;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:max(36px,calc(12.4*var(--u)));line-height:1;letter-spacing:.003em;text-shadow:0 2px 16px rgba(0,0,0,.6)}
+.leg small{display:block;margin-top:calc(1.6*var(--u));font:500 max(15px,calc(4*var(--u)))/1.35 "Barlow",system-ui,sans-serif;color:#eadfd2}
+.leg small em{font-style:normal;font-weight:600;color:#ff8a4d}
+.pe{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:calc(3.6*var(--u));min-height:calc(13*var(--u))}
+.caras{display:flex;padding-left:8px}
+.cr{width:max(34px,calc(9.4*var(--u)));height:max(34px,calc(9.4*var(--u)));border-radius:50%;background:#2a1710 50% 24%/168% no-repeat;border:2px solid #120a07;margin-left:-8px;flex:none}
 .cr.eu{border-color:var(--o);z-index:2}
-.joga{flex:none;background:var(--o);color:#120904;font-family:"Anton",sans-serif;font-size:max(17px,calc(4.8*var(--u)));letter-spacing:.06em;text-transform:uppercase;padding:calc(2.4*var(--u)) calc(4.6*var(--u));clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
-.breve{flex:none;font:600 max(13px,calc(3.5*var(--u)))/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#f0e3d5;padding-bottom:4px}
-.troca{overflow:hidden;max-height:0;transition:max-height .4s ease;background:#150c08}
-.hora.ab .troca{max-height:230px}
+.joga{flex:none;background:var(--o);color:#120904;font-family:"Anton",sans-serif;font-size:max(19px,calc(5.6*var(--u)));letter-spacing:.05em;text-transform:uppercase;padding:calc(3*var(--u)) calc(6.4*var(--u));clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
+.joga.dn{background:#fbf4ea}
+.breve{flex:none;font:600 max(16px,calc(4.4*var(--u)))/1 "Barlow",system-ui,sans-serif;color:#ffd9b4}
+.fora .cena{aspect-ratio:5/3.4}.fora .cena>img{top:-8%;height:auto;filter:grayscale(1) brightness(.5) contrast(1.1)}
+.fora .hr{color:#a89c91;font-size:calc(26*var(--u))}.fora .leg b{color:#c9beb3;font-size:max(28px,calc(8.4*var(--u)))}.fora .leg small{color:#b5a99e}.fora .leg small em{color:inherit}.fora .pe{margin-top:calc(2*var(--u));min-height:0}.fora .breve{color:#d6cabd}
+.troca{overflow:hidden;max-height:0;visibility:hidden;transition:max-height .4s ease,visibility .4s;background:#150c08}
+.hora.ab .troca{max-height:260px;visibility:visible}
 .troca p{padding:14px calc(4*var(--u)) 0;font:500 max(14px,calc(3.8*var(--u)))/1.4 "Barlow",system-ui,sans-serif;color:#e0d4c7}
 .troca div{display:flex;flex-wrap:wrap;gap:8px;padding:12px calc(4*var(--u)) 16px}
 .troca button{display:flex;align-items:center;gap:8px;min-height:44px;background:#26140c;border:0;border-radius:22px;padding:4px 16px 4px 5px;color:#fbf4ea;font:600 max(15px,calc(4*var(--u)))/1 "Barlow Condensed",sans-serif;cursor:pointer}
 .troca .cr{margin:0;width:34px;height:34px;border:0}
-.faixa{position:relative;display:flex;align-items:center;gap:calc(4*var(--u));width:100%;border:0;background:var(--o);color:#140803;text-align:left;padding:calc(4*var(--u));cursor:pointer;font:inherit}
+.faixa{position:relative;display:flex;align-items:center;gap:calc(4*var(--u));width:100%;margin-top:calc(-1.2*var(--u));border:0;background:var(--o);color:#140803;text-align:left;padding:calc(4*var(--u));cursor:pointer;font:inherit}
 .faixa svg{flex:none;width:max(38px,calc(11*var(--u)));height:auto}
 .faixa b{display:block;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:max(22px,calc(6.6*var(--u)));line-height:1.05}
 .faixa small{display:block;margin-top:3px;font:600 max(14px,calc(3.8*var(--u)))/1.2 "Barlow",system-ui,sans-serif}
 .fecho{position:relative;margin:calc(8*var(--u)) calc(-5*var(--u)) calc(-10*var(--u) - env(safe-area-inset-bottom));padding:calc(12*var(--u)) calc(6*var(--u)) calc(14*var(--u) + env(safe-area-inset-bottom));text-align:center;background:linear-gradient(180deg,transparent,rgba(255,67,0,.30) 55%,rgba(255,128,48,.72));font-family:"Permanent Marker",cursive;font-size:max(23px,calc(6.8*var(--u)));line-height:1.3;color:#fff3e4}
 :focus-visible{outline:3px solid #ffd9a8;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.jogar .cena>img,.hora{animation:none}}
+@media (prefers-reduced-motion:reduce){.linha i::after{transition:none}}
 @keyframes tremer{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .tr{animation:tremer .3s}
 </style>
@@ -214,8 +215,8 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
     <div class="heroi"><img id="heroi" alt=""></div>
     <button class="volta" id="voltar">‹ Trocar</button>
     <div class="nt">
-      <div class="quem"><span class="mono">Você é</span><div class="big" id="fimNome"></div><div class="arq" id="fimArq"></div></div>
-      <div class="tit"><h3>A sua noite</h3><p id="resumo"></p></div>
+      <div class="quem"><div class="big" id="fimNome"></div><div class="arq" id="fimArq"></div></div>
+      <div class="linha" id="linha" aria-label="As horas da noite"></div>
       <div id="fases"></div>
       <div class="fecho">A noite ensina.<br>A manhã cobra.</div>
     </div>
@@ -227,7 +228,7 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 
 <script src="dados.js?v=10"></script>
 <script>
-const VERSAO="2026-12-22-b";
+const VERSAO="2026-12-22-c";
 /* saiu versao nova? troca a pagina guardada no celular sem a pessoa fazer nada */
 (()=>{let indo=false;const ve=async()=>{if(indo)return;try{
   const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const n=(await r.json()).versao,u=new URL(location.href);
@@ -346,35 +347,39 @@ addEventListener("message",e=>{
   if(d.ne==="selecionar"){ $("fichaWrap").classList.remove("on"); setTimeout(()=>{$("fichaFrame").src="about:blank"},500); fim(ARTISTAS[d.id]) }
 });
 const FASES=[
- {id:"rockstar",h:"23h",n:"O porão",f:"Rockstar",pronta:true,arq:"porao.html",im:"porao",px:"50%",cor:"#ff4300"},
- {id:"festa",h:"01h",n:"A festa",f:"Festa Privada",pronta:true,arq:"festa/index.html",im:"festa",cor:"#ff5a1a"},
- {id:"sombras",h:"03h",n:"A fuga",f:"Sombras",pronta:true,arq:"sombras/index.html",im:"beco",cor:"#ff8a3d"},
- {id:"consequencias",h:"06h",n:"A laje",f:"Consequências do Trap",pronta:false,im:"laje",cor:"#ffd0a0"}];
+ {id:"rockstar",h:"23h",n:"O porão",f:"Rockstar",d:"Acerte as notas e esquente o show.",pronta:true,arq:"porao.html",c:"porao",frente:true},
+ {id:"festa",h:"01h",n:"A festa",f:"Festa Privada",d:"O DJ é você. Lote a casa.",pronta:true,arq:"festa/index.html",c:"festa"},
+ {id:"sombras",h:"03h",n:"A fuga",f:"Sombras",d:"Apague o farol e suma.",pronta:true,arq:"sombras/index.html",c:"sombras",carro:true},
+ {id:"consequencias",h:"06h",n:"A laje",f:"Consequências do Trap",d:"A manhã cobra.",pronta:false,c:"laje"}];
+const CAPA="palco/capas/",VC=".webp?v=1";
+const CALMO=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* profundidade: fundo, hora, pessoa e plateia andam em velocidades diferentes */
+(()=>{const s=$("fim");let p=false;const anda=()=>{p=false;const H=s.clientHeight;s.querySelectorAll(".hora:not(.fora) .cena").forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<-60||r.top>H+60)return;const k=Math.max(-1,Math.min(1,(r.top+r.height/2-H/2)/H));c.querySelectorAll("[data-l]").forEach(e=>{e.style.transform=`translate3d(0,${(k*r.height*[-.035,.085,.012,.034][e.dataset.l]).toFixed(1)}px,0)`})})};
+ if(!CALMO){s.addEventListener("scroll",()=>{if(!p){p=true;requestAnimationFrame(anda)}},{passive:true});window.andaCapas=()=>requestAnimationFrame(anda)}})();
 const cara=(x,eu)=>`<i class="cr${eu?" eu":""}" style="background-image:url('${x.retrato}')"></i>`;
-const NUM=["nenhuma hora","uma hora","duas horas","três horas","quatro horas"];
 function fim(a){
   try{localStorage.setItem("ne-personagem",a.id)}catch(e){}
-  $("heroi").src=a.retrato; $("fimNome").textContent=nomeDe(a); $("fimNome").style.textTransform=a.id==="mosca"?"none":""; $("fimNome").style.fontSize=nomeDe(a).length>11?"calc(14.2*var(--u))":""; $("fimArq").textContent=a.arq;
+  $("heroi").src=CAPA+"heroi_"+a.id+VC; $("fimNome").textContent=nomeDe(a); $("fimNome").style.textTransform=a.id==="mosca"?"none":""; $("fimNome").style.fontSize=nomeDe(a).length>11?"calc(14.2*var(--u))":""; $("fimArq").textContent=a.arq;
   const ja=k=>{try{return JSON.parse(localStorage.getItem("ne-"+k)||"[]")}catch(e){return []}},feitos=ja("rockstar");
-  const minhas=FASES.filter(f=>a.faixas.includes(f.id)).length;
-  $("resumo").textContent=`${nomeDe(a)} está em ${NUM[minhas]} desta noite.`;
   const cx=$("fases");cx.innerHTML="";
   FASES.forEach((f,i)=>{
     const nela=a.faixas.includes(f.id),joga=nela&&f.pronta,quem=LISTA.filter(x=>x.faixas.includes(f.id)).sort((x,y)=>(x.id==="mosca")-(y.id==="mosca"));
-    const d=document.createElement("div");d.className="hora"+(joga?" jogar":nela?"":" fora");d.style.setProperty("--i",i);d.style.setProperty("--cor",f.cor);if(f.px)d.style.setProperty("--px",f.px);
-    d.innerHTML=`<button class="cena"><img src="palco/hora_${f.im}.webp?v=3" alt=""><span class="hr">${f.h}</span><span class="caras">${quem.map(x=>cara(x,x===a)).join("")}</span>
-      <span class="leg"><span><b>${f.n}</b><small>${f.f}</small></span>${joga?`<span class="joga">${ja(f.id).includes(a.id)?"Jogar de novo":"Jogar"}</span>`:`<span class="breve">${nela?"Em breve":"Fora desta faixa"}</span>`}</span></button>${nela?"":`<div class="troca"><p>${nomeDe(a)} não está em ${f.f}. Entre como:</p><div>${quem.map(x=>`<button data-id="${x.id}">${cara(x)}${nomeDe(x)}</button>`).join("")}</div></div>`}`;
+    const d=document.createElement("div"),fez=ja(f.id).includes(a.id),est=nela?a:quem[0],im=(x,l)=>`<img data-l="${l}" src="${CAPA+x+VC}" alt="" ${i?'loading="lazy"':""} decoding="async">`;
+    d.className="hora h"+f.h.slice(0,2)+(joga?" jogar":nela?"":" fora");d.id="h_"+f.id;
+    d.innerHTML=`<button class="cena" aria-label="${f.h}, ${f.n}, ${f.f}">${im("fundo_"+(f.carro?f.c+"_"+est.id:f.c),0)}<span class="hr" data-l="1">${f.h}</span>${im(f.c+"_"+est.id,2)}${f.frente?im("frente_"+f.c,3):""}
+      <span class="leg"><b>${f.n}</b><small><em>${f.f}.</em> ${f.d}</small><span class="pe"><span class="caras">${quem.map(x=>cara(x,x===a)).join("")}</span>${joga?`<span class="joga${fez?" dn":""}">${fez?"De novo":"Jogar"}</span>`:`<span class="breve">${nela?"Em breve":"Trocar para entrar"}</span>`}</span></span></button>${nela?"":`<div class="troca"><p>${nomeDe(a)} não está em ${f.f}. Entre como:</p><div>${quem.map(x=>`<button data-id="${x.id}">${cara(x)}${nomeDe(x)}</button>`).join("")}</div></div>`}`;
+    {const t=document.createElement("button");t.className=nela?(fez?"ok":""):"nao";t.innerHTML=`<i></i>${f.h}`;t.setAttribute("aria-label",`${f.h}, ${f.n}${fez?", concluída":""}`);t.onclick=()=>d.scrollIntoView({behavior:CALMO?"auto":"smooth",block:"center"});if(!i)$("linha").innerHTML="";$("linha").appendChild(t)}
     const b=d.querySelector(".cena");
     b.onclick=()=>{ if(joga){location.href=f.arq+"?a="+a.id+"&v="+VERSAO;return} if(!nela){d.classList.toggle("ab");return} b.classList.remove("tr");void b.offsetWidth;b.classList.add("tr") };
     d.querySelectorAll(".troca button").forEach(t=>t.onclick=()=>{ const n=ARTISTAS[t.dataset.id]; if(atual)atual=n; fim(n); $("fim").scrollTo({top:0,behavior:"smooth"}) });
     cx.appendChild(d);
     if(f.id==="rockstar"&&["torres","prince","lipeh"].every(x=>feitos.includes(x))){
-      const s=document.createElement("div");s.className="hora jogar";s.style.setProperty("--i",i);s.style.setProperty("--cor","#ff4300");
+      const s=document.createElement("div");s.className="hora jogar";
       s.innerHTML='<button class="faixa"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#140803"/><path d="M17 12.5v19l15-9.5z" fill="#ff4300"/></svg><span><b>Rockstar</b><small>A faixa completa</small></span></button>';
       s.firstChild.onclick=()=>location.href="porao.html?a="+a.id+"&completa=1&v="+VERSAO;cx.appendChild(s);
     }
   });
-  $("sel").classList.add("off"); $("fim").classList.remove("off"); $("fim").scrollTop=0;
+  $("sel").classList.add("off"); $("fim").classList.remove("off"); $("fim").scrollTop=0; window.andaCapas&&andaCapas();
 }
 $("voltar").onclick=()=>{ $("fim").classList.add("off"); $("sel").classList.remove("off"); if(atual)escolhe(atual.id) };
 if(new URLSearchParams(location.search).get("noite")){ const a=ARTISTAS[new URLSearchParams(location.search).get("noite")]; if(a){ $("intro").style.display="none"; $("skip").style.display="none"; introOk=true; montaPalco(); fim(a) } }

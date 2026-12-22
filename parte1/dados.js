@@ -22,7 +22,7 @@ torres:{faixas:["rockstar","festa","sombras"],id:"torres",nome:"Torres",sub:"",c
   {id:"coroa",f:"ficha/torres_coroa.webp",nome:"Coroa dourada",desc:"Pequena, bordada no peito. Quem é rei não precisa avisar."},
   {id:"relogio",f:"ficha/torres_relogio.webp",nome:"Relógio de prata",desc:"Cada minuto de estúdio conta."},
   {id:"moletom",f:"ficha/torres_jaqueta.webp",nome:"Jaqueta preta",desc:"O uniforme de quem trabalha de madrugada."},
-  {id:"colar",f:"ficha/torres_colar.webp",nome:"Colar da torre",desc:"A torre do xadrez no peito. Protege o rei."},
+  {id:"colar",f:"ficha/torres_colar.webp",nome:"Colar da catedral",desc:"A miniatura da igreja da rua dele."},
   {id:"caderno",f:"ficha/torres_caderno.webp",nome:"Caderno de letras",desc:"Onde cada verso nasce antes de virar música."},
   {id:"tenis",f:"ficha/torres_tenis.webp",nome:"Tênis branco",desc:"Impecável, até o último degrau."},
   {id:"microfone",f:"ficha/torres_microfone.webp",nome:"Microfone",desc:"O cetro do reinado."},
@@ -73,12 +73,12 @@ mosca:{faixas:["rockstar","festa","sombras","consequencias"],id:"mosca",nome:"m0
 };
 
 /* versão das imagens (evita cache antigo) */
-Object.values(ARTISTAS).forEach(a=>{const v=s=>s+"?v=2214";a.corpo=v(a.corpo);a.retrato=v(a.retrato);a.itens.forEach(i=>i.f=v(i.f))});
+Object.values(ARTISTAS).forEach(a=>{const v=s=>s+"?v=2215";a.corpo=v(a.corpo);a.retrato=v(a.retrato);a.itens.forEach(i=>i.f=v(i.f))});
 /* personagens em render: selecao, fichas e porao */
-Object.keys(ARTISTAS).forEach(k=>{const a=ARTISTAS[k];a.palco=a.corpo="palco/"+k+".webp?v=2";a.retrato="palco/"+k+"_retrato.webp?v=2"});
+Object.keys(ARTISTAS).forEach(k=>{const a=ARTISTAS[k];a.palco=a.corpo="palco/"+k+".webp?v=3";a.retrato="palco/"+k+"_retrato.webp?v=3"});
 /* video girando na selecao: caixa do corpo no primeiro quadro (cx, topo e base em pixels de 512x1120) */
-const GIRA={mosca:{cx:.5059,topo:64,base:1080},torres:{cx:.5039,topo:134,base:1072},prince:{cx:.4941,topo:114,base:1072}};
-Object.keys(GIRA).forEach(k=>{ARTISTAS[k].palco="palco/"+k+"_sel.webp?v=1";GIRA[k].v="palco/"+k+"_gira.mp4?v=1"});
+const GIRA={mosca:{cx:.5059,topo:64,base:1080},torres:{cx:.5039,topo:134,base:1072},prince:{cx:.4941,topo:114,base:1072},lipeh:{cx:.4668,topo:56,base:1064},lazzaro:{cx:.5117,topo:134,base:1076}};
+Object.keys(GIRA).forEach(k=>{ARTISTAS[k].palco="palco/"+k+"_sel.webp?v=2";GIRA[k].v="palco/"+k+"_gira.mp4?v=2"});
 /* pontos do corpo (pose nova) onde cada fio da ficha prende */
 const PONTOS={
  torres:{colar:[.5,.28],moletom:[.2,.4],caderno:[.3,.58],coroa:[.62,.275],relogio:[.92,.5],tenis:[.8,.97]},

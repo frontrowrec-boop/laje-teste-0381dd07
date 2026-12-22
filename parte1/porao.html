@@ -74,7 +74,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     <button class="btn sec" id="volta2">Voltar para a noite</button>
   </div>
 </div>
-<script src="dados.js?v=4"></script>
+<script src="dados.js?v=7"></script>
 <script>
 const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search), ID=Q.get("a")||(()=>{try{return localStorage.getItem("ne-personagem")}catch(e){}})()||"torres";
@@ -99,7 +99,7 @@ const LANE_TOP=.545,HIT=.875;
 const IM={},SIL={};
 const CAST=["torres","prince","lipeh"].map(k=>ARTISTAS[k]);
 const MOSCA=ARTISTAS.mosca;
-[...CAST,MOSCA].forEach(a=>{const i=new Image();i.onload=()=>{const o=document.createElement("canvas");o.width=i.naturalWidth;o.height=i.naturalHeight;const x=o.getContext("2d");x.drawImage(i,0,0);x.globalCompositeOperation="source-in";x.fillStyle="#050302";x.fillRect(0,0,o.width,o.height);SIL[a.id]=o};i.src="palco/"+a.id+"_show.webp?v=1";IM[a.id]=i});
+[...CAST,MOSCA].forEach(a=>{const i=new Image();i.onload=()=>{const o=document.createElement("canvas");o.width=i.naturalWidth;o.height=i.naturalHeight;const x=o.getContext("2d");x.drawImage(i,0,0);x.globalCompositeOperation="source-in";x.fillStyle="#050302";x.fillRect(0,0,o.width,o.height);SIL[a.id]=o};i.src="palco/"+a.id+"_show.webp?v=2";IM[a.id]=i});
 /* porao em 3D (duas luzes: apagado e quente), mesa e plateia */
 const CEN={};["porao_a","porao_b","mesa","plateia"].forEach(k=>{const i=new Image();i.onload=()=>{CEN[k]=i;if(window.createImageBitmap)createImageBitmap(i).then(b=>CEN[k]=b).catch(()=>{})};i.src="palco/"+k+".webp?v=2"});
 function fundo(img,al){ // 1380x1200 = 4.6 x 4.0 m; pes dos artistas a 79.2% da altura

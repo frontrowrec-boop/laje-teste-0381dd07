@@ -62,7 +62,10 @@ dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-betwe
 #dano{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse,transparent 40%,rgba(255,40,0,.6));transition:opacity .4s}#dano.x{opacity:1;transition:none}
 #aviso{position:fixed;left:0;right:0;top:27%;text-align:center;font:400 clamp(30px,9.5vw,54px)/1.05 "Permanent Marker",cursive;opacity:0;pointer-events:none;text-shadow:0 3px 14px #000;transform:scale(1.15);transition:opacity .25s,transform .25s}#aviso.vai{opacity:1;transform:none}#aviso.num{font-family:"Anton",Impact,sans-serif;font-size:clamp(64px,24vw,130px);text-transform:uppercase}
 #erro{color:#ffb59a}
-@media(min-width:760px){.tela{padding-left:5vw}#ini{background:linear-gradient(90deg,rgba(4,5,10,.94),rgba(4,5,10,.80) 30%,rgba(4,5,10,.10) 52%,transparent)}.ficha{width:min(400px,34vw)}#dica{left:50%;bottom:44px;translate:-50% 0}}
+#rec{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:40;visibility:hidden;background:#000}#rec.on{visibility:visible}
+#some{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;justify-content:flex-end;padding:0 22px calc(64px + var(--b));opacity:0;visibility:hidden;pointer-events:none;background:linear-gradient(180deg,transparent 45%,rgba(4,5,10,.82) 82%)}#some h2{font-size:clamp(54px,16.5vw,96px);text-wrap:balance}#some p{margin-top:10px;font-size:17px;color:#e0d3c5}#some::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .55s}
+.some #some{opacity:1;visibility:visible;transition:opacity .45s}.apaga #some::after{opacity:1}#smA{position:fixed;visibility:hidden;padding:var(--t) 0 var(--b)}
+@media(min-width:760px){#some{padding-left:5vw}.tela{padding-left:5vw}#ini{background:linear-gradient(90deg,rgba(4,5,10,.94),rgba(4,5,10,.80) 30%,rgba(4,5,10,.10) 52%,transparent)}.ficha{width:min(400px,34vw)}#dica{left:50%;bottom:44px;translate:-50% 0}}
 @media(max-height:700px){#ini h1{font-size:40px}.ficha h2{font-size:40px}.ficha #qc{margin-bottom:8px}.ba{gap:4px 12px}.vt{margin:8px 0 10px}#quem{margin-bottom:12px;max-width:270px}.bt{padding:11px 36px;font-size:22px}}
 @media(min-width:760px){#abre img{left:auto;right:0;width:auto;max-width:none;translate:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}#abre .ab{left:5vw;bottom:9vh}}
 @media(prefers-reduced-motion:reduce){#abre img{animation:none}#poder.cheio{animation:none}.perto div{animation:none;outline:3px solid #ff1e10}}
@@ -96,9 +99,10 @@ dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-betwe
     <button class="bt" id="vai">Acelerar</button>
   </div>
 </section>
+<div id="smA"></div><div id="some" role="status"><h2>Sumiu na sombra</h2><p id="smP"></p></div>
 <section class="tela" id="res"><h2 id="rT"></h2><p id="rP"></p>
   <dl><div><dt>No escuro</dt><dd id="rE"></dd></div><div><dt>Letras</dt><dd id="rN"></dd></div><div><dt>Batidas</dt><dd id="rB"></dd></div><div><dt>Fugiu</dt><dd id="rD"></dd></div></dl>
-  <button class="bt" id="denovo">De novo</button><button class="b2" id="outro">Trocar de carro</button><button class="b2" id="noite" style="margin-top:0">Voltar para a noite</button></section>
-<script type="module" src="jogo.js?v=3"></script>
+  <a class="bt" id="segue" style="display:none;text-decoration:none">Seguir · 06h</a><button class="bt" id="denovo">De novo</button><button class="b2" id="outro">Trocar de carro</button><button class="b2" id="noite" style="margin-top:0">Voltar para a noite</button></section>
+<script type="module" src="jogo.js?v=5"></script>
 </body>
 </html>

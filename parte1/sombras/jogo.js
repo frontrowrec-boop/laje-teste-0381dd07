@@ -500,7 +500,8 @@ function pinta(dt) {
   { const d = (J.modo === "corre" || J.modo === "larga") && !J.sabe && DICAS.find(q => J.t > q[0] && J.t < q[1]); const e = $("dica"); if (d && e.textContent !== d[2]) e.textContent = d[2]; e.classList.toggle("on", !!d) }
   if (J.modo === "corre" || J.modo === "larga") { $("cb").style.transform = `scaleX(${J.cerco / 100})`; $("cerco").classList.toggle("perto", J.cerco > 70); $("km").textContent = Math.round(J.v * 3.6); $("anel").style.strokeDashoffset = 264 * (1 - J.folego); $("via").style.transform = `scaleX(${lim((J.t - INI) / (FIM - INI), 0, 1)})`; { const a = J.espA ? J.espA / Q.esp.dur : J.esp; $("anelE").style.strokeDashoffset = 264 * (1 - a) } $("tb").style.transform = `scaleX(${J.turbo > 0 ? Math.min(1, J.turbo / 2.4) : J.ne / 15})`; document.body.classList.toggle("escuro", !J.farol) }
 }
-function laco(t) {
+let FORA = false; // a cena seguinte assumiu a tela: para de desenhar
+function laco(t) { if (FORA) return;
   requestAnimationFrame(laco); let dt = (t - ant) / 1000; ant = t; if (dt > .5) dt = .016; quadros++;
   // aparelho fraco: baixa a qualidade sozinho, um degrau por vez
   if (quadros > 40 && !document.hidden) { lentos = lentos * .97 + (dt > .024 ? 1 : 0) * .03; if (lentos > .55) { lentos = 0; quadros = 0; if (DPR > 1.3) { DPR = Math.max(1.25, DPR * .8); mede() } else if (U.uRel.value > 0) { U.uRel.value = 0; chuva.geometry.setDrawRange(0, 700) } else if (BRILHO) BRILHO = false; else if (ESP > 1) ESP--; else if (VER > 4) VER--; else if (DPR > .8) { DPR *= .85; mede() } } }
@@ -536,4 +537,13 @@ function neLembra(id){try{localStorage.setItem("ne-personagem",id)}catch(e){}}
 function neFeito(k,id){try{const f=JSON.parse(localStorage.getItem(k)||"[]");if(!f.includes(id))f.push(id);localStorage.setItem(k,JSON.stringify(f))}catch(e){}}
 $("sair").onclick = $("noite").onclick = () => location.href = "../index.html?noite=" + EU;
 $("quem").addEventListener("click", () => neLembra(EU));
-new MutationObserver(() => { if (document.body.classList.contains("fim") && !document.body.classList.contains("perdeu")) neFeito("ne-sombras", EU) }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+/* a cena e O Recolhe carregam por dentro, durante a escolha do carro; quando a fuga da certo, entram sem trocar de pagina */
+let REC = null, armou = false; const EMD = () => { try { return REC && REC.contentWindow.EMENDA } catch (e) { return null } };
+const chama = () => { if (REC) return; REC = document.createElement("iframe"); REC.id = "rec"; REC.title = "O Recolhe"; REC.allow = "autoplay; fullscreen"; REC.tabIndex = -1; REC.src = "../recolhe/index.html?emenda=1&a=" + EU + "&v=5"; document.body.append(REC) };
+const solta1 = () => { if (armou || J.modo === "fora") return; const e = EMD(); if (e) armou = !!e.arma() }; for (const k of ["click", "touchend", "pointerup", "keydown"]) addEventListener(k, solta1, true);
+function emendaFim() { const e = EMD(); if (!e) return false; const s = J.escuro.toFixed(0), b = J.batidas, pl = (n, a, z) => n + " " + (n == 1 ? a : z); $("smP").textContent = [s > 0 && pl(s, "segundo", "segundos") + " no escuro", J.neT && pl(J.neT, "letra", "letras"), b ? pl(b, "batida", "batidas") : "nenhuma batida"].filter(Boolean).join(", ").replace(/^./, c => c.toUpperCase()) + "."; document.body.className = "final some";
+  const v = setInterval(() => { mus.volume = Math.max(0, mus.volume - .06); if (mus.volume <= .01) { mus.pause(); clearInterval(v) } }, 110);
+  setTimeout(() => document.body.classList.add("apaga"), 1900);
+  setTimeout(() => { clearInterval(v); mus.pause(); const m = getComputedStyle($("smA")); try { const r = REC.contentDocument.documentElement.style; r.setProperty("--st", m.paddingTop); r.setProperty("--sb", m.paddingBottom) } catch (x) { } REC.className = "on"; REC.focus(); e.entra(EU) }, 2500);
+  setTimeout(() => { J.modo = "fora"; FORA = true; try { vid.pause(); AC && AC.close(); R.dispose(); R.forceContextLoss() } catch (x) { } try { history.replaceState(null, "", "../recolhe/index.html?a=" + (EU === "torres" ? "prince" : EU)); document.title = "Nova Escola · 06h · O Recolhe" } catch (x) { } }, 3400); return true }
+new MutationObserver(() => { const c = document.body.classList; if (c.contains("vitrine")) setTimeout(chama, 700); if (!c.contains("fim")) return; const ok = !c.contains("perdeu"); if (ok) { neFeito("ne-sombras", EU); if (emendaFim()) return } const s = $("segue"), d = $("denovo"); s.style.display = ok ? "" : "none"; s.href = "../recolhe/index.html?cena=1" + (EU === "torres" ? "" : "&a=" + EU); d.className = ok ? "b2" : "bt" }).observe(document.body, { attributes: true, attributeFilter: ["class"] });

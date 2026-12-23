@@ -31,11 +31,30 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #fim{justify-content:flex-end;padding-bottom:calc(9*var(--u))}
 .cara{position:absolute;left:0;right:0;top:0;height:56%;background-size:cover;background-position:50% 18%;-webkit-mask-image:linear-gradient(180deg,#000 50%,transparent);mask-image:linear-gradient(180deg,#000 50%,transparent)}
 #fim>*:not(.cara){position:relative}
-#sec{background:none;justify-content:flex-end;padding-bottom:calc(8*var(--u));touch-action:auto}
-#sec::before{content:"";position:absolute;inset:42% 0 0;background:linear-gradient(180deg,transparent,rgba(5,3,2,.92) 55%,#050302)}
+/* a faixa completa */
+#sec{background:none;justify-content:flex-end;align-items:stretch;text-align:left;padding:0 22px calc(env(safe-area-inset-bottom,0px) + 22px);touch-action:auto}
+#sec::before{content:"";position:absolute;inset:46% 0 0;background:linear-gradient(180deg,transparent,rgba(5,3,2,.86) 38%,#050302 74%)}
 #sec>*{position:relative}
-.barra{width:100%;height:44px;display:flex;align-items:center;cursor:pointer;touch-action:none}.barra i{display:block;width:100%;height:6px;background:rgba(255,240,225,.22);position:relative}.barra b{position:absolute;left:0;top:0;bottom:0;background:var(--o);width:0}.barra b::after{content:"";position:absolute;right:-8px;top:-5px;width:16px;height:16px;border-radius:50%;background:#fff3e4}
-.tmp{width:100%;display:flex;justify-content:space-between;margin-top:calc(-2*var(--u))}
+#canta{align-self:flex-start;background:var(--o);color:#140803;font:400 19px/1 "Anton",sans-serif;letter-spacing:.03em;text-transform:uppercase;padding:8px 16px 9px;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%)}
+#canta.vem{animation:vem .38s cubic-bezier(.2,.9,.2,1)}@keyframes vem{from{transform:translateX(-28px);opacity:0}}
+#sec h1{font:400 clamp(64px,21vw,112px)/.92 "Anton",sans-serif;text-transform:uppercase;color:#fbf6ee;margin:10px 0 8px -3px}
+.cred{font:500 16px/1.4 "Barlow",system-ui,sans-serif;color:#d9ccbe}.cred b{display:block;font-weight:500;color:#a99b8e}.cred .dep{display:none;color:#ffb27e}.acabou .cred .dep{display:block}.acabou .cred b{display:none}
+.linha{position:relative;margin-top:70px}
+#rostos button{position:absolute;bottom:100%;width:48px;height:56px;margin-left:-6px;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+#rostos button::after{content:"";position:absolute;left:5px;bottom:0;width:2px;height:12px;background:#8a7a6d}
+#rostos i{position:absolute;left:0;top:2px;width:40px;height:40px;background-size:cover;background-position:50% 22%;filter:grayscale(1) brightness(.62);outline:2px solid #5a4a40;transform-origin:0 100%;transition:transform .3s cubic-bezier(.2,.9,.2,1),filter .3s}
+#rostos .on i{filter:none;outline:3px solid var(--o);transform:scale(1.16)}#rostos .on::after{background:var(--o)}
+#onda{display:flex;align-items:center;gap:1.5px;height:52px;cursor:pointer;touch-action:none}#onda i{flex:1;background:rgba(255,240,225,.27);pointer-events:none}#onda i.on{background:var(--o)}
+.pe{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:12px}.pe .mono{letter-spacing:.04em;font-variant-numeric:tabular-nums;white-space:nowrap}.pe .mono i{font-style:normal;color:#8f8176}
+#tocar{width:72px;height:72px;border:0;border-radius:50%;background:#fbf4ea;color:#140803;display:grid;place-items:center;cursor:pointer;touch-action:manipulation}#tocar svg{width:30px;height:30px;fill:currentColor}#tocar .pz,#tocar.on .pl{display:none}#tocar.on .pz{display:block}#tocar:active{transform:scale(.95)}
+#volta2{justify-self:end;background:none;border:0;color:#e7ddd0;font:600 16px/1.2 "Barlow",system-ui,sans-serif;text-decoration:underline;text-underline-offset:5px;padding:14px 0 14px 12px;cursor:pointer}
+#acha{position:absolute!important;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center}
+.revela>*:not(#acha){visibility:hidden}.revela::before{opacity:0}.revela #acha{display:flex}
+#acha div{display:flex;gap:12px}#acha i{width:min(25vw,118px);aspect-ratio:3/4;background-size:cover;background-position:50% 20%;outline:3px solid var(--o);animation:acende .5s both}#acha i:nth-child(2){animation-delay:.63s}#acha i:nth-child(3){animation-delay:1.26s}
+@keyframes acende{0%{opacity:0;filter:grayscale(1) brightness(.2);transform:translateY(14px)}35%{filter:brightness(2.1)}100%{opacity:1;filter:none}}
+#acha p{font:400 clamp(36px,11vw,58px)/1 "Anton",sans-serif;text-transform:uppercase;color:#fbf6ee;text-wrap:balance;animation:surge .5s 1.95s both}@keyframes surge{from{opacity:0;transform:scale(1.25)}}
+@media(max-height:680px){#sec h1{font-size:58px;margin:8px 0 5px}.linha{margin-top:66px}#onda{height:42px}#tocar{width:62px;height:62px}.pe{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){#canta.vem,#acha i,#acha p{animation:none}}
 .res{display:flex;gap:calc(6*var(--u));margin:calc(2*var(--u)) 0}
 .res div{text-align:center}.res b{display:block;font:400 max(26px,calc(8*var(--u))) "Anton",sans-serif;color:var(--o)}
 </style>
@@ -63,16 +82,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     <button class="btn" id="de">Jogar de novo</button>
     <button class="btn sec" id="volta">Voltar para a noite</button>
   </div>
-  <div class="ov off" id="sec">
-    <div class="mono" style="color:var(--o)">Você achou a faixa completa</div>
-    <div class="t1">Rockstar</div>
-    <div class="mono">Torres · Prince The Rich · MC Lipeh</div>
-    <div class="mono" style="text-transform:none;margin-top:4px">prod. m0sca</div>
-    <div class="barra" id="barra"><i><b id="bp"></b></i></div>
-    <div class="mono tmp"><span id="ta">0:00</span><span id="tb">0:00</span></div>
-    <button class="btn" id="tocar">Pausar</button>
-    <button class="btn sec" id="volta2">Voltar para a noite</button>
-  </div>
+  <section class="ov off" id="sec" aria-label="Rockstar, a faixa completa">
+    <div id="canta" role="status">Os três</div>
+    <h1>Rockstar</h1>
+    <p class="cred">Torres, PrinceTheRich e MC Lipeh<b>Prod. m0sca</b><span class="dep">A Nova Escola inteira sai em 30.01.</span></p>
+    <div class="linha"><div id="rostos"></div><div id="onda" aria-label="Linha do tempo da música"></div></div>
+    <div class="pe"><span class="mono"><span id="ta">0:00</span> <i>/ <span id="tb">2:51</span></i></span>
+      <button id="tocar" aria-label="Tocar"><svg class="pl" viewBox="0 0 30 30" aria-hidden="true"><path d="M8 4v22l18-11z"/></svg><svg class="pz" viewBox="0 0 30 30" aria-hidden="true"><path d="M7 4h6v22H7zM17 4h6v22h-6z"/></svg></button>
+      <button id="volta2" aria-label="Voltar para a noite">Voltar</button></div>
+    <div id="acha"><div id="achaI"></div><p>Você achou a faixa completa</p></div>
+  </section>
 </div>
 <script src="dados.js?v=10"></script>
 <script>
@@ -143,14 +162,11 @@ const TRIO=["torres","prince","lipeh"];let SECRETA=false;
 function feitos(){try{return JSON.parse(localStorage.getItem("ne-rockstar")||"[]")}catch(e){return []}}
 function marca(){const f=feitos();const antes=TRIO.every(x=>f.includes(x));if(!f.includes(EU.id))f.push(EU.id);try{localStorage.setItem("ne-rockstar",JSON.stringify(f))}catch(e){}return !antes&&TRIO.every(x=>f.includes(x))}
 const mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
-function abreSecreta(){
+function abreSecreta(achou){
   novo();SECRETA=true;fimF=false;rodando=false;BPM=95;FASE=.614;hype=hypeS=100;fx=[];pops=[];part=[];S.ok=S.tot=1;S.combo=0;$("hud").style.display="none";$("sair").style.display="none";$("fim").classList.add("off");$("ini").classList.add("off");$("sec").classList.remove("off");
-  if(!audio)audio=new Audio();audio.pause();audio.onended=()=>{$("tocar").textContent="Tocar de novo"};audio.src="audio/rockstar_completa.mp3";audio.ontimeupdate=()=>{const d=audio.duration||182;$("bp").style.width=100*audio.currentTime/d+"%";$("ta").textContent=mmss(audio.currentTime);$("tb").textContent=mmss(d)};
-  const ok=()=>$("tocar").textContent="Pausar",nao=()=>$("tocar").textContent="Tocar";audio.play().then(ok).catch(nao);
+  $("achaI").innerHTML=TRIO.map(k=>`<i style="background-image:url('${ARTISTAS[k].retrato}')"></i>`).join("");FX.abre(achou);
 }
-$("tocar").onclick=()=>{if(audio.paused){audio.play();$("tocar").textContent="Pausar"}else{audio.pause();$("tocar").textContent="Tocar"}};
 $("volta2").onclick=()=>{audio&&audio.pause();location.href="index.html?noite="+EU.id};
-(()=>{const b=$("barra"),ir=e=>{const r=b.getBoundingClientRect();audio.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*(audio.duration||0)};let s=false;b.onpointerdown=e=>{s=true;b.setPointerCapture(e.pointerId);ir(e)};b.onpointermove=e=>s&&ir(e);b.onpointerup=b.onpointercancel=()=>s=false})();
 let BPM=95,FASE=.418;
 fetch(ARQ+".json"+VER).then(r=>r.json()).then(d=>{BPM=d.bpm;FASE=d.fase;CONTA=d.conta;return d.notas}).then(j=>{notas=j.map(([t,l])=>({t,l,s:0}));novo();requestAnimationFrame(loop);if(Q.get("completa")&&TRIO.every(x=>feitos().includes(x)))abreSecreta()});
 
@@ -199,7 +215,7 @@ function acaba(){
   $("fa").textContent=Math.round(100*S.ok/S.tot)+"%";$("fc").textContent=S.melhor;
   $("fg").textContent=pc>=80?"S":pc>=60?"A":pc>=40?"B":"C";
   $("quem").textContent=NOME;$("cara").style.backgroundImage=`url("${EU.retrato}")`;
-  if(S.ok>0&&marca()){ setTimeout(abreSecreta,1500); return }
+  if(S.ok>0&&marca()){ setTimeout(()=>abreSecreta(true),1500); return }
   setTimeout(()=>$("fim").classList.remove("off"),900);
 }
 /* ===== desenho ===== */
@@ -216,7 +232,7 @@ function loop(ts){
   }
   if(SECRETA){const tc=audio&&!audio.paused;hype=tc?100:28;const b=Math.floor((t-FASE)*BPM/60);if(tc&&b!==bi){bi=b;pulse=1;if(b%32===0)S.combo=20*(1+b/32|0||1)}else S.combo=0}
   hype=Math.max(0,Math.min(100,hype));hypeS+=(hype-hypeS)*Math.min(1,dt*3);pulse=Math.max(0,pulse-dt*3.2);
-  cena(t,dt);
+  if(SECRETA)FX.quadro(t,dt);else cena(t,dt);
   if(rodando&&!fimF&&!document.hidden){lentos=dt>.026?lentos+1:Math.max(0,lentos-1);if(lentos>45&&LEVE>1){LEVE=LEVE>1.5?1.5:1;lentos=0;rs()}}
 }
 function cena(t,dt){
@@ -290,13 +306,13 @@ function mosca(cx,base,ah,t,hy){
 /* plateia: 8 pessoas em 3D, de costas; 8 quadros por batida, calmo e no auge */
 const FILA=[[.150,.052,8],[.182,.105,7],[.230,.170,6],[.300,.270,5],[.400,.395,4],[.540,.600,3]];   // altura, base, pessoas
 const MULT=[];(()=>{let ult=-1;FILA.forEach(([,,n],f)=>{for(let i=0;i<n;i++){let p;do{p=Math.floor(Math.random()*8)}while(p===ult||(f>2&&(p===4||p===7)));ult=p;MULT.push({f,p,x:(i+.5+(Math.random()-.5)*.35)/n,at:Math.random()*.16-.08,h:.94+Math.random()*.12,vira:Math.random()>.5,lim:.28+Math.random()*.42})}})})();
-function multidao(t,hy,base){
+function multidao(t,hy,base,de=0){
   const im=CEN.plateia; if(!im)return;
   FILA.forEach(([alt,dy],f)=>{
-    const y=base+H*dy;
+    if(f<de)return;const y=base+H*dy;
     for(const m of MULT)if(m.f===f){
       const hh=H*alt*m.h,ww=hh*200/280,auge=hy>m.lim?1:0,b=(t-FASE)*BPM/60+m.at,fr=((Math.floor(b*8)%8)+8)%8;
-      const px=m.x*W*1.12-W*.06;if(px+ww/2<0||px-ww/2>W||y-hh>H)continue;g.save();g.translate(px,y);if(m.vira)g.scale(-1,1);g.drawImage(im,(auge*8+fr)*200,m.p*280,200,280,-ww/2,-hh,ww,hh);g.restore();
+      const px=m.x*W*1.12-W*.06;if(px+ww/2<0||px-ww/2>W||y-hh>H)continue;g.save();g.translate(px,y);if(m.vira)g.scale(-1,1);g.drawImage(im,(auge*8+fr)*200+1,m.p*280+2,198,277,-ww/2,-hh,ww,hh);g.restore();
     }
     // fumaca quente entre as filas; perto da camera, mais escuro
     if(f<5){const hf=H*alt*.75,n=g.createLinearGradient(0,y-hf,0,y),e=f/5;n.addColorStop(0,"rgba(255,80,20,0)");n.addColorStop(1,`rgba(${Math.round(34+hy*70*(1-e))},${Math.round(12+hy*20*(1-e))},5,${.42+e*.25})`);g.fillStyle=n;g.fillRect(0,y-hf,W,hf+H*.02)}
@@ -364,6 +380,7 @@ function pistas(t){
 }
 rs();
 </script>
+<script src="faixa.js?v=1"></script>
 
 </body>
 </html>

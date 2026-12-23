@@ -129,7 +129,8 @@ const coneMat = (cor, forca, rua) => new T.ShaderMaterial({ uniforms: { ...U, co
 
 /* ================= carregar ================= */
 const tx = new T.TextureLoader(), gl = new GLTFLoader(), BASE = "mod/";
-let feito = 0, total = 0; const passo = p => { total++; return p.then(x => { feito++; $("carga").style.transform = `scaleX(${feito / total})`; return x }) };
+/* tudo entra na conta antes: 32 da rua + 3 carros + musica + video + 14 de aquecimento */
+let feito = 0; const TOTAL = 51, anda = () => { feito++; const k = Math.min(1, feito / TOTAL); $("carga").style.transform = `scaleX(${k})`; $("pct").textContent = Math.round(k * 100) + "%" }, passo = p => p.then(x => { anda(); return x }), etapa = x => { $("esp").textContent = x };
 const tex = (n, dado, rep = T.MirroredRepeatWrapping) => passo(new Promise((ok, no) => tx.load(BASE + n, t => { t.wrapS = t.wrapT = rep; t.colorSpace = dado ? T.NoColorSpace : T.SRGBColorSpace; t.flipY = false; t.anisotropy = 4; ok(t) }, undefined, no)));
 const pega = async (u, n = 3) => { for (let i = 1; ; i++) try { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r } catch (e) { if (i >= n) throw e; await new Promise(k => setTimeout(k, 700 * i)) } };
 const glb = n => passo(pega(BASE + n + ".bin").then(r => new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()).then(b => new Promise((ok, no) => gl.parse(b, "", g => ok(g.scene), no))));
@@ -266,7 +267,8 @@ let livre = 0; function semeia() { // sempre sobra um caminho
   } }
 
 /* ================= som ================= */
-const mus = new Audio(); mus.preload = "auto"; const poeMusica = () => { const f = BASE + "s_" + EU + ".mp3"; if (mus.dataset.f !== f) { mus.dataset.f = f; mus.src = f } }; poeMusica();
+const mus = new Audio(); mus.preload = "auto"; const MUS = {}, trazMusica = id => MUS[id] || (MUS[id] = pega(BASE + "s_" + id + ".mp3").then(r => r.blob()).then(b => MUS[id] = URL.createObjectURL(b)).catch(() => { delete MUS[id] })); // a faixa inteira na memoria, para nao engasgar na corrida
+const poeMusica = () => { const f = typeof MUS[EU] === "string" ? MUS[EU] : BASE + "s_" + EU + ".mp3"; if (mus.dataset.f !== EU || (mus.dataset.p !== f && mus.paused)) { mus.dataset.f = EU; mus.dataset.p = f; mus.src = f } };
 let AC, som = {};
 function ligaSom() { if (AC) { AC.resume(); return } try { AC = new (window.AudioContext || webkitAudioContext)(); const M = AC.createGain(); M.gain.value = .5; M.connect(AC.destination); const g = (v, d = M) => { const x = AC.createGain(); x.gain.value = v; x.connect(d); return x }, osc = (t, f, d) => { const o = AC.createOscillator(); o.type = t; o.frequency.value = f; o.connect(d); o.start(); return o };
   const fl = AC.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = 260; const gm = g(.0); fl.connect(gm); som.mot = [osc("sawtooth", 55, fl), osc("square", 27, fl)]; som.gm = gm; som.fl = fl;
@@ -292,7 +294,7 @@ const vid = document.createElement("video"); vid.muted = vid.loop = vid.playsInl
 function montaPe() { const tv = new T.VideoTexture(vid); tv.colorSpace = T.NoColorSpace; tv.minFilter = tv.magFilter = T.LinearFilter; tv.generateMipmaps = false; const m = emPe(tv), g = new T.PlaneGeometry(1, 1); pe = new T.Mesh(g, m); peE = new T.Mesh(g, m); pe.renderOrder = 4; peE.renderOrder = -4; pe.frustumCulled = peE.frustumCulled = false; mundo.add(pe); espelho.add(peE); trocaPe() }
 function trocaPe() { const [cx, a, b] = QUEM[EU].vd, h = 1.80 * 1120 / (b - a), w = h * 512 / 1120; pe.userData = { w, h, dx: (cx - .5) * w, y: h / 2 - h * (1120 - b) / 1120 }; pe.scale.set(w, h, 1); peE.scale.set(w, h, 1); vidOk = false; vid.src = BASE + "v_" + EU + ".mp4"; vid.play().catch(() => { }) }
 let pedido = 0; async function escolhe(id) {
-  EU = id; poeMusica(); const n = ++pedido, q = QUEM[id]; pintaFicha(); if (pe) trocaPe(); $("vai").disabled = true; $("vai").textContent = CAR[id] && !CAR[id].then ? "Acelerar" : "Trazendo o carro"; try { const c = await pegaCarro(id); if (n !== pedido) return; poeCarro(c); J.entra = 0; $("vai").disabled = false; $("vai").textContent = "Acelerar" } catch (e) { $("vai").textContent = "Não carregou. Toque de novo"; $("vai").disabled = false; delete CAR[id] } }
+  EU = id; poeMusica(); Promise.resolve(trazMusica(id)).then(() => { if (EU === id && mus.paused) poeMusica() }); const n = ++pedido, q = QUEM[id]; pintaFicha(); if (pe) trocaPe(); $("vai").disabled = true; $("vai").textContent = CAR[id] && !CAR[id].then ? "Acelerar" : "Trazendo o carro"; try { const c = await pegaCarro(id); if (n !== pedido) return; poeCarro(c); J.entra = 0; $("vai").disabled = false; $("vai").textContent = "Acelerar" } catch (e) { $("vai").textContent = "Não carregou. Toque de novo"; $("vai").disabled = false; delete CAR[id] } }
 function pintaFicha() { const q = QUEM[EU]; $("qn").textContent = q.nome; $("qn").style.textTransform = EU === "mosca" ? "none" : ""; $("qc").textContent = q.carro; $("qv").textContent = q.vant; $("qe").textContent = q.esp.nome; $("qd").textContent = q.esp.desc; $("pn").textContent = q.esp.bt; q.ba.forEach((v, i) => { const e = $("b" + i); e.style.transform = `scaleX(${v / 5})`; e.parentElement.setAttribute("aria-label", v + " de 5") }); document.querySelectorAll("#quem button").forEach(b => { const on = b.dataset.id === EU; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on) }) }
 Object.keys(QUEM).forEach(id => { const b = document.createElement("button"); b.dataset.id = id; b.innerHTML = `<i style="background-image:url(${BASE}rosto_${id}.webp)"></i><span>${QUEM[id].nome}</span>`; b.onclick = () => { if (id !== EU) escolhe(id) }; $("quem").appendChild(b) }); pintaFicha();
 { let sx = null; const el = $("ini"); el.addEventListener("pointerdown", e => sx = e.target.closest("button") ? null : e.clientX); el.addEventListener("pointerup", e => { if (sx === null) return; const d = e.clientX - sx; sx = null; if (Math.abs(d) < 44 || J.modo !== "vitrine") return; const k = Object.keys(QUEM), i = (k.indexOf(EU) + (d < 0 ? 1 : 3)) % 4; escolhe(k[i]) }) }
@@ -318,7 +320,7 @@ function farol(v) { if (J.modo !== "corre") return; J.farol = v === undefined ? 
 
 function comeca() {
   ligaSom(); coisas.slice().forEach(tira); ativos.slice().forEach(a => { mundo.remove(a.g); espelho.remove(a.e) }); ativos.length = 0; Object.assign(J, { modo: "larga", d: D0, x: 0, vx: 0, alvo: 0, v: 0, cerco: 20, folego: 1, farol: true, turbo: 0, ne: 0, neT: 0, batidas: 0, escuro: 0, t: 0, cercado: 0, invul: 0, foco: 0, apagao: 1, tr: 0, desvio: 0, esp: 0, espA: 0, boca: 0, iF: 0, fase: 0, tv: 0, tc: 0, tq: 0, viela: false, caiu: false, clk: 0, pisca: 0, av1: 0, fimV: 0, apV: false, giro: 0, rola: 0 }); ordem = plano(); limpaEfeitos(); $("ne").textContent = "0"; $("poder").classList.remove("cheio", "usa"); proxima = D0 + 60; livre = 0; S.forEach((s, i) => { s.est = "atras"; s.z = 30 + i * 9; s.t = 0; s.giro = 0 }); for (let i = 0; i < VER; i++) pegaMod(i);
-  poeMusica(); mus.currentTime = 0; mus.volume = 1; mus.play().catch(() => { }); document.body.className = "corre"; J.t0 = performance.now(); $("farol").setAttribute("aria-pressed", true) }
+  poeMusica(); mus.currentTime = 0; mus.volume = 1; mus.play().catch(() => { }); document.body.className = "corre"; quadros = 0; lentos = 0; J.t0 = performance.now(); $("farol").setAttribute("aria-pressed", true) }
 function termina(ok) {
   if (J.modo === "fim") return; J.modo = "fim"; J.ganhou = ok; J.farol = false; J.tf = 0; $("poder").classList.remove("cheio", "usa"); coisas.slice().forEach(c => { if (ok && c.d - J.d > 12) tira(c) }); const nota = J.escuro / 10 + J.ne * .12 - J.batidas * .9 + (ok ? 5 : 0);
   $("rT").textContent = ok ? "Sumiu na sombra" : "Cercado"; $("rP").textContent = ok ? `${EU === "mosca" ? "O m0sca" : "O " + Q.nome} entrou na viela e apagou o farol. As sombras passaram reto.` : "Fecharam a rua. Apague o farol antes de eles encostarem."; $("rE").textContent = J.escuro.toFixed(0) + " s"; $("rN").textContent = J.neT; $("rB").textContent = J.batidas; $("rD").textContent = ((J.d - D0) / 1000).toFixed(1).replace(".", ",") + " km";
@@ -506,7 +508,26 @@ function laco(t) {
 
 mede(); addEventListener("resize", mede);
 $("c").addEventListener("webglcontextlost", e => { e.preventDefault(); document.body.className = "carrega"; $("esp").textContent = "O vídeo do aparelho reiniciou."; $("erro").textContent = "Toque aqui para abrir de novo."; $("erro").onclick = () => location.reload() });
-carrega().then(() => { monta(); Object.keys(QUEM).filter(k => k !== EU).reduce((p, k) => p.then(() => pegaCarro(k)).catch(() => { delete CAR[k] }), new Promise(r => setTimeout(r, 1200))); document.body.className = "vitrine"; requestAnimationFrame(t => { ant = t; laco(t) }) }).catch(e => { $("esp").textContent = "Não abriu."; $("erro").textContent = "Toque aqui para tentar de novo. (" + String(e && e.message || e).slice(0, 90) + ")"; $("erro").onclick = () => location.reload(); console.error(e) });
+/* aquecimento: cada peca e desenhada uma vez por tras da tela de carregamento, para nada ser preparado no meio da corrida */
+async function aquece() {
+  const folga = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))), px = new Uint8Array(4), g = new T.Group(), ge = new T.Group(); mundo.add(g); espelho.add(ge); g.position.z = ge.position.z = -9;
+  const mostra = async (a, b) => { const v = [], c = [], solto = o => o.traverse(m => { c.push([m, m.frustumCulled]); m.frustumCulled = false; if (!m.visible) { v.push(m); m.visible = true } });
+    if (a) { g.add(a); solto(a) } if (b) { ge.add(b); solto(b) }
+    R.setRenderTarget(RT.cena); try { await Promise.race([R.compileAsync(cena, cam), new Promise(r => setTimeout(r, 5000))]) } catch (e) { }
+    desenha(); R.readRenderTargetPixels(RT.b2, 0, 0, 1, 1, px); R.setRenderTarget(null);        // espera a placa terminar de verdade
+    c.forEach(([m, k]) => m.frustumCulled = k); v.forEach(m => m.visible = false); if (a) g.remove(a); if (b) ge.remove(b); anda(); await folga() };
+  const par = o => { const e = o.clone(true); e.traverse(m => m.renderOrder = -5); return e };
+  etapa("Esquentando o motor"); for (const n of TIPOS) await mostra(MOD[n].clone(true), par(MOD[n]));
+  for (const id in CAR) { const c = CAR[id]; if (!c.then && c !== pecas.car) await mostra(c.m, c.e); else { anda(); await folga() } }
+  { const a = new T.Group(); pecas.comuns.forEach(o => a.add(o.clone(true))); await mostra(a, par(a)) }
+  { const a = new T.Group(); ["cone", "cacamba", "cavalete", "tambor"].forEach(k => a.add(pecas.obj[k].clone(true))); const b = par(a); a.add(moedaNE(), pontos([[0, 1, 0, 1, 1, 1, .1]], {})); await mostra(a, b) }
+  { const oc = []; mundo.traverse(m => { if (!m.visible && m !== pe) { oc.push(m); m.visible = true } }); const n = cacos.count; cacos.count = 1; await mostra(); cacos.count = n; oc.forEach(m => m.visible = false) }
+  { const e = $("poder"); e.classList.add("cheio"); e.offsetWidth; e.classList.remove("cheio") } await mostra(); mundo.remove(g); espelho.remove(ge); poeCarro(pecas.car); limpaEfeitos() }
+const T0 = performance.now(), espera = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
+carrega().then(async () => {
+  etapa("Buscando os carros"); await Promise.all([...Object.keys(QUEM).filter(k => k !== EU).map(k => pegaCarro(k).catch(() => { delete CAR[k]; anda() })), passo(espera(Promise.resolve(trazMusica(EU)), 20000))]);
+  poeMusica(); monta(); await passo(espera(new Promise(r => vid.readyState > 2 ? r() : vid.addEventListener("canplay", r, { once: true })), 6000)); await aquece();
+  etapa("Pode acelerar"); $("carga").style.transform = "none"; $("pct").textContent = "100%"; await new Promise(r => setTimeout(r, Math.max(350, 1800 - (performance.now() - T0)))); quadros = 0; lentos = 0; document.body.className = "vitrine"; requestAnimationFrame(t => { ant = t; laco(t) }) }).catch(e => { $("esp").textContent = "Não abriu."; $("erro").textContent = "Toque aqui para tentar de novo. (" + String(e && e.message || e).slice(0, 90) + ")"; $("erro").onclick = () => location.reload(); console.error(e) });
 
 if (location.hostname === "localhost" || location.hostname === "127.0.0.1") Object.assign(window, { __J: J, __co: coisas, __S: S, __mus: mus, __esc: escolhe, __car: CAR, __poder: poder, __U: U, __NUV: NUV, __R: R, __RT: RT, __cE: cenaE, __cam: cam });
 

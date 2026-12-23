@@ -19,7 +19,7 @@ h1,h2,.an{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:u
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid #ffd9a8;outline-offset:3px}
 .tela{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:calc(20px + var(--t)) 22px calc(26px + var(--b));opacity:0;visibility:hidden;transition:opacity .5s,visibility .5s;pointer-events:none}
-.vitrine #ini,.fim #res,.carrega #ini{opacity:1;visibility:visible}
+.vitrine #ini,.fim #res{opacity:1;visibility:visible}
 .vitrine #ini,.fim #res button{pointer-events:auto}#ini{touch-action:none}
 #ini{background:linear-gradient(180deg,rgba(4,5,10,.72),transparent 24%,transparent 50%,rgba(4,5,10,.90) 68%,#04050a)}
 #ini .topo{margin-bottom:auto}
@@ -32,8 +32,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .dicas{list-style:none;display:grid;gap:9px;margin:0 0 20px;max-width:460px}
 .dicas b{color:#fff;font-weight:600}.dicas li{color:#d9ccbe}
 .bt{align-self:flex-start;background:var(--o);color:#140803;font-family:"Anton",Impact,sans-serif;font-size:25px;letter-spacing:.04em;text-transform:uppercase;padding:14px 40px;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%)}
-.carrega .ficha{display:none}.barra{height:5px;background:#2b1a12;max-width:320px;margin-bottom:12px;display:none}.barra i{display:block;height:100%;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .3s}.carrega .barra{display:block}
-#esp{display:none}.carrega #esp{display:block}
+#abre{position:fixed;inset:0;z-index:20;overflow:hidden;background:#04050a;opacity:0;visibility:hidden;transition:opacity .7s,visibility .7s}.carrega #abre{opacity:1;visibility:visible;transition:none}
+#abre img{position:absolute;left:50%;top:0;height:100%;width:max(100%,83.4vh);max-width:none;object-fit:cover;object-position:56% 30%;translate:-50% 0;animation:chega 22s ease-out both}@keyframes chega{from{transform:scale(1.12)}}
+#abre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,10,.45),transparent 26%,transparent 46%,rgba(4,5,10,.80) 74%,#04050a 96%)}
+#abre .ab{position:absolute;z-index:2;left:22px;right:22px;bottom:calc(30px + var(--b));max-width:460px}
+#abre h1{font-size:clamp(56px,18vw,104px);margin-bottom:14px}
+.et{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-weight:600;font-size:17px;color:#fbf4ea}#pct{font:400 21px/1 "Anton",Impact,sans-serif;color:#ff8a4d;font-variant-numeric:tabular-nums}
+.barra{height:6px;background:rgba(255,240,225,.18);margin:9px 0 15px;overflow:hidden}.barra i{display:block;height:100%;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .35s ease-out}
+#truque{min-height:46px;color:#d9ccbe;transition:opacity .3s}#truque.x{opacity:0}
 #res{background:linear-gradient(180deg,rgba(4,5,10,.25),rgba(4,5,10,.90) 62%)}
 #res h2{font-size:clamp(50px,15.5vw,92px);text-wrap:balance}.perdeu #res h2{color:var(--o)}
 #res p{margin:10px 0 20px;color:#e0d3c5;max-width:420px}
@@ -58,7 +64,8 @@ dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-betwe
 #erro{color:#ffb59a}
 @media(min-width:760px){.tela{padding-left:5vw}#ini{background:linear-gradient(90deg,rgba(4,5,10,.94),rgba(4,5,10,.80) 30%,rgba(4,5,10,.10) 52%,transparent)}.ficha{width:min(400px,34vw)}#dica{left:50%;bottom:44px;translate:-50% 0}}
 @media(max-height:700px){#ini h1{font-size:40px}.ficha h2{font-size:40px}.ficha #qc{margin-bottom:8px}.ba{gap:4px 12px}.vt{margin:8px 0 10px}#quem{margin-bottom:12px;max-width:270px}.bt{padding:11px 36px;font-size:22px}}
-@media(prefers-reduced-motion:reduce){#poder.cheio{animation:none}.perto div{animation:none;outline:3px solid #ff1e10}}
+@media(min-width:760px){#abre img{left:auto;right:0;width:auto;max-width:none;translate:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}#abre .ab{left:5vw;bottom:9vh}}
+@media(prefers-reduced-motion:reduce){#abre img{animation:none}#poder.cheio{animation:none}.perto div{animation:none;outline:3px solid #ff1e10}}
 .sair{position:absolute;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:12;background:none;border:0;color:#e7ddd0;text-shadow:0 1px 4px #000;font:600 16px "Barlow",system-ui,sans-serif;letter-spacing:.08em;padding:12px;min-height:44px;text-transform:uppercase;cursor:pointer;clip-path:none}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
@@ -74,10 +81,13 @@ dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-betwe
   <button id="farol" aria-pressed="true"><svg viewBox="0 0 104 104" aria-hidden="true"><circle cx="52" cy="52" r="42" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="6"/><circle id="anel" cx="52" cy="52" r="42" fill="none" stroke="#ff4300" stroke-width="6" transform="rotate(-90 52 52)"/><path class="f" d="M50 26c-13 0-17 5-17 11s4 11 17 11z"/><path class="f raio" d="M57 28l13-4M57 37h14M57 46l13 4"/></svg><span class="an">Farol</span></button>
 </div>
 <div id="aviso" role="status"></div><div id="dica"></div>
+<section id="abre" aria-live="polite"><img id="capa" alt="" fetchpriority="high">
+  <div class="ab"><h1>Sombras</h1><div class="et"><span id="esp">Molhando o asfalto</span><span id="pct">0%</span></div><div class="barra"><i id="carga"></i></div><p id="truque"></p><p id="erro"></p></div>
+  <script>(()=>{const q=new URLSearchParams(location.search).get("a"),id=["prince","torres","lazzaro","mosca"].includes(q)?q:"prince",e=document.getElementById("truque"),d=["Apague o farol e eles perdem você de vista.","As letras NE enchem o seu especial.","No fim da rua tem uma viela. Entre e suma.","De fone é outra corrida."];let i=0;document.getElementById("capa").src="mod/carga_"+id+".webp";e.textContent=d[0];
+  const t=setInterval(()=>{if(!document.body.classList.contains("carrega")){clearInterval(t);return}e.className="x";setTimeout(()=>{e.textContent=d[++i%d.length];e.className=""},300)},3400)})()</script></section>
 <section class="tela" id="ini">
   <button class="sair" id="sair">Sair</button>
   <div class="topo"><h1>Sombras</h1><p>03h. Quem foge?</p></div>
-  <div class="barra"><i id="carga"></i></div><p id="esp">Abrindo a rua…</p><p id="erro"></p>
   <div class="ficha">
     <h2 id="qn"></h2><p id="qc"></p>
     <div class="ba"><span>Velocidade</span><div role="img"><i id="b0"></i></div><span>Curva</span><div role="img"><i id="b1"></i></div><span>Batida</span><div role="img"><i id="b2"></i></div></div>
@@ -89,6 +99,6 @@ dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-betwe
 <section class="tela" id="res"><h2 id="rT"></h2><p id="rP"></p>
   <dl><div><dt>No escuro</dt><dd id="rE"></dd></div><div><dt>Letras</dt><dd id="rN"></dd></div><div><dt>Batidas</dt><dd id="rB"></dd></div><div><dt>Fugiu</dt><dd id="rD"></dd></div></dl>
   <button class="bt" id="denovo">De novo</button><button class="b2" id="outro">Trocar de carro</button><button class="b2" id="noite" style="margin-top:0">Voltar para a noite</button></section>
-<script type="module" src="jogo.js?v=1"></script>
+<script type="module" src="jogo.js?v=3"></script>
 </body>
 </html>

@@ -121,7 +121,7 @@ const MOSCA=ARTISTAS.mosca;
 [...CAST,MOSCA].forEach(a=>{const i=new Image();i.onload=()=>{const o=document.createElement("canvas");o.width=i.naturalWidth;o.height=i.naturalHeight;const x=o.getContext("2d");x.drawImage(i,0,0);x.globalCompositeOperation="source-in";x.fillStyle="#050302";x.fillRect(0,0,o.width,o.height);SIL[a.id]=o};i.src="palco/"+a.id+"_show.webp?v=3";IM[a.id]=i});
 /* os quatro no palco em movimento: um video so (cor em cima, transparencia embaixo); quem voce escolheu canta */
 const SHOW=(()=>{
-  const V="?v=1",ORD=["mosca","torres","prince","lipeh"],CX={mosca:[27,463,109.5],torres:[42,461,109.5],prince:[60,459,109],lipeh:[27,458,109.5]},c=document.createElement("canvas"),v=document.createElement("video"),s={ok:false,c,v,lit:[0,0,0,0]};
+  const V="?v=2",ORD=["mosca","torres","prince","lipeh"],CX={mosca:[66,459,109.5],torres:[42,461,109.5],prince:[60,459,109],lipeh:[14,463,109.5]},c=document.createElement("canvas"),v=document.createElement("video"),s={ok:false,c,v,lit:[0,0,0,0]};
   c.width=880;c.height=480;v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";
   const x=c.getContext("webgl",{premultipliedAlpha:true,alpha:true});let vivo=!!x,uL;
   if(vivo){const sh=(t,q)=>{const o=x.createShader(t);x.shaderSource(o,q);x.compileShader(o);return o},p=x.createProgram();
@@ -300,8 +300,8 @@ function mosca(cx,base,ah,t,hy){
   else{if(SIL.mosca)g.drawImage(SIL.mosca,cx-w/2,base-ah,w,ah);g.globalAlpha=lit;g.drawImage(im,cx-w/2,base-ah-pulse*3,w,ah);g.globalAlpha=1}
   const mw=w*1.22,my=base-ah*.52;
   if(CEN.mesa)g.drawImage(CEN.mesa,cx-mw/2,base-mw*.985,mw,mw);
-  if(eu){g.fillStyle="#ff4300";g.font=`${Math.round(W*.034)}px Anton, sans-serif`;g.textAlign="center";const ty=base-ah-8;g.lineWidth=4;g.strokeStyle="rgba(5,3,2,.85)";g.lineJoin="round";g.strokeText("VOCÊ",cx,ty);g.fillStyle="#fff3e4";g.fillText("VOCÊ",cx,ty);g.fillStyle="#ff4300";g.beginPath();g.moveTo(cx-6,ty+4);g.lineTo(cx+6,ty+4);g.lineTo(cx,ty+11);g.fill()}
-  g.fillStyle="#f1e6d8";g.font=`600 ${Math.round(W*.034)}px "Barlow Condensed", sans-serif`;g.textAlign="center";if(!eu)g.fillText("PROD. m0sca",cx,base-ah-7);
+  if(eu){g.fillStyle="#ff4300";g.font=`${Math.round(W*.034)}px Anton, sans-serif`;g.textAlign="center";const ty=base-ah*1.13-8;g.lineWidth=4;g.strokeStyle="rgba(5,3,2,.85)";g.lineJoin="round";g.strokeText("VOCÊ",cx,ty);g.fillStyle="#fff3e4";g.fillText("VOCÊ",cx,ty);g.fillStyle="#ff4300";g.beginPath();g.moveTo(cx-6,ty+4);g.lineTo(cx+6,ty+4);g.lineTo(cx,ty+11);g.fill()}
+  g.fillStyle="#f1e6d8";g.font=`600 ${Math.round(W*.034)}px "Barlow Condensed", sans-serif`;g.textAlign="center";if(!eu)g.fillText("PROD. m0sca",cx,base-ah*1.13-7);
 }
 /* plateia: 8 pessoas em 3D, de costas; 8 quadros por batida, calmo e no auge */
 const FILA=[[.150,.052,8],[.182,.105,7],[.230,.170,6],[.300,.270,5],[.400,.395,4],[.540,.600,3]];   // altura, base, pessoas
@@ -380,7 +380,7 @@ function pistas(t){
 }
 rs();
 </script>
-<script src="faixa.js?v=1"></script>
+<script src="faixa.js?v=2"></script>
 
 </body>
 </html>

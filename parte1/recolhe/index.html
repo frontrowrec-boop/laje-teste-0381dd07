@@ -84,13 +84,13 @@ h1{font-weight:400;font-size:clamp(27px,8.6vw,42px);line-height:1.25;color:#fff3
     <button id="pularC">Pular</button>
   </section>
 </div>
-<script src="arte.js?v=5"></script><script src="gente.js?v=5"></script><script src="jogo.js?v=5"></script>
+<script src="arte.js?v=6"></script><script src="gente.js?v=6"></script><script src="jogo.js?v=6"></script>
 <script>
 /* ligacao com o app da noite */
 function neLembra(id){try{localStorage.setItem("ne-personagem",id)}catch(e){}}
 function neFeito(k,id){try{const f=JSON.parse(localStorage.getItem(k)||"[]");if(!f.includes(id))f.push(id);localStorage.setItem(k,JSON.stringify(f))}catch(e){}}
 document.getElementById("sair").onclick=document.getElementById("noite").onclick=()=>(parent!==window?parent:window).location.href=new URL("../index.html?noite="+EU,document.baseURI).href;
 document.getElementById("quem").addEventListener("click",()=>neLembra(EU));
-</script><script src="cena.js?v=5"></script>
+</script><script src="cena.js?v=6"></script>
 </body>
 </html>

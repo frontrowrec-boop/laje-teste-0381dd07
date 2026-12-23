@@ -19,11 +19,13 @@ const TOQUE = matchMedia("(pointer:coarse)").matches;
 const R = new T.WebGLRenderer({ canvas: $("c"), antialias: false, stencil: false, powerPreference: "high-performance" });
 R.outputColorSpace = T.LinearSRGBColorSpace; R.setClearColor(0x04050a);           // os shaders ja entregam a cor final
 const cena = new T.Scene(), cenaE = new T.Scene(), cam = new T.PerspectiveCamera(74, 1, .3, 420);
-let DPR = Math.min(TOQUE ? 1.8 : 2, devicePixelRatio || 1), W = 1, H = 1, BRILHO = true; const RT = {};
+const DPR0 = Math.min(TOQUE ? 1.8 : 2, devicePixelRatio || 1); let DPR = DPR0, W = 1, H = 1, BRILHO = true; const RT = {};
+/* degraus de qualidade: [nitidez, suavizacao, reflexo, relevo, gotas]. O aparelho e medido por tras da tela de carregamento e ja larga no degrau certo */
+const NIV = [[1, TOQUE ? 2 : 4, TOQUE ? .42 : .5, 1, 1100], [.86, 2, .38, 1, 1100], [.73, 2, .34, 1, 800], [.64, 0, .32, 0, 600], [.55, 0, .28, 0, 400]]; let NV = 0, RELEVO = 1;
 function mede() {
-  W = innerWidth; H = innerHeight; if (!TOQUE && W * H * DPR * DPR > 3.4e6) DPR = Math.max(1, Math.sqrt(3.4e6 / (W * H))); R.setPixelRatio(DPR); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); const w = Math.round(W * DPR), h = Math.round(H * DPR); U.uTela.value = h; U.uRes.value.set(w, h);
+  W = innerWidth; H = innerHeight; const nv = NIV[NV]; DPR = Math.max(Math.min(.8, DPR0), DPR0 * nv[0]); if (!TOQUE && W * H * DPR * DPR > 3.4e6) DPR = Math.max(1, Math.sqrt(3.4e6 / (W * H))); R.setPixelRatio(DPR); R.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); const w = Math.round(W * DPR), h = Math.round(H * DPR); U.uTela.value = h; U.uRes.value.set(w, h);
   const novo = (k, a, b, o = {}) => { if (RT[k]) RT[k].dispose(); RT[k] = new T.WebGLRenderTarget(Math.max(2, Math.round(a)), Math.max(2, Math.round(b)), { depthBuffer: false, ...o }) };
-  novo("cena", w, h, { depthBuffer: true, samples: TOQUE ? 2 : 4 }); novo("esp", w * .5, h * .5, { depthBuffer: true }); novo("a1", w / 4, h / 4); novo("b1", w / 4, h / 4); novo("a2", w / 10, h / 10); novo("b2", w / 10, h / 10); U.uRefl.value = RT.esp.texture;
+  novo("cena", w, h, { depthBuffer: true, samples: nv[1] }); novo("esp", w * nv[2], h * nv[2], { depthBuffer: true }); novo("a1", w / 4, h / 4); novo("b1", w / 4, h / 4); novo("a2", w / 10, h / 10); novo("b2", w / 10, h / 10); U.uRefl.value = RT.esp.texture;
 }
 /* passagens de tela cheia: separa o que brilha, borra e junta tudo */
 const telaG = new T.BufferGeometry(); telaG.setAttribute("position", new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const telaC = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), telaS = new T.Scene(), telaM = new T.Mesh(telaG); telaM.frustumCulled = false; telaS.add(telaM);
@@ -34,7 +36,7 @@ const pFinal = passe("uniform sampler2D t,b1,b2; uniform float f; void main(){ v
 const passa = (m, alvo) => { telaM.material = m; R.setRenderTarget(alvo); R.render(telaS, telaC) };
 const borra = (de, meio, x) => { pBorra.uniforms.t.value = de.texture; pBorra.uniforms.p.value.set(x / de.width, 0); passa(pBorra, meio); pBorra.uniforms.t.value = meio.texture; pBorra.uniforms.p.value.set(0, x / de.height); passa(pBorra, de) };
 function desenha() {
-  R.setRenderTarget(RT.esp); R.render(cenaE, cam); R.setRenderTarget(RT.cena); R.render(cena, cam);
+  U.uRel.value = 0; R.setRenderTarget(RT.esp); R.render(cenaE, cam); U.uRel.value = RELEVO; R.setRenderTarget(RT.cena); R.render(cena, cam);      // o reflexo treme na agua: o relevo dos tijolos nao aparece nele
   if (BRILHO) { pClaro.uniforms.t.value = RT.cena.texture; pClaro.uniforms.p.value.set(1 / RT.cena.width, 1 / RT.cena.height); passa(pClaro, RT.a1); borra(RT.a1, RT.b1, 1); pBorra.uniforms.t.value = RT.a1.texture; pBorra.uniforms.p.value.set(1 / RT.a1.width, 0); passa(pBorra, RT.a2); borra(RT.a2, RT.b2, 1.4); borra(RT.a2, RT.b2, 2.2) }
   pFinal.uniforms.t.value = RT.cena.texture; pFinal.uniforms.b1.value = RT.a1.texture; pFinal.uniforms.b2.value = RT.a2.texture; pFinal.uniforms.f.value = BRILHO ? 1 : 0; passa(pFinal, null);
 }
@@ -74,7 +76,7 @@ vec3 PO(){ return vec3(vP.x,abs(vP.y),vP.z); } vec3 NO(){ vec3 n=normalize(vN); 
 vec3 relevo(vec3 n,float h,float f){ vec3 dx=dFdx(vP),dy=dFdy(vP); vec3 a=cross(dy,n),b=cross(n,dx); float d=dot(dx,a); vec3 g=sign(d)*(dFdx(h)*a+dFdy(h)*b); return normalize(abs(d)*n-f*g); }
 `;
 const solido = (map, luz, esc) => fazMat(VARY + `uniform sampler2D map,luz; uniform float esc;
-void main(){ vec3 b=texture2D(map,vU*esc).rgb,a=b*vC.rgb; vec3 l=texture2D(luz,vL).rgb; l=l*l*2.*6.4; vec3 n=NO(),p=PO(),m=n,br=vec3(0.); float q=1.;
+void main(){ vec3 b=texture2D(map,vU*esc).rgb,a=b*vC.rgb; vec3 l=texture2D(luz,vL).rgb; l=l*l*2.*6.4; vec3 n=NO(),p=PO(),m=n,br=vec3(0.); float q=vD<70.?.72:1.;
   if(uRel>.5&&vD<70.){ m=relevo(normalize(vN),dot(b,vec3(.33)),.075); if(vP.y<-.03)m.y=-m.y; vec3 L=vec3(0.); for(int i=0;i<6;i++){ vec3 d=uLamp[i].xyz-p; float r2=dot(d,d); L+=d*inversesqrt(r2+.01)*uLamp[i].w/(3.+r2); } float f=length(L); if(f>.0004){ L/=f; q=clamp(1.+(dot(m,L)-dot(n,L))*1.5,.40,1.40)*.70; vec3 V=normalize(cameraPosition-p); br=vec3(1.,.54,.22)*pow(max(dot(reflect(-V,m),L),0.),14.)*min(f*22.,1.)*(.12+dot(l,vec3(.16)))*uRua; } }
   gl_FragColor=vec4(filme(bruma(a*(l*uRua*q+vec3(.030,.036,.062)*(.35+.65*uRua)+vivas(p,m))+br*.40,vD)),1.); }`, { map: { value: map }, luz: { value: luz }, esc: { value: esc } });
 const miudo = () => fazMat(VARY + `void main(){ float l=vC.a*vC.a*2.*6.4; vec3 n=NO();
@@ -131,7 +133,7 @@ const coneMat = (cor, forca, rua) => new T.ShaderMaterial({ uniforms: { ...U, co
 const tx = new T.TextureLoader(), gl = new GLTFLoader(), BASE = "mod/";
 /* tudo entra na conta antes: 32 da rua + 3 carros + musica + video + 14 de aquecimento */
 let feito = 0; const TOTAL = 51, anda = () => { feito++; const k = Math.min(1, feito / TOTAL); $("carga").style.transform = `scaleX(${k})`; $("pct").textContent = Math.round(k * 100) + "%" }, passo = p => p.then(x => { anda(); return x }), etapa = x => { $("esp").textContent = x };
-const tex = (n, dado, rep = T.MirroredRepeatWrapping) => passo(new Promise((ok, no) => tx.load(BASE + n, t => { t.wrapS = t.wrapT = rep; t.colorSpace = dado ? T.NoColorSpace : T.SRGBColorSpace; t.flipY = false; t.anisotropy = 4; ok(t) }, undefined, no)));
+const tex = (n, dado, rep = T.MirroredRepeatWrapping) => passo(new Promise((ok, no) => { let i = 0; const vai = () => tx.load(BASE + n + (i ? "?r=" + i : ""), t => { t.wrapS = t.wrapT = rep; t.colorSpace = dado ? T.NoColorSpace : T.SRGBColorSpace; t.flipY = false; t.anisotropy = 4; ok(t) }, undefined, () => ++i > 3 ? no(new Error(n)) : setTimeout(vai, 500 * i)); vai() })); // rede falhou: tenta de novo antes de desistir
 const pega = async (u, n = 3) => { for (let i = 1; ; i++) try { const r = await fetch(u); if (!r.ok) throw new Error(u + " " + r.status); return r } catch (e) { if (i >= n) throw e; await new Promise(k => setTimeout(k, 700 * i)) } };
 const glb = n => passo(pega(BASE + n + ".bin").then(r => new Response(r.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()).then(b => new Promise((ok, no) => gl.parse(b, "", g => ok(g.scene), no))));
 const TIPOS = ["casas", "comercio", "viela", "viaduto", "mirante", "fuga"], TEXS = ["tijolo", "bloco", "reboco", "reboco2", "velho", "concreto", "zinco", "portao", "asfalto", "calcada"];
@@ -230,8 +232,9 @@ const mundo = new T.Group(), espelho = new T.Group(); espelho.scale.y = -1; let 
 function plano() { // ordem dos quarteiroes: abre, aperta, respira
   const o = ["casas", "comercio", "casas", "mirante"], ciclos = [["viela", "viela"], ["comercio", "casas"], ["viaduto", "viaduto"], ["mirante", "mirante", "casas"], ["comercio", "comercio"], ["viela", "viela", "viela"], ["casas", "mirante"]]; let i = 0; while (o.length < 70) o.push(...ciclos[i++ % ciclos.length]); return o }
 let ordem = plano();
+const SOBRA = {}, guardaMod = a => { mundo.remove(a.g); espelho.remove(a.e); (SOBRA[a.n] = SOBRA[a.n] || []).push(a) }; // quarteirao que passou volta para a fila, em vez de ser montado de novo
 function pegaMod(i) { // instancia leve: mesma malha, outra posicao
-  const n = ordem[i], g = MOD[n].clone(true), e = MOD[n].clone(true); e.children.slice().forEach(m => { if (m.userData.chao || m.isPoints === false && m.renderOrder === 5) e.remove(m) }); e.traverse(m => { m.renderOrder = -5 }); const a = { i, n, g, e }; mundo.add(g); espelho.add(e); ativos.push(a); return a }
+  const n = ordem[i], g0 = (SOBRA[n] || []).pop(); if (g0) { g0.i = i; mundo.add(g0.g); espelho.add(g0.e); ativos.push(g0); return g0 } const g = MOD[n].clone(true), e = MOD[n].clone(true); e.children.slice().forEach(m => { if (m.userData.chao || m.isPoints === false && m.renderOrder === 5) e.remove(m) }); e.traverse(m => { m.renderOrder = -5 }); const a = { i, n, g, e }; mundo.add(g); espelho.add(e); ativos.push(a); return a }
 function curva(d) { return d < 90 ? 0 : (Math.sin(d * .0061) * .62 + Math.sin(d * .0137 + 1.3) * .5) }
 function morro(d) { return Math.sin(d * .0047 + .6) * .5 + Math.sin(d * .0112) * .32 }
 const curvaDe = d => { const n = ordem[lim(d / LM | 0, 0, 69)]; return curva(d) * (n === "viaduto" ? .5 : 1) * perto(d) };
@@ -319,7 +322,7 @@ function bate(f, x, z = -1) { J.batidas++; J.v *= 1 - (1 - f) / Q.forte; J.cerco
 function farol(v) { if (J.modo !== "corre") return; J.farol = v === undefined ? !J.farol : v; toca("clic"); $("farol").setAttribute("aria-pressed", J.farol) }
 
 function comeca() {
-  ligaSom(); coisas.slice().forEach(tira); ativos.slice().forEach(a => { mundo.remove(a.g); espelho.remove(a.e) }); ativos.length = 0; Object.assign(J, { modo: "larga", d: D0, x: 0, vx: 0, alvo: 0, v: 0, cerco: 20, folego: 1, farol: true, turbo: 0, ne: 0, neT: 0, batidas: 0, escuro: 0, t: 0, cercado: 0, invul: 0, foco: 0, apagao: 1, tr: 0, desvio: 0, esp: 0, espA: 0, boca: 0, iF: 0, fase: 0, tv: 0, tc: 0, tq: 0, viela: false, caiu: false, clk: 0, pisca: 0, av1: 0, fimV: 0, apV: false, giro: 0, rola: 0 }); ordem = plano(); limpaEfeitos(); $("ne").textContent = "0"; $("poder").classList.remove("cheio", "usa"); proxima = D0 + 60; livre = 0; S.forEach((s, i) => { s.est = "atras"; s.z = 30 + i * 9; s.t = 0; s.giro = 0 }); for (let i = 0; i < VER; i++) pegaMod(i);
+  ligaSom(); coisas.slice().forEach(tira); ativos.slice().forEach(guardaMod); ativos.length = 0; Object.assign(J, { modo: "larga", d: D0, x: 0, vx: 0, alvo: 0, v: 0, cerco: 20, folego: 1, farol: true, turbo: 0, ne: 0, neT: 0, batidas: 0, escuro: 0, t: 0, cercado: 0, invul: 0, foco: 0, apagao: 1, tr: 0, desvio: 0, esp: 0, espA: 0, boca: 0, iF: 0, fase: 0, tv: 0, tc: 0, tq: 0, viela: false, caiu: false, clk: 0, pisca: 0, av1: 0, fimV: 0, apV: false, giro: 0, rola: 0 }); ordem = plano(); limpaEfeitos(); $("ne").textContent = "0"; $("poder").classList.remove("cheio", "usa"); proxima = D0 + 60; livre = 0; S.forEach((s, i) => { s.est = "atras"; s.z = 30 + i * 9; s.t = 0; s.giro = 0 }); for (let i = 0; i < VER; i++) pegaMod(i);
   poeMusica(); mus.currentTime = 0; mus.volume = 1; mus.play().catch(() => { }); document.body.className = "corre"; quadros = 0; lentos = 0; J.t0 = performance.now(); $("farol").setAttribute("aria-pressed", true) }
 function termina(ok) {
   if (J.modo === "fim") return; J.modo = "fim"; J.ganhou = ok; J.farol = false; J.tf = 0; $("poder").classList.remove("cheio", "usa"); coisas.slice().forEach(c => { if (ok && c.d - J.d > 12) tira(c) }); const nota = J.escuro / 10 + J.ne * .12 - J.batidas * .9 + (ok ? 5 : 0);
@@ -335,7 +338,7 @@ $("farol").addEventListener("pointerdown", e => { e.preventDefault(); farol() })
 addEventListener("keydown", e => { const k = e.key.toLowerCase(); tecla[k] = 1; if (e.repeat) return; if ((k === " " || k === "f") && J.modo === "corre") { e.preventDefault(); farol() } if ((k === "e" || k === "shift") && J.modo === "corre") poder(); if (k === "enter" && !document.activeElement?.closest("button")) { if (J.modo === "vitrine") $("vai").click(); else if (document.body.classList.contains("fim")) $("denovo").click() } });
 addEventListener("blur", () => { for (const k in tecla) tecla[k] = 0; dedo = null });
 $("poder").addEventListener("pointerdown", e => { e.preventDefault(); poder() }); addEventListener("keyup", e => tecla[e.key.toLowerCase()] = 0);
-$("vai").onclick = () => { if (CAR[EU] && !CAR[EU].then) comeca(); else escolhe(EU) }; $("denovo").onclick = comeca; $("outro").onclick = () => { J.modo = "vitrine"; mus.pause(); coisas.slice().forEach(tira); J.x = J.vx = J.v = J.giro = J.rola = 0; J.farol = true; J.cerco = 0; J.entra = 0; J.viela = false; J.fase = 0; J.boca = J.iF = 0; J.d = 62; ordem = plano(); ativos.slice().forEach(a => { mundo.remove(a.g); espelho.remove(a.e) }); ativos.length = 0; for (let i = 0; i < VER; i++) pegaMod(i); limpaEfeitos(); document.body.className = "vitrine"; vid.play().catch(() => { }) }; addEventListener("contextmenu", e => e.preventDefault());
+$("vai").onclick = () => { if (CAR[EU] && !CAR[EU].then) comeca(); else escolhe(EU) }; $("denovo").onclick = comeca; $("outro").onclick = () => { J.modo = "vitrine"; mus.pause(); coisas.slice().forEach(tira); J.x = J.vx = J.v = J.giro = J.rola = 0; J.farol = true; J.cerco = 0; J.entra = 0; J.viela = false; J.fase = 0; J.boca = J.iF = 0; J.d = 62; ordem = plano(); ativos.slice().forEach(guardaMod); ativos.length = 0; for (let i = 0; i < VER; i++) pegaMod(i); limpaEfeitos(); document.body.className = "vitrine"; vid.play().catch(() => { }) }; addEventListener("contextmenu", e => e.preventDefault());
 document.addEventListener("visibilitychange", () => { if (document.hidden) { mus.pause(); AC && AC.suspend() } else if (J.modo === "corre" || J.modo === "larga" || J.modo === "viela") { mus.play().catch(() => { }); AC && AC.resume() } });
 
 /* ================= chuva, cacos, fumaca, ondas ================= */
@@ -471,7 +474,7 @@ function passaCoisas(dt) {
 function pinta(dt) {
   const tt = performance.now() / 1000; U.uT.value = tt; U.uS.value = J.d;
   // quarteiroes
-  const i0 = Math.max(0, Math.floor((J.d - 16) / LM)); for (const a of ativos.slice()) if (a.i < i0) { mundo.remove(a.g); espelho.remove(a.e); ativos.splice(ativos.indexOf(a), 1) } while (ativos.length < VER) pegaMod(Math.min(69, (ativos.length ? ativos[ativos.length - 1].i : i0 - 1) + 1));
+  const i0 = Math.max(0, Math.floor((J.d - 16) / LM)); for (const a of ativos.slice()) if (a.i < i0) { guardaMod(a); ativos.splice(ativos.indexOf(a), 1) } while (ativos.length < VER) pegaMod(Math.min(69, (ativos.length ? ativos[ativos.length - 1].i : i0 - 1) + 1));
   for (const a of ativos) { a.g.position.z = a.e.position.z = -(a.i * LM - J.d); a.e.visible = a.i - i0 < ESP } const mm = ativos.map(a => LAMP[a.n].map(l => [l[0], l[1], a.g.position.z - l[2], l[3]])).flat().sort((p, q) => Math.abs(p[2]) - Math.abs(q[2])); for (let i = 0; i < 6; i++) { const l = mm[i] || [0, 6, 99, 0]; U.uLamp.value[i].set(l[0], l[1], l[2], l[3]) }
   const c = J.modo === "vitrine" ? 0 : curvaDe(J.d + 26), b = U.uDobra.value; b.x = mix(b.x, c * .0036, Math.min(1, dt * 2.4)); b.y = mix(b.y, J.modo === "vitrine" ? 0 : morro(J.d + 20) * .00105 * perto(J.d + 20), Math.min(1, dt * 2)); ceuM.material.uniforms.giro.value += c * J.v * dt * .00042; ceuM.material.uniforms.sobe.value = lim(b.y * 60, -.05, .09);
   U.uRua.value = mix(U.uRua.value, J.apagao, J.apagao > 1 || Math.abs(J.apagao - U.uRua.value) > .5 ? .7 : .08); const lf = J.farol ? 1 : 0; U.uFarol.value = mix(U.uFarol.value, lf, .35); const vi = J.viela && J.fase; U.uCarro.value.set(vi ? J.px : J.x, 0, vi ? J.pz : 0); { const a = vi ? J.yaw : J.modo === "vitrine" ? 0 : J.giro * .55; U.uGiro.value.set(Math.cos(a), Math.sin(a)) } pecas.P.farol.uniforms.acende.value = .1 + 1.6 * U.uFarol.value; pecas.brF.material.uniforms.k.value = U.uFarol.value * .8; const fr = J.treme > .2 || J.modo === "larga" ? 1 : 0; { const p = J.viela ? J.pisca : null; pecas.P.lanterna.uniforms.acende.value = p !== null ? .05 + p * 1.6 : J.farol ? 1.0 + fr : .12; brCar.material.uniforms.k.value = p !== null ? p * .8 : (J.farol ? .55 : .05) + fr * .5 }
@@ -502,12 +505,22 @@ function pinta(dt) {
 }
 let FORA = false; // a cena seguinte assumiu a tela: para de desenhar
 function laco(t) { if (FORA) return;
-  requestAnimationFrame(laco); let dt = (t - ant) / 1000; ant = t; if (dt > .5) dt = .016; quadros++;
+  requestAnimationFrame(laco); if (TOQUE && t - ant < 10) return;            // tela de 120 Hz: 60 quadros bastam e o celular nao esquenta
+  let dt = (t - ant) / 1000; ant = t; if (dt > .5) dt = .016; quadros++;
   // aparelho fraco: baixa a qualidade sozinho, um degrau por vez
-  if (quadros > 40 && !document.hidden) { lentos = lentos * .97 + (dt > .024 ? 1 : 0) * .03; if (lentos > .55) { lentos = 0; quadros = 0; if (DPR > 1.3) { DPR = Math.max(1.25, DPR * .8); mede() } else if (U.uRel.value > 0) { U.uRel.value = 0; chuva.geometry.setDrawRange(0, 700) } else if (BRILHO) BRILHO = false; else if (ESP > 1) ESP--; else if (VER > 4) VER--; else if (DPR > .8) { DPR *= .85; mede() } } }
+  if (quadros > 40 && !document.hidden) { if (J.modo === "vitrine") { RIT.push(dt); if (RIT.length > 90) RIT.shift() } else if (!RITMO) RITMO = CABE && RIT.length > 30 ? RIT.slice().sort((a, b) => a - b)[RIT.length >> 1] : .0167;   // economia de bateria: a tela roda a 30 e nao adianta baixar
+    lentos = lentos * .97 + (dt > Math.max(.024, RITMO * 1.45) ? 1 : 0) * .03; if (lentos > .55) { lentos = 0; quadros = 0; if (RELEVO && NV > 0) { RELEVO = 0; chuva.geometry.setDrawRange(0, 1200) } else if (ESP > 2) ESP--; else if (NV < NIV.length - 1) nivel(NV + 1); else if (BRILHO) BRILHO = false; else if (ESP > 1) ESP--; else if (VER > 4) VER-- } }
   dt = Math.min(dt, .05); passoJogo(dt); pinta(dt); desenha() }
 
 mede(); addEventListener("resize", mede);
+let RITMO = 0, CABE = true, ANTES = null; const RIT = [];
+function nivel(n) { NV = n; const nv = NIV[n]; if (!nv[3]) RELEVO = 0; chuva.geometry.setDrawRange(0, nv[4] * 2); mede() }
+/* quanto este aparelho aguenta: desenha a rua cheia varias vezes, escondido, e escolhe o degrau antes da largada */
+async function prova() {
+  const px = new Uint8Array(4), um = () => { const a = performance.now(); desenha(); R.readRenderTargetPixels(RT.b2, 0, 0, 1, 1, px); return performance.now() - a };
+  pinta(.016); S.forEach((s, i) => { s.m.visible = s.e.visible = true; s.m.position.set(i ? 2.4 : -2.4, 0, 3); s.e.position.copy(s.m.position) }); cam.fov = W < H ? 70 : 52; cam.position.set(0, 3.25, 8.3); cam.lookAt(0, .95, -7); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  const passos = []; for (;;) { const v = []; for (let i = 0; i < 9; i++) { v.push(um()); if (i % 3 === 2) await new Promise(r => setTimeout(r, 0)) } const ms = v.slice(3).sort((a, b) => a - b)[2]; passos.push([NV, +ms.toFixed(1)]); CABE = ms < 13; if (CABE || NV >= NIV.length - 1) break; nivel(Math.min(NIV.length - 1, NV + (ms > 26 ? 2 : 1))) }
+  window.__prova = passos }
 $("c").addEventListener("webglcontextlost", e => { e.preventDefault(); document.body.className = "carrega"; $("esp").textContent = "O vídeo do aparelho reiniciou."; $("erro").textContent = "Toque aqui para abrir de novo."; $("erro").onclick = () => location.reload() });
 /* aquecimento: cada peca e desenhada uma vez por tras da tela de carregamento, para nada ser preparado no meio da corrida */
 async function aquece() {
@@ -523,23 +536,24 @@ async function aquece() {
   { const a = new T.Group(); pecas.comuns.forEach(o => a.add(o.clone(true))); await mostra(a, par(a)) }
   { const a = new T.Group(); ["cone", "cacamba", "cavalete", "tambor"].forEach(k => a.add(pecas.obj[k].clone(true))); const b = par(a); a.add(moedaNE(), pontos([[0, 1, 0, 1, 1, 1, .1]], {})); await mostra(a, b) }
   { const oc = []; mundo.traverse(m => { if (!m.visible && m !== pe) { oc.push(m); m.visible = true } }); const n = cacos.count; cacos.count = 1; await mostra(); cacos.count = n; oc.forEach(m => m.visible = false) }
-  { const e = $("poder"); e.classList.add("cheio"); e.offsetWidth; e.classList.remove("cheio") } await mostra(); mundo.remove(g); espelho.remove(ge); poeCarro(pecas.car); limpaEfeitos() }
+  { const e = $("poder"); e.classList.add("cheio"); e.offsetWidth; e.classList.remove("cheio") } await mostra(); mundo.remove(g); espelho.remove(ge); poeCarro(pecas.car); limpaEfeitos(); await prova(); if (ANTES) { etapa("Combinando a fuga"); await espera(ANTES(), 9000) } }
 const T0 = performance.now(), espera = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms))]);
 carrega().then(async () => {
   etapa("Buscando os carros"); await Promise.all([...Object.keys(QUEM).filter(k => k !== EU).map(k => pegaCarro(k).catch(() => { delete CAR[k]; anda() })), passo(espera(Promise.resolve(trazMusica(EU)), 20000))]);
   poeMusica(); monta(); await passo(espera(new Promise(r => vid.readyState > 2 ? r() : vid.addEventListener("canplay", r, { once: true })), 6000)); await aquece();
   etapa("Pode acelerar"); $("carga").style.transform = "none"; $("pct").textContent = "100%"; await new Promise(r => setTimeout(r, Math.max(350, 1800 - (performance.now() - T0)))); quadros = 0; lentos = 0; document.body.className = "vitrine"; requestAnimationFrame(t => { ant = t; laco(t) }) }).catch(e => { $("esp").textContent = "Não abriu."; $("erro").textContent = "Toque aqui para tentar de novo. (" + String(e && e.message || e).slice(0, 90) + ")"; $("erro").onclick = () => location.reload(); console.error(e) });
 
-if (location.hostname === "localhost" || location.hostname === "127.0.0.1") Object.assign(window, { __J: J, __co: coisas, __S: S, __mus: mus, __esc: escolhe, __car: CAR, __poder: poder, __U: U, __NUV: NUV, __R: R, __RT: RT, __cE: cenaE, __cam: cam });
+if (location.hostname === "localhost" || location.hostname === "127.0.0.1") Object.assign(window, { __J: J, __co: coisas, __S: S, __mus: mus, __esc: escolhe, __car: CAR, __poder: poder, __U: U, __NUV: NUV, __R: R, __RT: RT, __cE: cenaE, __cam: cam, __nivel: nivel, __des: desenha });
 
 /* ligacao com o app da noite */
 function neLembra(id){try{localStorage.setItem("ne-personagem",id)}catch(e){}}
 function neFeito(k,id){try{const f=JSON.parse(localStorage.getItem(k)||"[]");if(!f.includes(id))f.push(id);localStorage.setItem(k,JSON.stringify(f))}catch(e){}}
 $("sair").onclick = $("noite").onclick = () => location.href = "../index.html?noite=" + EU;
 $("quem").addEventListener("click", () => neLembra(EU));
-/* a cena e O Recolhe carregam por dentro, durante a escolha do carro; quando a fuga da certo, entram sem trocar de pagina */
+/* a cena e O Recolhe carregam por dentro, ainda atras da tela de carregamento (montar na largada travava o celular); quando a fuga da certo, entram sem trocar de pagina */
 let REC = null, armou = false; const EMD = () => { try { return REC && REC.contentWindow.EMENDA } catch (e) { return null } };
-const chama = () => { if (REC) return; REC = document.createElement("iframe"); REC.id = "rec"; REC.title = "O Recolhe"; REC.allow = "autoplay; fullscreen"; REC.tabIndex = -1; REC.src = "../recolhe/index.html?emenda=1&a=" + EU + "&v=5"; document.body.append(REC) };
+const chama = () => { if (REC) return; REC = document.createElement("iframe"); REC.id = "rec"; REC.title = "O Recolhe"; REC.allow = "autoplay; fullscreen"; REC.tabIndex = -1; REC.src = "../recolhe/index.html?emenda=1&a=" + EU + "&v=6"; document.body.append(REC) };
+ANTES = () => { chama(); return new Promise(r => { const v = setInterval(() => { if (EMD()) { clearInterval(v); r() } }, 80) }) };
 const solta1 = () => { if (armou || J.modo === "fora") return; const e = EMD(); if (e) armou = !!e.arma() }; for (const k of ["click", "touchend", "pointerup", "keydown"]) addEventListener(k, solta1, true);
 function emendaFim() { const e = EMD(); if (!e) return false; const s = J.escuro.toFixed(0), b = J.batidas, pl = (n, a, z) => n + " " + (n == 1 ? a : z); $("smP").textContent = [s > 0 && pl(s, "segundo", "segundos") + " no escuro", J.neT && pl(J.neT, "letra", "letras"), b ? pl(b, "batida", "batidas") : "nenhuma batida"].filter(Boolean).join(", ").replace(/^./, c => c.toUpperCase()) + "."; document.body.className = "final some";
   const v = setInterval(() => { mus.volume = Math.max(0, mus.volume - .06); if (mus.volume <= .01) { mus.pause(); clearInterval(v) } }, 110);

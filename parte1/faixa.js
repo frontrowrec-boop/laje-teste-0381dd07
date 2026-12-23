@@ -7,7 +7,7 @@ const FX=(()=>{
   const closes={},el=$("sec");let parte=null,clarao=0,revela=0,barras=[],pronto=false,showId="",acabou=false;
   const quem=t=>{let r=PARTES[0];for(const p of PARTES)if(t>=p[0])r=p;return r};
   function monta(){ if(pronto)return;pronto=true;
-    for(const id of TRIO){const v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.src="palco/close_"+id+".mp4?v=1";closes[id]=v}
+    for(const id of TRIO){const v=document.createElement("video");v.muted=v.loop=v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("muted","");v.preload="auto";v.src="palco/close_"+id+".mp4?v=2";closes[id]=v}
     $("onda").innerHTML=ONDA.map(h=>`<i style="height:${Math.max(6,h)}%"></i>`).join("");barras=[...$("onda").children];
     $("rostos").innerHTML=PARTES.filter(p=>p[1]!=="todos").map(([t,id])=>`<button data-t="${t}" data-id="${id}" style="left:${t/FIM*100}%" aria-label="Ir para a parte de ${NOME[id]}"><i style="background-image:url('${ARTISTAS[id].retrato}')"></i></button>`).join("");
     $("rostos").onclick=e=>{const b=e.target.closest("button");if(b){vai(+b.dataset.t);toca()}};

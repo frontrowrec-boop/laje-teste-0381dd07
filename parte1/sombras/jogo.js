@@ -552,7 +552,7 @@ $("sair").onclick = $("noite").onclick = () => location.href = "../index.html?no
 $("quem").addEventListener("click", () => neLembra(EU));
 /* a cena e O Recolhe carregam por dentro, ainda atras da tela de carregamento (montar na largada travava o celular); quando a fuga da certo, entram sem trocar de pagina */
 let REC = null, armou = false; const EMD = () => { try { return REC && REC.contentWindow.EMENDA } catch (e) { return null } };
-const chama = () => { if (REC) return; REC = document.createElement("iframe"); REC.id = "rec"; REC.title = "O Recolhe"; REC.allow = "autoplay; fullscreen"; REC.tabIndex = -1; REC.src = "../recolhe/index.html?emenda=1&a=" + EU + "&v=6"; document.body.append(REC) };
+const chama = () => { if (REC) return; REC = document.createElement("iframe"); REC.id = "rec"; REC.title = "O Recolhe"; REC.allow = "autoplay; fullscreen"; REC.tabIndex = -1; REC.src = "../recolhe/index.html?emenda=1&a=" + EU + "&v=8"; document.body.append(REC) };
 ANTES = () => { chama(); return new Promise(r => { const v = setInterval(() => { if (EMD()) { clearInterval(v); r() } }, 80) }) };
 const solta1 = () => { if (armou || J.modo === "fora") return; const e = EMD(); if (e) armou = !!e.arma() }; for (const k of ["click", "touchend", "pointerup", "keydown"]) addEventListener(k, solta1, true);
 function emendaFim() { const e = EMD(); if (!e) return false; const s = J.escuro.toFixed(0), b = J.batidas, pl = (n, a, z) => n + " " + (n == 1 ? a : z); $("smP").textContent = [s > 0 && pl(s, "segundo", "segundos") + " no escuro", J.neT && pl(J.neT, "letra", "letras"), b ? pl(b, "batida", "batidas") : "nenhuma batida"].filter(Boolean).join(", ").replace(/^./, c => c.toUpperCase()) + "."; document.body.className = "final some";

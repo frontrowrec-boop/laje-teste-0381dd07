@@ -10,7 +10,7 @@
 <title>Nova Escola · 01h · A festa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Permanent+Marker&display=swap">
-<link rel="stylesheet" href="../noite.css?v=13">
+<link rel="stylesheet" href="../noite.css?v=15">
 <style>
 :root{--pe:rgba(6,2,12,.96)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -41,9 +41,9 @@ video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
     <div class="fios"><button id="de">Tocar de novo</button><button id="noite">Mapa da noite</button></div>
   </section>
 </div>
-<script src="../noite.js?v=13"></script>
-<script src="jogo.js?v=13"></script>
-<script src="../ponte.js?v=13"></script>
+<script src="../noite.js?v=15"></script>
+<script src="jogo.js?v=15"></script>
+<script src="../ponte.js?v=15"></script>
 <script>
 /* ligacao com o app da noite */
 function neLembra(id){try{localStorage.setItem("ne-personagem",id)}catch(e){}}
@@ -55,7 +55,7 @@ new MutationObserver(()=>{const f=document.getElementById("fim");if(f.classList.
   document.getElementById("fala").textContent=corre?"A luz da janela não era farol. Pega o carro.":"A luz da janela não era farol. Quem foge de carro são os outros.";if(!corre){const n=document.getElementById("noite");n.className="larg claro";document.querySelector("#fim .cart").after(n)}}).observe(document.getElementById("fim"),{attributes:true,attributeFilter:["class"]});
 document.getElementById("quem").addEventListener("click",()=>neLembra(EU));
 /* a cena da sirene ate os carros, entre a festa e a fuga */
-const PONTE="../ponte/fuga.mp4?v=13";new MutationObserver(()=>{if(!document.getElementById("fim").classList.contains("off")&&document.getElementById("seg").style.display!=="none")nePonte.prepara(PONTE)}).observe(document.getElementById("fim"),{attributes:true,attributeFilter:["class"]});
+const PONTE="../ponte/fuga.mp4?v=15";new MutationObserver(()=>{if(!document.getElementById("fim").classList.contains("off")&&document.getElementById("seg").style.display!=="none")nePonte.prepara(PONTE)}).observe(document.getElementById("fim"),{attributes:true,attributeFilter:["class"]});
 document.getElementById("seg").addEventListener("click",e=>{e.preventDefault();nePonte({src:PONTE,vai:e.currentTarget.href,leg:[[2.15,3.6,"Isso aí não é farol."],[5.2,6.95,"O Prince já tá no carro."]]})});
 </script>
 </body>

@@ -71,7 +71,8 @@ a.btn{text-decoration:none;display:inline-block}
     <button class="btn sec" id="noite">Voltar para a noite</button>
   </div>
 </div>
-<script src="jogo.js?v=10"></script>
+<script src="jogo.js?v=12"></script>
+<script src="../ponte.js?v=12"></script>
 <script>
 /* ligacao com o app da noite */
 function neLembra(id){try{localStorage.setItem("ne-personagem",id)}catch(e){}}
@@ -82,6 +83,9 @@ new MutationObserver(()=>{const f=document.getElementById("fim");if(f.classList.
   const corre=EU!=="lipeh"||(()=>{try{const f=JSON.parse(localStorage.getItem("ne-sombras")||"[]");return["prince","lazzaro","torres"].every(k=>f.includes(k))}catch(e){return false}})(),s=document.getElementById("seg");s.style.display=corre?"":"none";s.href="../sombras/?a="+EU;
   document.getElementById("fala").textContent=corre?"A luz da janela não era farol. Pega o carro.":"A luz da janela não era farol. Quem foge de carro são os outros.";}).observe(document.getElementById("fim"),{attributes:true,attributeFilter:["class"]});
 document.getElementById("quem").addEventListener("click",()=>neLembra(EU));
+/* a cena da sirene ate os carros, entre a festa e a fuga */
+const PONTE="../ponte/fuga.mp4?v=12";new MutationObserver(()=>{if(!document.getElementById("fim").classList.contains("off")&&document.getElementById("seg").style.display!=="none")nePonte.prepara(PONTE)}).observe(document.getElementById("fim"),{attributes:true,attributeFilter:["class"]});
+document.getElementById("seg").addEventListener("click",e=>{e.preventDefault();nePonte({src:PONTE,vai:e.currentTarget.href,leg:[[2.15,3.6,"Isso aí não é farol."],[5.2,6.95,"O Prince já tá no carro."]]})});
 </script>
 </body>
 </html>

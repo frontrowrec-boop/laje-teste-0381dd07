@@ -79,7 +79,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     <div class="t1" id="fg">A</div>
     <div class="res"><div><b id="fa">0%</b><span class="mono">Acertos</span></div><div><b id="fc">0</b><span class="mono">Melhor combo</span></div></div>
     <p class="p" style="margin:calc(2*var(--u)) 0;color:#f3e9dc">"Ninguém vem. A gente vai."</p>
-    <button class="btn" id="de">Jogar de novo</button>
+    <button class="btn" id="seg">Seguir · 01h A festa</button>
+    <button class="btn sec" id="de">Jogar de novo</button>
     <button class="btn sec" id="volta">Voltar para a noite</button>
   </div>
   <section class="ov off" id="sec" aria-label="Rockstar, a faixa completa">
@@ -93,6 +94,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
     <div id="acha"><div id="achaI"></div><p>Você achou a faixa completa</p></div>
   </section>
 </div>
+<script src="ponte.js?v=1"></script>
 <script src="dados.js?v=10"></script>
 <script>
 const $=id=>document.getElementById(id);
@@ -166,6 +168,8 @@ function abreSecreta(achou){
   novo();SECRETA=true;fimF=false;rodando=false;BPM=95;FASE=.614;hype=hypeS=100;fx=[];pops=[];part=[];S.ok=S.tot=1;S.combo=0;$("hud").style.display="none";$("sair").style.display="none";$("fim").classList.add("off");$("ini").classList.add("off");$("sec").classList.remove("off");
   $("achaI").innerHTML=TRIO.map(k=>`<i style="background-image:url('${ARTISTAS[k].retrato}')"></i>`).join("");FX.abre(achou);
 }
+const VAI_FESTA=["torres","lipeh","mosca"].includes(EU.id);if(!VAI_FESTA)$("seg").textContent="Seguir a noite";
+$("seg").onclick=()=>{if(audio)audio.pause();nePonte({src:"ponte/festa.mp4?v=1",vai:VAI_FESTA?"festa/index.html?a="+EU.id:"index.html?noite="+EU.id,leg:[[4.4,6.45,"Festa privada. Chegou o endereço."],[6.75,8.4,"O Prince foi buscar o carro."]]})};
 $("volta2").onclick=()=>{audio&&audio.pause();location.href="index.html?noite="+EU.id};
 let BPM=95,FASE=.418;
 fetch(ARQ+".json"+VER).then(r=>r.json()).then(d=>{BPM=d.bpm;FASE=d.fase;CONTA=d.conta;return d.notas}).then(j=>{notas=j.map(([t,l])=>({t,l,s:0}));novo();requestAnimationFrame(loop);if(Q.get("completa")&&TRIO.every(x=>feitos().includes(x)))abreSecreta()});
@@ -216,7 +220,7 @@ function acaba(){
   $("fg").textContent=pc>=80?"S":pc>=60?"A":pc>=40?"B":"C";
   $("quem").textContent=NOME;$("cara").style.backgroundImage=`url("${EU.retrato}")`;
   if(S.ok>0&&marca()){ setTimeout(()=>abreSecreta(true),1500); return }
-  setTimeout(()=>$("fim").classList.remove("off"),900);
+  nePonte.prepara("ponte/festa.mp4?v=1");setTimeout(()=>$("fim").classList.remove("off"),900);
 }
 /* ===== desenho ===== */
 let tms=0;

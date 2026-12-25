@@ -86,7 +86,7 @@ dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-betwe
 <div id="aviso" role="status"></div><div id="dica"></div>
 <section id="abre" aria-live="polite"><img id="capaF" alt="" aria-hidden="true"><img id="capa" alt="" fetchpriority="high">
   <div class="ab"><h1>Sombras</h1><div class="et"><span id="esp">Molhando o asfalto</span><span id="pct">0%</span></div><div class="barra"><i id="carga"></i></div><p id="truque"></p><p id="erro"></p></div>
-  <script>(()=>{const q=new URLSearchParams(location.search).get("a"),ab=()=>{try{const f=JSON.parse(localStorage.getItem("ne-sombras")||"[]");return window.LIPEH||["prince","lazzaro","torres"].every(k=>f.includes(k))}catch(e){return window.LIPEH}},id=["prince","torres","lazzaro","mosca"].includes(q)||q==="lipeh"&&ab()?q:"prince",e=document.getElementById("truque"),d=["Apague o farol e eles perdem você de vista.","As letras NE enchem o seu especial.","No fim da rua tem uma viela. Entre e suma.","De fone é outra corrida."];let i=0;document.getElementById("capa").src="mod/carga_"+id+".webp?v=2";if(innerWidth>=760)document.getElementById("capaF").src="mod/carga_"+id+".webp?v=2";e.textContent=d[0];
+  <script>(()=>{const q=new URLSearchParams(location.search).get("a"),ab=()=>{try{const f=JSON.parse(localStorage.getItem("ne-sombras")||"[]");return window.LIPEH||["prince","lazzaro","torres"].every(k=>f.includes(k))}catch(e){return window.LIPEH}},id=["prince","torres","lazzaro","mosca"].includes(q)||q==="lipeh"&&ab()?q:"prince",e=document.getElementById("truque"),d=["Apague o farol e eles perdem você de vista.","As letras NE enchem o seu especial.","No fim da rua tem uma viela. Entre e suma.","De fone é outra corrida."];let i=0;document.getElementById("capa").src="mod/carga_"+id+".webp?v=3";if(innerWidth>=760)document.getElementById("capaF").src="mod/carga_"+id+".webp?v=3";e.textContent=d[0];
   const t=setInterval(()=>{if(!document.body.classList.contains("carrega")){clearInterval(t);return}e.className="x";setTimeout(()=>{e.textContent=d[++i%d.length];e.className=""},300)},3400)})()</script></section>
 <section class="tela" id="ini">
   <button class="sair" id="sair">Sair</button>
@@ -103,6 +103,6 @@ dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-betwe
 <section class="tela" id="res"><h2 id="rT"></h2><p id="rP"></p>
   <dl><div><dt>No escuro</dt><dd id="rE"></dd></div><div><dt>Letras</dt><dd id="rN"></dd></div><div><dt>Batidas</dt><dd id="rB"></dd></div><div><dt>Fugiu</dt><dd id="rD"></dd></div></dl>
   <a class="bt" id="segue" style="display:none;text-decoration:none">Seguir · 06h</a><button class="bt" id="denovo">De novo</button><button class="b2" id="outro">Trocar de carro</button><button class="b2" id="noite" style="margin-top:0">Voltar para a noite</button></section>
-<script type="module" src="jogo.js?v=10"></script>
+<script type="module" src="jogo.js?v=12"></script>
 </body>
 </html>

@@ -9,9 +9,10 @@
 <meta name="theme-color" content="#170f33">
 <title>Nova Escola · 06h · O Recolhe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Barlow:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Barlow:wght@500;600;700&family=Permanent+Marker&display=swap">
+<link rel="stylesheet" href="../noite.css?v=13">
 <style>
-:root{--o:#ff4300;color-scheme:dark}
+:root{--pe:rgba(28,8,30,.97);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 html,body{height:100%;background:#0c0714;color:#fff3e4;font:500 16px/1.45 "Barlow",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
 #app{position:fixed;inset:0;margin:auto;max-width:520px;overflow:hidden;touch-action:none}
@@ -27,26 +28,16 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #bot button.on{transform:translateY(4px);box-shadow:inset 0 0 0 3px #fff3e4,0 1px 0 #0c0714}#poder.on{background:#7c2856}
 #pula{height:84px!important;width:84px!important;background:var(--o)!important;color:#170f33;font-size:12px!important}#pula.on{background:#ff8b3d!important}
 #letreiro{position:absolute;left:12px;right:12px;top:24%;text-align:center;font-size:clamp(20px,6.6vw,32px);color:#fff3e4;text-shadow:3px 3px 0 #ff4300,-1px -1px 0 #170f33;opacity:0;transform:scale(1.25);transition:opacity .15s,transform .18s steps(3);pointer-events:none}#letreiro.on{opacity:1;transform:none}#letreiro.ouro{color:#ffe27a;text-shadow:3px 3px 0 #8a4a00}#letreiro.ruim{color:#ff8a70;text-shadow:3px 3px 0 #3a0b14}
-.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 18px calc(max(env(safe-area-inset-bottom,0px),var(--sb,0px)) + 28px);background:linear-gradient(180deg,rgba(23,15,51,.1) 20%,rgba(23,15,51,.86) 56%,#170f33)}
-.ov.off{display:none}
-h1{font-weight:400;font-size:clamp(27px,8.6vw,42px);line-height:1.25;color:#fff3e4;text-shadow:4px 4px 0 var(--o)}
-.ov p{margin:16px 0 18px;max-width:33ch;color:#e9d9cc;font-size:17px}
-#quem{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:380px}
-#quem button{padding:8px 2px 10px;font-size:14px;font-weight:600;color:#b7a4b4;box-shadow:inset 0 0 0 3px #46305a;background:#170f33aa;touch-action:manipulation}
-#quem .on{color:#fff;box-shadow:inset 0 0 0 3px var(--o)}
-#quem canvas{display:block;margin:0 auto 6px;width:60px;height:84px;image-rendering:pixelated}
-.bt{margin-top:20px;background:var(--o);color:#170f33;padding:18px 26px;font-size:16px;box-shadow:0 6px 0 #8a2400;touch-action:manipulation}.bt:active{transform:translateY(5px);box-shadow:0 1px 0 #8a2400}
-#fim{background:linear-gradient(180deg,transparent 30%,rgba(23,15,51,.90) 56%,#170f33)}
-#fim h1{font-size:clamp(24px,7.2vw,36px);word-spacing:-.3em}#contas{width:100%;max-width:340px;margin-top:16px;display:grid;gap:8px;font-weight:600;font-size:16px}#contas div{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#e9d9cc}#contas b{font-weight:400;font-size:12px;color:#ffd98a}
-#res{font-size:25px;color:#ffe27a;margin-top:16px;padding-top:16px;border-top:3px solid #46305a;width:100%;max-width:340px}#rs2{margin:10px 0 0!important;font-size:15px!important}
-#tec{margin:12px 0 0;font-size:15px}#tec:empty{display:none}
-.b2{margin-top:16px;padding:12px;font-weight:600;color:#e9d9cc;text-decoration:underline;text-underline-offset:5px;touch-action:manipulation}
-@media(max-height:700px){.ov p{margin:10px 0 12px;font-size:16px}#quem canvas{width:45px;height:63px}.bt{margin-top:14px;padding:15px 22px}}
+.abre,.bole{padding-bottom:calc(max(var(--sb,0px),env(safe-area-inset-bottom,0px)) + 20px)}.abre.off,.bole.off{transition:none}
+.jogando .reg,.jogando .sair{display:none}
+#ini::after{background:linear-gradient(180deg,rgba(23,15,51,.6),transparent 18%,transparent 46%,var(--pe) 78%)}#ini .fios{margin-bottom:-12px}
+#tec{margin-top:8px;font-size:15px;color:#e9d9e6}#tec:empty{display:none}
+#fim .cart{padding-top:18px}#contas{display:grid;gap:7px;font-size:17px}#contas div{display:flex;justify-content:space-between;gap:12px}#contas b{font-weight:700;font-variant-numeric:tabular-nums}
+#res{font:400 clamp(44px,14vw,60px)/1 "Anton",Impact,sans-serif;border-top:2px solid var(--tinta);margin-top:12px;padding-top:14px;font-variant-numeric:tabular-nums}
 #cenaT{position:absolute;inset:0;z-index:30;background:#000;transition:opacity .35s,visibility .35s}#cenaT.off{opacity:0;visibility:hidden;pointer-events:none}
 #cena{position:absolute;inset:0;width:100%;height:100%;display:block}
-#capaC{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:20px;padding:0 24px calc(max(env(safe-area-inset-bottom,0px),var(--sb,0px)) + 56px);background:linear-gradient(180deg,rgba(2,3,8,.10),rgba(2,3,8,.18) 42%,rgba(2,3,8,.86) 72%,#020308 92%),url(mod/cena_capa.webp?v=1) 50% 30%/cover}.toca #capaC{display:none}
-#capaC h2{font:400 clamp(44px,13vw,68px)/1 "Anton",Impact,sans-serif;text-transform:uppercase;color:#fbf4ea}#capaC p{font-size:18px;color:#d9ccbe;max-width:26ch;margin-top:-6px}
-#tocaC{background:var(--o);color:#140803;font:400 23px/1 "Anton",Impact,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:18px 36px;clip-path:polygon(3% 0,100% 0,97% 100%,0 100%);touch-action:manipulation}
+#capaC{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:18px;padding:0 20px calc(max(env(safe-area-inset-bottom,0px),var(--sb,0px)) + 22px);background:linear-gradient(180deg,rgba(2,3,8,.10),rgba(2,3,8,.18) 42%,rgba(2,3,8,.86) 72%,#020308 92%),url(mod/cena_capa.webp?v=1) 50% 30%/cover}.toca #capaC{display:none}
+#capaC h2{font:400 clamp(54px,17vw,84px)/1 "Anton",Impact,sans-serif;color:#fbf4ea}#capaC p{font-size:18px;color:#d9ccbe;max-width:26ch;margin-top:-6px}
 #pularC{position:absolute;z-index:3;right:8px;top:calc(max(env(safe-area-inset-top,0px),var(--st,0px)) + 8px);min-height:44px;padding:12px;font-weight:600;color:#e7ddd0;text-shadow:0 1px 4px #000;touch-action:manipulation}
 #legenda{text-wrap:balance;position:absolute;left:24px;right:24px;bottom:calc(8.5% + 22px);text-align:center;font-weight:600;font-size:19px;line-height:1.35;color:#fff3e4;text-shadow:0 2px 8px #000,0 0 2px #000;opacity:0;transition:opacity .25s;pointer-events:none}#legenda.on{opacity:1}#legenda b{color:#ff8a4d;font-weight:600;margin-right:4px}
 #balao{position:absolute;transform:translate(-50%,-100%) scale(.6);transform-origin:50% 100%;background:#fff3e4;color:#170f33;padding:14px 15px;font-size:14px;line-height:1.55;text-align:center;white-space:nowrap;box-shadow:0 -4px 0 #170f33,0 4px 0 #170f33,-4px 0 0 #170f33,4px 0 0 #170f33;opacity:0;pointer-events:none}#balao.on{opacity:1;transform:translate(-50%,calc(-100% - 12px));transition:transform .14s steps(3)}#balao::after{content:"";position:absolute;left:calc(50% + var(--r,0px) - 5px);bottom:-12px;width:10px;height:12px;background:#fff3e4;box-shadow:-4px 0 0 #170f33,4px 0 0 #170f33,0 4px 0 #170f33}
@@ -56,7 +47,6 @@ h1{font-weight:400;font-size:clamp(27px,8.6vw,42px);line-height:1.25;color:#fff3
 #anda.chama span:last-child{animation:chama .5s steps(2) infinite}@keyframes chama{to{background:#ff4300;color:#fff}}
 #quemC{position:absolute;z-index:2;left:16px;right:16px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--sb,0px)) + 40px);background:#1d1320;color:#fff3e4;padding:18px 10px 14px;font-size:12px;line-height:1.7;text-align:center;box-shadow:0 -4px 0 #ff4300,0 4px 0 #ff4300,-4px 0 0 #ff4300,4px 0 0 #ff4300;transform:translateY(130%);visibility:hidden;transition:transform .3s steps(6),visibility .3s}#quemC.on{transform:none;visibility:visible}#quemC2{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}#quemC2 button{font:inherit;font-size:10px;color:#fff3e4;background:none;border:0;padding:8px 0;min-height:44px;display:grid;justify-items:center;gap:8px;touch-action:manipulation;cursor:pointer}#quemC2 canvas{width:60px;height:84px;image-rendering:pixelated}
 :focus-visible{outline:3px solid #ffd98a;outline-offset:3px}
-.sair{position:absolute;left:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:12;background:none;border:0;color:#e7ddd0;text-shadow:0 1px 4px #000;font:600 16px "Barlow",system-ui,sans-serif;letter-spacing:.08em;padding:12px;min-height:44px;text-transform:uppercase;cursor:pointer;clip-path:none}
 </style>
 </head>
 <body>
@@ -66,31 +56,37 @@ h1{font-weight:400;font-size:clamp(27px,8.6vw,42px);line-height:1.25;color:#fff3
   <div id="letreiro" class="px" role="status"></div>
   <div id="dicaR" role="status"></div>
   <div id="bot"><div id="anda" class="" role="group" aria-label="Andar"><span>◀</span><span>▶</span></div><div><button id="poder" class="px">PODER</button><button id="pula" class="px">PULA</button></div></div>
-  <div class="ov" id="ini">
-    <button class="sair" id="sair">‹ Sair</button>
-    <h1 class="px">O RECOLHE</h1>
-    <p>Pegue o que é seu e chegue no QG. Os fãs estão atrás de você, e as consequências estão na frente.</p>
-    <div id="quem"></div>
+  <button class="sair" id="sair" aria-label="Sair para o mapa da noite"></button>
+  <section class="abre" id="ini">
+    <h1>O recolhe</h1>
+    <p class="sub"><b>Consequências do Trap.</b> Pegue o que é seu e chegue no QG. Os fãs vêm atrás.</p>
     <p id="tec"></p>
-    <button class="bt px" id="go">COMEÇAR</button>
-    <button class="b2" id="reverC">Rever a cena</button>
-  </div>
-  <div class="ov off" id="fim"><h1 class="px">É TUDO SEU</h1><div id="contas"></div><div id="res" class="px"></div><p id="rs2"></p><button class="bt px" id="de">DE NOVO</button><button class="b2" id="outro">Trocar de personagem</button><button class="b2" id="noite" style="margin-top:0">Voltar para a noite</button></div>
+    <div class="caras" id="quem"></div>
+    <button class="larg" id="go">Começar o recolhe</button>
+    <div class="fios"><button id="reverC">Rever a cena</button></div>
+  </section>
+  <section class="bole off" id="fim">
+    <div class="cart"><div class="cab"><span>06h, o recolhe</span><span id="fq"></span></div>
+      <h2 class="tit">É tudo seu</h2><div id="contas"></div><div id="res"></div><p class="rec" id="rs2"></p></div>
+    <button class="larg claro" id="de">De novo</button>
+    <div class="fios"><button id="outro">Trocar de personagem</button><button id="noite">Mapa da noite</button></div>
+  </section>
   <section id="cenaT" class="off" aria-label="Cena: a fumaça">
     <canvas id="cena"></canvas><div id="legenda" role="status"></div><div id="balao" class="px"></div>
     <div id="avisoC" class="px"><i>$</i><span>CAIU O DINHEIRO.<small>VEM PEGAR O QUE FALTA.</small></span></div>
     <div id="quemC"><span>O TORRES JÁ ESTÁ NO QG.<br>QUEM FAZ O RECOLHE?</span><div id="quemC2"></div></div>
-    <div id="capaC"><h2>Sumiram<br>na viela</h2><p>A noite ainda não acabou.</p><button id="tocaC">Continuar</button></div>
+    <div id="capaC"><h2>Sumiram<br>na viela</h2><p>A noite ainda não acabou.</p><button id="tocaC" class="larg">Continuar</button></div>
     <button id="pularC">Pular</button>
   </section>
 </div>
-<script src="arte.js?v=12"></script><script src="gente.js?v=12"></script><script src="jogo.js?v=12"></script>
+<script src="../noite.js?v=13"></script><script>NOITE.regua(3)</script>
+<script src="arte.js?v=13"></script><script src="gente.js?v=13"></script><script src="jogo.js?v=13"></script>
 <script>
 /* ligacao com o app da noite */
 function neLembra(id){try{localStorage.setItem("ne-personagem",id)}catch(e){}}
 function neFeito(k,id){try{const f=JSON.parse(localStorage.getItem(k)||"[]");if(!f.includes(id))f.push(id);localStorage.setItem(k,JSON.stringify(f))}catch(e){}}
 document.getElementById("sair").onclick=document.getElementById("noite").onclick=()=>(parent!==window?parent:window).location.href=new URL("../index.html?noite="+EU,document.baseURI).href;
 document.getElementById("quem").addEventListener("click",()=>neLembra(EU));
-</script><script src="cena.js?v=12"></script>
+</script><script src="cena.js?v=13"></script>
 </body>
 </html>

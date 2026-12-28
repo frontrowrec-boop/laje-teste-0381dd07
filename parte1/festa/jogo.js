@@ -30,7 +30,7 @@ const pede=(q,t=3)=>fetch(q).then(r=>{if(!r.ok)throw r.status;return r}).catch(e
 const imagem=n=>conta(new Promise((ok,no)=>{const i=new Image();i.onload=()=>{IM[n]=i;if(window.createImageBitmap)createImageBitmap(i).then(b=>{IM[n]=b;ok()}).catch(()=>ok());else ok()};let t=0;i.onerror=e=>t++<3?setTimeout(()=>{i.src=`mod/${n}.webp?t=${t}`},500*t):no(e);i.src=`mod/${n}.webp`}));
 const som=n=>conta(pede(`mod/${n}.mp3`).then(r=>{if(!r.ok)throw r.status;return r.arrayBuffer()}).then(b=>{AU[n]=b}));
 /* cada artista toca a propria parte; o m0sca fica com o beat (enquanto o arquivo nao chega, usa a do Torres) */
-const FAIXA={torres:"torres",lazzaro:"lazzaro",lipeh:"lipeh",mosca:"torres"},ONDA={};
+const FAIXA={torres:"torres",lazzaro:"lazzaro",lipeh:"lipeh",mosca:"mosca"},ONDA={};
 function pegaFaixa(){const n="festa_"+FAIXA[EU];return AU[n]?Promise.resolve():som(n)}
 Promise.all(["sala_a","sala_b","mesa_a","mesa_b","braco","vinil","pista_a","pista_b","sala_c","pista_c","pista_d","rosto_"+EU,"mesa_c","sir_0","sir_1","sir_2","sir_3","sir_4","sir_5"].map(imagem).concat(["sobe","impacto","freio","risco"].map(som),[pegaFaixa(),conta(pede("mod/ondas.json").then(r=>r.json()).then(j=>{for(const n in j)if(n!=="fps")ONDA[n]=j[n].map(b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0)));ONDA.fps=j.fps}))],conta(pede("mod/mapa.json").then(r=>r.json()).then(j=>{MAPA=j;prepara()}))))
   .catch(e=>{console.error(e);$("go").textContent="Não carregou. Recarregue a página"});
@@ -139,23 +139,26 @@ function ganha(v,x){
 }
 function especial(){S.esp={t:agora(),ate:agora()+16*BT};S.seq=0;pop(ESPECIAL[EU],3,1);S.soco=Math.max(S.soco,.5);S.flash=Math.max(S.flash,.35);if(EU==="lipeh")S.pulaAte=S.esp.ate}
 function segura(baixo){
+  if(LIVRE){ate(N.hp.frequency,baixo?460:20,baixo?.12:.015);if(!baixo){S.soco=Math.max(S.soco,.35);S.flash=Math.max(S.flash,.3);faisca(L.disco[0],12)}return}
   if(!rodando||S.fim)return;const t=agora();
   if(baixo){const x=acha("segura",q=>q.e===0&&Math.abs(t-q.t)<.30);if(x){x.e=1;x.p=Math.abs(t-x.t);ate(N.hp.frequency,420,.35)}return}
   const x=acha("segura",q=>q.e===1);if(!x)return;ate(N.hp.frequency,20,.02);
   const d=t-x.f;if(d<-.34){pop("Soltou cedo",0);ganha(-5,x)}else{const p=x.p<.12&&Math.abs(d)<.16;pop(p?"Na batida":"Boa",0,1);ganha(p?6:4.5,x);faisca(L.disco[0],p?26:14)}
 }
 function riscou(){
+  if(LIVRE){faisca(L.disco[1],5);return}
   if(!rodando)return;const t=agora();const x=!S.fim&&acha("risca",q=>t>q.t-.22&&t<q.f+.12);if(!x)return;
   x.e=1;x.feito++;faisca(L.disco[1],5);if(x.feito>=x.n){pop("Rasgou",1,1);ganha(6,x);faisca(L.disco[1],26)}
 }
 /* o drop: segura o botao, puxa para cima junto com a luz e solta na hora */
 const subida=()=>gestos.find(x=>x.g==="solta"&&x.e<2);
 function pega(m){
+  if(LIVRE){S.bot=1;S.puxa=0;if(m)m.y0=m.y;return}
   if(!rodando)return;S.bot=1;const t=agora(),x=subida();if(!x||S.fim)return;
   if(t>x.s-.6&&t<x.t-.28){x.e=1;if(!x.peg)S.puxa=0;x.peg=1;if(m)m.y0=m.y+S.puxa*L.curso}
   else if(Math.abs(t-x.t)<=.28&&x.e===0){x.e=1;solto(x,t,.12)}          // so tocou na hora: vale, mas e fraco
 }
-function larga(){const x=subida(),t=agora();if(!x||x.e!==1)return;if(t<x.t-.28){x.e=0;pop("Segura",2)}else solto(x,t)}
+function larga(){if(LIVRE)return soltaLivre();const x=subida(),t=agora();if(!x||x.e!==1)return;if(t<x.t-.28){x.e=0;pop("Segura",2)}else solto(x,t)}
 function solto(x,t,q){
   const d=Math.abs(t-x.t);if(q===undefined)q=lim(.68*(x.soma/Math.max(.2,x.t-x.s-.35))+.32*(1-d/.30),0,1);x.q=q;
   pop(q>.80?"Drop perfeito":q>.45?"Drop":"Meio drop",2,1);ganha(5+9*q,x);S.forca=.35+.65*q;
@@ -166,6 +169,7 @@ function solto(x,t,q){
 function faisca(o,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,c=Math.cos(a),s=Math.sin(a);FAI.push({x:o.x+c*o.r,y:o.y+s*o.r*MESA.sen,vx:c*W*.35*Math.random(),vy:s*W*.2*Math.random()-H*.16*Math.random(),v:.8})}}
 const alvoSubida=(x,t)=>lim((t-x.s)/(x.t-x.s-.12),0,1);
 function regras(t,dt){
+  if(LIVRE)return livre(t,dt);
   for(const x of gestos){if(x.e>1)continue;
     if(x.g==="segura"){if(x.e===0&&t>x.t+.30){pop("Passou",0);ganha(-5,x)}else if(x.e===1&&t>x.f+.30){ate(N.hp.frequency,20,.02);pop("Boa",0,1);ganha(4,x)}}
     if(x.g==="risca"&&t>x.f+.12){if(x.feito>=Math.ceil(x.n*.6)){pop("Boa",1,1);ganha(4,x)}else{pop("Passou",1);ganha(-5,x)}}
@@ -331,7 +335,7 @@ function monitor(t,jogo,fu,so){
   const [x0,y0,w0,h0]=MESA.tela,x=L.mx+x0*L.m,y=L.my+y0*L.m,w=w0*L.m,h=h0*L.m,o=ONDA[FAIXA[EU]],cx=x+w*.30,pps=w*.70/(7*BT),cy=y+h*.60,A=h*.34;
   g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle="#07030c";g.fillRect(x,y,w,h);
   if(fu>=0){g.fillStyle=`rgba(255,60,20,${.25*Math.max(0,1-fu)})`;g.fillRect(x,cy-1,w,2);g.restore();return}
-  const T=jogo?t:(t*.6)%40+8;
+  const T=LIVRE?VOLTA0+(t-VOLTA0)%VOLTAF:jogo?t:(t*.6)%40+8;
   if(o){const f=ONDA.fps,i0=Math.floor((T-(cx-x)/pps)*f),i1=Math.ceil((T+(x+w-cx)/pps)*f),lw=Math.max(1,pps/f*.72);
     for(let i=i0;i<=i1;i++){if(i<0||i>=o[0].length)continue;const X=cx+(i/f-T)*pps,a=o[0][i]/255,b=o[1][i]/255,p=X<cx;g.fillStyle=p?"rgba(251,246,238,.42)":"rgba(200,180,225,.26)";g.fillRect(X,cy-a*A,lw,a*A*2);g.fillStyle=p?"#fbf6ee":"rgba(226,212,244,.66)";g.fillRect(X,cy-b*A*.62,lw,b*A*1.24)}}
   for(let k=Math.ceil((T-FASE)/BT-3);k<(T-FASE)/BT+8;k++){const X=cx+(FASE+k*BT-T)*pps;g.fillStyle=k%4===0?"rgba(255,236,216,.42)":"rgba(255,236,216,.13)";g.fillRect(X,y+h*.24,1,h)}
@@ -410,7 +414,7 @@ function loop(ts){
   else grave=Math.max(0,1-((ts/1000/BT)%1)*2.2)*.5;
   const fr=((t-FASE)/BT%1+1)%1;batida=Math.max(0,1-fr*2.6);
   if(!S&&MAPA)novo();if(!S||!IM.sala_b||!IM.mesa_b||!IM.vinil||!IM.pista_b){g.setTransform(1,0,0,1,0,0);g.fillStyle="#050302";g.fillRect(0,0,cv.width,cv.height);return}
-  if(jogo){regras(t,dt);NOITE.anda(t/MAPA.fim)}S.espS+=((S.esp?1:0)-S.espS)*Math.min(1,dt*(S.esp?5:2.2));{const q=S.fim||!jogo?null:subida(),v=q&&q.e===1&&t<q.t+.3?S.puxa:0;S.baixa+=(v-S.baixa)*Math.min(1,dt*(v<S.baixa?26:9))}
+  if(jogo){regras(t,dt);NOITE.anda(t/MAPA.fim)}S.espS+=((S.esp?1:0)-S.espS)*Math.min(1,dt*(S.esp?5:2.2));{const q=S.fim||!jogo?null:subida(),v=LIVRE?(mao("b")||tecB?S.puxa:0):q&&q.e===1&&t<q.t+.3?S.puxa:0;S.baixa+=(v-S.baixa)*Math.min(1,dt*(v<S.baixa?26:9))}
   S.casaS+=(S.casa-S.casaS)*Math.min(1,dt*2.4);S.flash=Math.max(0,S.flash-dt*2.6);S.soco=Math.max(0,S.soco-dt*1.7);S.treme=Math.max(0,S.treme-dt*2.2);S.bot=Math.max(0,(S.bot||0)-dt*5);
   // discos: param na mao, voltam a girar
   const m0=mao(0)||tecA,m1=mao(1);vel[0]+=((m0||S.fuga?0:3.5)-vel[0])*Math.min(1,dt*(m0?30:5));tecV*=Math.exp(-dt*9);vel[1]+=((m1||S.fuga||Math.abs(tecV)>30?0:3.5)-vel[1])*Math.min(1,dt*(m1?30:5));ang[0]+=vel[0]*dt;ang[1]+=vel[1]*dt+tecV/L.disco[1].r*dt;
@@ -473,7 +477,7 @@ function cena(t,dt,jogo){
   /* textos */
   if(fu>.62&&!S.fim)corre(fu-.62,tx);
   const now=performance.now();for(let i=S.pops.length-1;i>=0;i--){const p=S.pops[i],a=(now-p.t)/(p.o===3?1600:900);if(a>1){S.pops.splice(i,1);continue}const o=p.o===3?{x:W/2,y:L.topo-W*.36}:p.o===2?{x:W/2,y:L.topo-W*.16}:{x:L.disco[p.o].x,y:L.disco[p.o].y+W*.02},k=p.o===3?.105:p.o===2?.125:.072;letra(p.txt,lim(o.x,W*.2,W*.8),o.y-a*W*.07,W*k*(1+.25*Math.max(0,1-a*7)),p.bom?"#fbf6ee":"#b3a6c0",1-Math.max(0,a-.55)/.45,p.o>1)}
-  if(jogo&&!S.fim&&t<MAPA.drops[3]){selo(t);const n=String(pessoas()),y=TOPO();g.save();g.textAlign="left";g.textBaseline="top";g.shadowColor="rgba(4,0,10,.8)";g.shadowBlur=10*DPR;g.fillStyle="#fbf6ee";g.font="46px Anton, sans-serif";g.fillText(n,20,y);g.font='600 14px "Barlow", sans-serif';g.fillText("na casa, de 120",20,y+54);g.restore()}
+  if(LIVRE)trilho();else if(jogo&&!S.fim&&t<MAPA.drops[3]){selo(t);const n=String(pessoas()),y=TOPO();g.save();g.textAlign="left";g.textBaseline="top";g.shadowColor="rgba(4,0,10,.8)";g.shadowBlur=10*DPR;g.fillStyle="#fbf6ee";g.font="46px Anton, sans-serif";g.fillText(n,20,y);g.font='600 14px "Barlow", sans-serif';g.fillText("na casa, de 120",20,y+54);g.restore()}
 }
 function banho(t,q,f){                             // a luz da festa passeia pela galera: rosa, roxo e azul
   const b=(t-FASE)/BT*Math.PI/8,a=.5+.22*Math.sin(b),e=f*(1.15-.35*q-grave*.25*q);G.save();G.setTransform(DPR,0,0,DPR,0,0);G.globalCompositeOperation="source-atop";const n=G.createLinearGradient(0,0,W,0);
@@ -498,3 +502,42 @@ function heroi(t,quente,fu){
 }
 rs();requestAnimationFrame(loop);
 if(location.hostname==="localhost"||location.hostname==="127.0.0.1")window.__f={get S(){return S},get g(){return gestos},agora,segura,riscou,pega,larga,get L(){return L},get ctx(){return ctx},get N(){return N},maos,PES,papel,PAP};
+
+/* ===== cabine livre: sem gesto certo nem errado. A casa ja esta cheia e quem manda e a mao ===== */
+let LIVRE=false,GR=null,vozes={},vozOn="",pegou=0;
+const VOLTA0=7.0962,VOLTAF=32*4*60/135;
+const MAPA_L=()=>({bpm:MAPA0.bpm,fase:MAPA0.fase,fim:1e9,fuga:1e9,drops:[0,1e9,1e9,1e9],escuro:[1e9,1e9],gestos:[]});let MAPA0=null;
+async function abreCabine(){
+  const go=$("golv");go.disabled=true;go.textContent="Ligando a mesa";vid.play().catch(()=>{});
+  try{if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}}const p=ligaSom();await Promise.all(["torres","lazzaro","lipeh","mosca"].map(n=>AU["festa_"+n]?0:som("festa_"+n)));await p;for(const n of["torres","lazzaro","lipeh","mosca"])if(!vozes[n])vozes[n]=await ctx.decodeAudioData(AU["festa_"+n].slice(0))}
+  catch(e){console.error(e);go.disabled=false;go.textContent="O som não abriu. Toque de novo";return}
+  go.disabled=false;go.textContent="Abrir a cabine";if(!MAPA0)MAPA0=MAPA;MAPA=MAPA_L();LIVRE=true;avulsos.forEach(s=>{try{s.stop()}catch(e){}});avulsos=[];if(musica){try{musica.stop()}catch(e){}musica=null}
+  L.topo||rs();monta();NUV();HAL();novo();S.casa=S.casaS=100;S.pulaAte=4;S.flash=.6;PES.forEach(p=>p.c=1);
+  /* as quatro versoes rodam juntas, no mesmo tempo: trocar de voz e so abrir uma e fechar a outra */
+  GR=ctx.createGain();GR.connect(N.lp);t0=ctx.currentTime+.12-VOLTA0;vozes.s={};for(const n of["torres","lazzaro","lipeh","mosca"]){const s=ctx.createBufferSource(),v=ctx.createGain();s.buffer=vozes[n];s.loop=true;s.loopStart=VOLTA0;s.loopEnd=VOLTA0+VOLTAF;v.gain.value=0;s.connect(v);v.connect(GR);s.start(t0+VOLTA0,VOLTA0);vozes.s[n]={s,v}}
+  rodando=true;N.vol.gain.cancelScheduledValues(0);N.vol.gain.value=1;N.lp.frequency.cancelScheduledValues(0);N.lp.frequency.value=18000;N.hp.frequency.cancelScheduledValues(0);N.hp.frequency.value=20;N.sobe.gain.value=0;
+  $("inil").classList.add("off");$("ini").classList.add("off");$("fim").classList.add("off");$("cab").classList.remove("off");troca(EU,true);dicas();
+}
+function troca(id,cala){EU=id;vozOn=id;for(const n in vozes.s)ate(vozes.s[n].v.gain,n===id?1:0,.018);trocaVideo();[...$("vozes").children].forEach(b=>{const o=b.dataset.id===id;b.className=o?"on":"";b.setAttribute("aria-pressed",o)});if(!cala){especial();S.esp.ate=agora()+8*BT;if(id==="lipeh")S.pulaAte=S.esp.ate}}
+function fechaCabine(){LIVRE=false;rodando=false;for(const n in vozes.s)try{vozes.s[n].s.stop()}catch(e){}vozes.s={};if(GR)GR.disconnect();avulsos.forEach(s=>{try{s.stop()}catch(e){}});avulsos=[];if(MAPA0)MAPA=MAPA0;$("cab").classList.add("off");novo();poePos();saiCabine()}
+let saiCabine=()=>$("inil").classList.remove("off");
+let dk=0;function dicas(){clearTimeout(dk);const T=["Segure o disco da esquerda para tirar o grave","Risque o disco da direita quando quiser","Segure o botão, puxe para cima e solte","Toque num rosto para trocar a voz"],e=$("dicaL");let i=0;const vai=()=>{if(!LIVRE||i>=T.length){e.className="";return}e.textContent=T[i++];e.className="on";dk=setTimeout(vai,3600)};vai()}
+function livre(t,dt){
+  S.casa=100;S.seq=0;if(S.esp&&t>S.esp.ate)S.esp=null;const b=mao("b")||tecB;if(b&&tecB)S.puxa=lim(S.puxa+dt*.42,0,1);
+  if(b){ate(N.hp.frequency,20+900*S.puxa*S.puxa,.05);ate(N.sobe.gain,S.puxa*.62,.05);if(!pegou){pegou=1;const q=ctx.createBufferSource();q.buffer=buf.sobe;q.loop=true;q.connect(N.sobe);q.start();S.sb=q}}
+  else if(pegou){pegou=0;ate(N.sobe.gain,0,.02);const q=S.sb;setTimeout(()=>{try{q.stop()}catch(e){}},200)}
+  ate(N.vol.gain,mao(1)||Math.abs(tecV)>30?.55:1,.04);
+  if(S.esp&&EU==="mosca"){const k=Math.floor((t-FASE)/BT*2);if(k!==S.km&&t-S.esp.t<6*BT){S.km=k;tecV=(k%2?1:-1)*W*2.2;faisca(L.disco[1],5)}}
+}
+function soltaLivre(){const q=S.puxa;S.puxa=0;if(q<.25){ate(N.hp.frequency,20,.02);return}const t=agora();solto({t,s:t-1,soma:0},t,q);S.seq=0;S.feitos=S.ok=0}
+function trilho(){                                 // o trilho do botao, so enquanto o dedo puxa
+  if(!(mao("b")||tecB))return;const o=L.bot,y0=o.y-o.r*.2,y1=o.y-L.curso,lw=W*.085,n=S.puxa,yn=mix(y0,y1,n);g.save();g.fillStyle="rgba(10,5,3,.78)";g.fillRect(o.x-lw/2,y1-6,lw,y0-y1+6);const q=g.createLinearGradient(0,y0,0,y1);q.addColorStop(0,"#a82a00");q.addColorStop(1,"#ff7a35");g.fillStyle=q;g.fillRect(o.x-lw*.30,yn,lw*.60,y0-yn);g.fillStyle="#fff3e4";g.fillRect(o.x-lw*.44,yn-4,lw*.88,8);g.restore();letra(n>.8?"Solta":"Puxa",o.x,y0+o.r*MESA.sen*1.05+W*.076,W*.066,"#fff3e4")}
+["torres","lazzaro","lipeh","mosca"].forEach(id=>{const b=document.createElement("button");b.dataset.id=id;b.setAttribute("aria-label",id==="mosca"?"m0sca: só o beat":"Voz: "+GENTE[id]);b.innerHTML=`<i style="background-image:url(mod/rosto_${id}.webp)"></i><span>${{torres:"Torres",lazzaro:"Lazzaro",lipeh:"Lipeh",mosca:"Só o beat"}[id]}</span>`;b.onclick=()=>troca(id);$("vozes").append(b)});
+$("golv").onclick=abreCabine;$("fechaL").onclick=fechaCabine;
+const CABINE_ABERTA=()=>{try{const f=JSON.parse(localStorage.getItem("ne-festa")||"[]");return["torres","lazzaro","lipeh"].every(k=>f.includes(k))}catch(e){return false}};
+const vaiLivre=()=>{$("ini").classList.add("off");$("fim").classList.add("off");NOITE.fundo($("posl"),`mod/abre_${EU}.webp`);$("inil").classList.remove("off")};$("cabl").onclick=vaiLivre;
+/* so aparece para quem ja tocou com os tres que cantam a faixa */
+const mostraCabine=()=>{const a=CABINE_ABERTA();$("cabl").style.display=a?"":"none";if(!a)return;let nova=false;try{nova=!localStorage.getItem("ne-cabine");localStorage.setItem("ne-cabine","1")}catch(e){}if(nova){$("nov").style.display="";$("cabl").classList.add("novo")}else $("nov").style.display="none"};
+new MutationObserver(()=>{if(!$("fim").classList.contains("off"))setTimeout(mostraCabine,30)}).observe($("fim"),{attributes:true,attributeFilter:["class"]});
+if(new URLSearchParams(location.search).get("livre"))vaiLivre();
+if(window.PREVIA){const b=document.createElement("button"),d=document.createElement("div");d.className="fios";b.textContent="Ver a cabine livre";b.onclick=vaiLivre;d.append(b);$("go").after(d)}

@@ -10,7 +10,7 @@
 <title>Nova Escola · 01h · A festa</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=Permanent+Marker&display=swap">
-<link rel="stylesheet" href="../noite.css?v=15">
+<link rel="stylesheet" href="../noite.css?v=17">
 <style>
 :root{--pe:rgba(6,2,12,.96)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -18,6 +18,14 @@ html,body{height:100%;background:#030106;color:#fbf6ee;font-family:"Barlow",syst
 #app{position:fixed;inset:0;margin:auto;max-width:520px;background:#05020a;overflow:hidden;touch-action:none}
 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
+#cab.off{display:none}#cab{position:absolute;inset:0;pointer-events:none;z-index:5}#cab button{pointer-events:auto}
+#vozes{position:absolute;left:20px;right:20px;top:calc(var(--st,0px) + 58px);display:flex;justify-content:space-between;gap:8px;max-width:400px;margin:auto}#vozes button{flex:1;background:none;border:0;color:#fbf6ee;font:600 15px/1.2 "Barlow",system-ui,sans-serif;text-shadow:0 1px 6px #000;cursor:pointer;touch-action:manipulation;padding:0}
+#vozes i{display:block;width:56px;height:56px;margin:0 auto 7px;border-radius:50%;background:#1b0d22 50% 20%/150% no-repeat;opacity:.62;transition:opacity .2s}#vozes .on i{opacity:1;outline:3px solid #ff4300;outline-offset:2px}
+#dicaL{position:absolute;left:20px;right:20px;top:calc(var(--st,0px) + 158px);text-align:center;font:600 17px/1.3 "Barlow",system-ui,sans-serif;text-shadow:0 1px 8px #000,0 0 16px #000;opacity:0;transition:opacity .3s}#dicaL.on{opacity:1}
+#fechaL{position:absolute;left:12px;top:calc(var(--st,0px) + 2px);min-height:48px;padding:12px 8px;background:none;border:0;color:#fbf6ee;font:600 16px/1 "Barlow",system-ui,sans-serif;text-shadow:0 1px 6px #000;cursor:pointer}
+#nov{text-align:center;font-weight:600;font-size:17px;margin:12px 0 0}#cabl.novo{color:#ff9a6b}
+#cab:not(.off)~.reg,#cab:not(.off)~.sair,#app:has(#cab:not(.off)) .reg,#app:has(#cab:not(.off)) .sair{display:none}
+#inil .sub{margin-bottom:20px}
 </style>
 </head>
 <body>
@@ -31,6 +39,12 @@ video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
     <div class="caras" id="quem"></div>
     <button class="larg" id="go" disabled>Carregando</button>
   </section>
+  <section class="abre off" id="inil"><div class="pos" id="posl"></div>
+    <h1>Cabine livre</h1>
+    <p class="sub"><b>A casa é sua.</b> Toque o quanto quiser, sem certo nem errado.</p>
+    <button class="larg" id="golv">Abrir a cabine</button>
+  </section>
+  <div id="cab" class="off"><div id="vozes"></div><p id="dicaL" role="status"></p><button id="fechaL">Fechar a cabine</button></div>
   <section class="bole off" id="fim">
     <div class="cart"><div class="cab"><span>01h, a festa</span><span id="fq"></span></div>
       <div class="nota" id="fn">A</div>
@@ -38,12 +52,13 @@ video{position:absolute;width:2px;height:2px;opacity:0;pointer-events:none}
       <div class="num"><div><b id="fb">0/15</b>no tempo</div><div><b id="ft">Casa cheia</b>foi assim</div></div>
       <p class="rec" id="fala">A luz da janela não era farol. Pega o carro.</p></div>
     <a class="larg claro" id="seg" href="../sombras/">Fugir de carro</a>
-    <div class="fios"><button id="de">Tocar de novo</button><button id="noite">Mapa da noite</button></div>
+    <p id="nov" style="display:none">Você tocou com os três. A cabine agora é sua.</p>
+    <div class="fios"><button id="de">Tocar de novo</button><button id="noite">Mapa da noite</button><button id="cabl" style="display:none">Cabine livre</button></div>
   </section>
 </div>
-<script src="../noite.js?v=15"></script>
-<script src="jogo.js?v=15"></script>
-<script src="../ponte.js?v=15"></script>
+<script src="../noite.js?v=17"></script>
+<script src="jogo.js?v=17"></script>
+<script src="../ponte.js?v=17"></script>
 <script>
 /* ligacao com o app da noite */
 function neLembra(id){try{localStorage.setItem("ne-personagem",id)}catch(e){}}
@@ -53,9 +68,9 @@ document.getElementById("sair").onclick=document.getElementById("noite").onclick
 new MutationObserver(()=>{const f=document.getElementById("fim");if(f.classList.contains("off"))return;neFeito("ne-festa",EU);
   const corre=EU!=="lipeh"||(()=>{try{const f=JSON.parse(localStorage.getItem("ne-sombras")||"[]");return["prince","lazzaro","torres"].every(k=>f.includes(k))}catch(e){return false}})(),s=document.getElementById("seg");s.style.display=corre?"":"none";s.href="../sombras/?a="+EU;
   document.getElementById("fala").textContent=corre?"A luz da janela não era farol. Pega o carro.":"A luz da janela não era farol. Quem foge de carro são os outros.";if(!corre){const n=document.getElementById("noite");n.className="larg claro";document.querySelector("#fim .cart").after(n)}}).observe(document.getElementById("fim"),{attributes:true,attributeFilter:["class"]});
-document.getElementById("quem").addEventListener("click",()=>neLembra(EU));
+document.getElementById("quem").addEventListener("click",()=>neLembra(EU));if(new URLSearchParams(location.search).get("livre"))saiCabine=naNoite;
 /* a cena da sirene ate os carros, entre a festa e a fuga */
-const PONTE="../ponte/fuga.mp4?v=15";new MutationObserver(()=>{if(!document.getElementById("fim").classList.contains("off")&&document.getElementById("seg").style.display!=="none")nePonte.prepara(PONTE)}).observe(document.getElementById("fim"),{attributes:true,attributeFilter:["class"]});
+const PONTE="../ponte/fuga.mp4?v=17";new MutationObserver(()=>{if(!document.getElementById("fim").classList.contains("off")&&document.getElementById("seg").style.display!=="none")nePonte.prepara(PONTE)}).observe(document.getElementById("fim"),{attributes:true,attributeFilter:["class"]});
 document.getElementById("seg").addEventListener("click",e=>{e.preventDefault();nePonte({src:PONTE,vai:e.currentTarget.href,leg:[[2.15,3.6,"Isso aí não é farol."],[5.2,6.95,"O Prince já tá no carro."]]})});
 </script>
 </body>

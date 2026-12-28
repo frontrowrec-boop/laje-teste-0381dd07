@@ -10,7 +10,7 @@
 <title>Nova Escola · 06h · O Recolhe</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Barlow:wght@500;600;700&family=Permanent+Marker&display=swap">
-<link rel="stylesheet" href="../noite.css?v=15">
+<link rel="stylesheet" href="../noite.css?v=17">
 <style>
 :root{--pe:rgba(28,8,30,.97);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
@@ -47,6 +47,41 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #anda.chama span:last-child{animation:chama .5s steps(2) infinite}@keyframes chama{to{background:#ff4300;color:#fff}}
 #quemC{position:absolute;z-index:2;left:16px;right:16px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--sb,0px)) + 40px);background:#1d1320;color:#fff3e4;padding:18px 10px 14px;font-size:12px;line-height:1.7;text-align:center;box-shadow:0 -4px 0 #ff4300,0 4px 0 #ff4300,-4px 0 0 #ff4300,4px 0 0 #ff4300;transform:translateY(130%);visibility:hidden;transition:transform .3s steps(6),visibility .3s}#quemC.on{transform:none;visibility:visible}#quemC2{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px}#quemC2 button{font:inherit;font-size:10px;color:#fff3e4;background:none;border:0;padding:8px 0;min-height:44px;display:grid;justify-items:center;gap:8px;touch-action:manipulation;cursor:pointer}#quemC2 canvas{width:60px;height:84px;image-rendering:pixelated}
 :focus-visible{outline:3px solid #ffd98a;outline-offset:3px}
+/* ===== o final na laje ===== */
+.nofinal .reg,.nofinal .px#aviso,.nofinal .sair,.nofinal #hud,.nofinal #bot,.nofinal #letreiro{display:none!important}
+#finalT{position:absolute;inset:0;z-index:31;background:#000;overflow:hidden;--ft:max(env(safe-area-inset-top,0px),var(--st,0px));--fb:max(env(safe-area-inset-bottom,0px),var(--sb,0px))}#finalT.off{visibility:hidden;pointer-events:none}#finalT.sol{background:none}
+#fv,#ffoto,#ftr{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;display:block}#ftr{object-fit:fill;pointer-events:none}#ffoto{visibility:hidden}
+#fleg{position:absolute;left:24px;right:24px;bottom:calc(8.5% + 22px);text-align:center;font:600 20px/1.35 "Barlow",system-ui,sans-serif;color:#fff7ee;text-shadow:0 2px 8px #000,0 0 2px #000;opacity:0;transition:opacity .25s;pointer-events:none;text-wrap:balance}#fleg.on{opacity:1}#fleg b{display:block;font-weight:700;font-size:16px;color:#ffb48a;margin-bottom:3px}
+#fpular{position:absolute;right:8px;top:calc(var(--ft) + 8px);min-height:44px;padding:12px;font:600 16px/1 "Barlow",system-ui,sans-serif;color:#fff3e4;text-shadow:0 1px 5px #000;touch-action:manipulation}.visor #fpular,.foto #fpular{display:none}
+/* visor do celular */
+#fvisor{position:absolute;inset:0;opacity:0;visibility:hidden}.visor #fvisor{opacity:1;visibility:visible;transition:opacity .35s}
+.visor #fv{animation:abreC .5s cubic-bezier(.2,.8,.2,1)}@keyframes abreC{from{transform:scale(1.14);filter:blur(9px) brightness(.3)}}
+#fvisor::before{content:"";position:absolute;left:0;right:0;bottom:0;height:calc(150px + var(--fb));background:linear-gradient(180deg,transparent,rgba(0,0,0,.72) 46%)}
+#fvisor .q{position:absolute;inset:0;background:linear-gradient(90deg,transparent calc(33.33% - .5px),rgba(255,255,255,.3) 0 calc(33.33% + .5px),transparent 0 calc(66.66% - .5px),rgba(255,255,255,.3) 0 calc(66.66% + .5px),transparent 0),linear-gradient(180deg,transparent calc(33.33% - .5px),rgba(255,255,255,.3) 0 calc(33.33% + .5px),transparent 0 calc(66.66% - .5px),rgba(255,255,255,.3) 0 calc(66.66% + .5px),transparent 0)}
+#fvisor .foco{position:absolute;left:50%;top:60%;width:84%;height:33%;transform:translate(-50%,-50%) scale(1.12);opacity:.35;transition:transform .3s,opacity .3s;--l:#fff7ee;background:linear-gradient(var(--l) 0 0) 0 0/26px 2px,linear-gradient(var(--l) 0 0) 0 0/2px 26px,linear-gradient(var(--l) 0 0) 100% 0/26px 2px,linear-gradient(var(--l) 0 0) 100% 0/2px 26px,linear-gradient(var(--l) 0 0) 0 100%/26px 2px,linear-gradient(var(--l) 0 0) 0 100%/2px 26px,linear-gradient(var(--l) 0 0) 100% 100%/26px 2px,linear-gradient(var(--l) 0 0) 100% 100%/2px 26px;background-repeat:no-repeat}.pronto .foco{transform:translate(-50%,-50%);opacity:1!important;--l:#ff4300!important}
+#fdica{position:absolute;left:20px;right:20px;bottom:calc(var(--fb) + 122px);text-align:center;font:600 18px/1.3 "Barlow",system-ui,sans-serif;color:#fff7ee;text-shadow:0 1px 6px #000}.calma #fdica{animation:treme .3s}@keyframes treme{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#fclique{position:absolute;left:50%;bottom:calc(var(--fb) + 26px);width:80px;height:80px;margin-left:-40px;border-radius:50%;border:4px solid #fff7ee;background:rgba(255,247,238,.4) content-box;padding:6px;touch-action:manipulation;transition:background-color .3s}.pronto #fclique{background:var(--o) content-box;animation:chamaC 1.1s infinite}@keyframes chamaC{50%{box-shadow:0 0 0 12px rgba(255,67,0,.22)}}#fclique:active{transform:scale(.93)}
+/* a foto inteira cabe na tela, como na camera do celular: os cinco aparecem */
+.visor #fv,.foto #ffoto{object-fit:contain;object-position:50% 0}
+#fvisor .q,#fvisor .foco{bottom:auto}#fvisor .q{height:min(100%,177.8vw)}#fvisor .foco{top:min(59%,105vw);height:min(31%,56vw);width:92%}
+/* a foto */
+#fluz{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}.foto #fluz{animation:flash .6s both}@keyframes flash{0%,14%{opacity:1}100%{opacity:0}}
+.foto #ffoto{visibility:visible;animation:pousa 7s cubic-bezier(.1,.7,.2,1) both}@keyframes pousa{from{transform:scale(1.09)}}.foto #fv{visibility:hidden}
+#ffim{position:absolute;inset:0;visibility:hidden}.foto #ffim{visibility:visible}#ffim::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,8,22,.6),transparent 34%,transparent 63%,rgba(5,3,6,.95) 83%);opacity:0;transition:opacity 1s}.frase #ffim::before{opacity:1}
+#ffim .alto{position:absolute;left:22px;right:22px;top:calc(var(--ft) + 34px)}#ffim h2{font:400 clamp(54px,17.8vw,94px)/1 "Anton",Impact,sans-serif;color:#fbf6ee;white-space:nowrap;margin-left:-2px}#ffim p{font:600 clamp(18px,5vw,22px)/1.4 "Barlow",system-ui,sans-serif;color:#fbf6ee;margin-top:12px}
+#ffim h2,#ffim p span,#ffim .baixo,#fmoeda{opacity:0}.frase #ffim h2,.frase #ffim p span,.tudo #ffim .baixo,.tudo #fmoeda{animation:sobeF .7s cubic-bezier(.2,.8,.2,1) both}.frase #ffim p span{display:inline-block;animation-delay:.45s}.frase #ffim p span+span{animation-delay:1s}@keyframes sobeF{from{opacity:0;transform:translateY(16px)}to{opacity:1}}
+#ffim .baixo{position:absolute;left:20px;right:20px;bottom:calc(var(--fb) + 12px)}#ffim .dia{display:block;font:400 54px/1 "Anton",Impact,sans-serif;color:#fbf6ee;margin:0 0 14px 2px;font-variant-numeric:tabular-nums}#ffim .fios{gap:8px 24px;flex-wrap:wrap}
+#fmoeda{position:absolute;right:11%;bottom:calc(var(--fb) + 158px);width:60px;height:60px;padding:17px;touch-action:manipulation}.tudo #fmoeda{animation-delay:1.6s!important}#fmoeda canvas{width:26px;height:26px;image-rendering:pixelated;display:block;filter:drop-shadow(0 3px 5px rgba(0,0,0,.8))}
+/* folhas */
+#fveu{position:absolute;inset:0;background:rgba(5,3,8,.72);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}#fveu.on{opacity:1;visibility:visible}
+.folha{position:absolute;left:0;right:0;bottom:0;background:#160d18;color:#fbf6ee;padding:24px 20px calc(var(--fb) + 14px);transform:translateY(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s;font:500 17px/1.45 "Barlow",system-ui,sans-serif}.folha.on{transform:none;visibility:visible}
+.folha h3{font:400 38px/1.05 "Anton",Impact,sans-serif;margin-bottom:10px}.folha p{margin-bottom:20px;max-width:36ch}.folha label{display:block;font-weight:600;margin:16px 0 7px}
+#fnome{width:100%;height:54px;background:#fbf6ee;border:0;border-radius:0;color:#140702;font:600 18px "Barlow",system-ui,sans-serif;padding:0 15px;margin-bottom:12px;user-select:text;-webkit-user-select:text;touch-action:auto;appearance:none}#fnome::placeholder{color:#6f625a}#fnome:focus-visible{outline:3px solid #ff4300;outline-offset:2px}
+#fprev{display:block;height:min(46vh,400px);aspect-ratio:9/16;margin:0 auto;object-fit:cover;background:#000;box-shadow:0 12px 34px rgba(0,0,0,.6);-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;touch-action:auto}
+.folha.px{left:16px;right:16px;bottom:calc(var(--fb) + 40px);background:#1d1320;color:#fff3e4;font:14px/1.8 "Press Start 2P",monospace;text-align:center;padding:26px 14px 12px;box-shadow:0 -4px 0 #ffc23a,0 4px 0 #ffc23a,-4px 0 0 #ffc23a,4px 0 0 #ffc23a;transform:translateY(150%);transition:transform .3s steps(6),visibility .3s}.folha.px.on{transform:none}.folha.px p{max-width:none;margin-bottom:18px}.folha.px button{display:block;width:100%;font:inherit;font-size:12px;min-height:50px;touch-action:manipulation}#fjoga{background:#ff4300;color:#170f33}
+@media(max-height:700px){#ffim .alto{top:calc(var(--ft) + 18px)}#ffim .dia{font-size:42px;margin-bottom:9px}#fmoeda{bottom:calc(var(--fb) + 132px)}#fprev{height:36vh}}
+@media(prefers-reduced-motion:reduce){.foto #ffoto,.pronto #fclique,.visor #fv{animation:none}.foto #fluz{animation-duration:.3s}}
+@media(min-aspect-ratio:9/16){.visor #fv,.foto #ffoto{object-fit:cover;object-position:50% 62%}#fvisor .q{height:100%}#fvisor .foco{top:59%}}
 </style>
 </head>
 <body>
@@ -63,13 +98,26 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
     <p id="tec"></p>
     <div class="caras" id="quem"></div>
     <button class="larg" id="go">Começar o recolhe</button>
-    <div class="fios"><button id="reverC">Rever a cena</button></div>
+    <div class="fios"><button id="reverC">Rever a cena</button><button id="rever2" style="display:none">Rever o final</button></div>
   </section>
   <section class="bole off" id="fim">
     <div class="cart"><div class="cab"><span>06h, o recolhe</span><span id="fq"></span></div>
       <h2 class="tit">É tudo seu</h2><div id="contas"></div><div id="res"></div><p class="rec" id="rs2"></p></div>
-    <button class="larg claro" id="de">De novo</button>
-    <div class="fios"><button id="outro">Trocar de personagem</button><button id="noite">Mapa da noite</button></div>
+    <button class="larg" id="sol">Ver o sol nascer</button>
+    <div class="fios"><button id="de">De novo</button><button id="outro">Trocar</button><button id="noite">Mapa da noite</button></div>
+  </section>
+  <section id="finalT" class="off" aria-label="O final, na laje do QG">
+    <video id="fv" playsinline webkit-playsinline preload="none"></video><canvas id="ffoto"></canvas><i id="fluz"></i><canvas id="ftr"></canvas>
+    <div id="fleg" role="status"></div>
+    <div id="fvisor"><i class="q"></i><i class="foco"></i><p id="fdica" role="status">Espera eles se ajeitarem</p><button id="fclique" aria-label="Tirar a foto"></button></div>
+    <button id="fpular">Pular</button>
+    <div id="ffim"><div class="alto"><h2>Nova Escola</h2><p><span>A noite ensina.</span> <span>A manhã cobra.</span></p></div>
+      <button id="fmoeda" aria-label="Uma ficha de pixel no chão da laje"><canvas width="16" height="16"></canvas></button>
+      <div class="baixo"><b class="dia">30.01</b><button class="larg" id="fpre">Fazer o pré-save</button><div class="fios"><button id="fguarda">Guardar a foto</button><button id="ftorres" style="display:none">Jogar com o Torres</button><button id="fnoite">Mapa da noite</button><button id="fdenovo" style="display:none">Sair</button></div></div></div>
+    <i id="fveu"></i>
+    <div class="folha" id="fsguarda" role="dialog" aria-label="Guardar a foto"><img id="fprev" alt="A sua foto dos cinco na laje"><label for="fnome">Quem tirou a foto?</label><input id="fnome" maxlength="22" autocomplete="off" placeholder="Seu nome ou seu @"><button class="larg" id="fsal">Guardar no celular</button><div class="fios"><button class="fecha">Voltar</button></div></div>
+    <div class="folha" id="fspre" role="dialog" aria-label="Pré-save"><h3>Ainda é uma prévia</h3><p>O link do pré-save entra aqui quando a distribuidora liberar. A mixtape sai em 30.01.</p><button class="larg claro fecha">Entendi</button></div>
+    <div class="folha px" id="fsmoeda" role="dialog" aria-label="O Torres entrou no jogo"><p>SOBROU UMA FICHA.<br>O TORRES ENTROU<br>NO JOGO.</p><button id="fjoga">JOGAR COM ELE</button><button class="fecha">DEPOIS</button></div>
   </section>
   <section id="cenaT" class="off" aria-label="Cena: a fumaça">
     <canvas id="cena"></canvas><div id="legenda" role="status"></div><div id="balao" class="px"></div>
@@ -79,14 +127,14 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
     <button id="pularC">Pular</button>
   </section>
 </div>
-<script src="../noite.js?v=15"></script><script>NOITE.regua(3)</script>
-<script src="arte.js?v=15"></script><script src="gente.js?v=15"></script><script src="jogo.js?v=15"></script>
+<script src="../noite.js?v=17"></script><script>NOITE.regua(3)</script>
+<script src="arte.js?v=17"></script><script src="gente.js?v=17"></script><script src="jogo.js?v=17"></script>
 <script>
 /* ligacao com o app da noite */
 function neLembra(id){try{localStorage.setItem("ne-personagem",id)}catch(e){}}
 function neFeito(k,id){try{const f=JSON.parse(localStorage.getItem(k)||"[]");if(!f.includes(id))f.push(id);localStorage.setItem(k,JSON.stringify(f))}catch(e){}}
-document.getElementById("sair").onclick=document.getElementById("noite").onclick=()=>(parent!==window?parent:window).location.href=new URL("../index.html?noite="+EU,document.baseURI).href;
+document.getElementById("sair").onclick=document.getElementById("noite").onclick=document.getElementById("fnoite").onclick=()=>(parent!==window?parent:window).location.href=new URL("../index.html?noite="+EU,document.baseURI).href;
 document.getElementById("quem").addEventListener("click",()=>neLembra(EU));
-</script><script src="cena.js?v=15"></script>
+</script><script src="cena.js?v=17"></script><script src="final.js?v=17"></script>
 </body>
 </html>

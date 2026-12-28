@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Nova Escola · Sala do produtor</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#07060c">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/svg+xml" href="icone/icone.svg"><link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="noite.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{height:100%;background:#07060c;color:#fbf6ee;font-family:"Barlow",system-ui,sans-serif;overflow:hidden}
+#app{position:fixed;inset:0;margin:auto;max-width:520px;overflow:hidden;background:#0b0912}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#ele{position:absolute;right:-13%;top:calc(var(--st) + 40px);width:104%;pointer-events:none;transform-origin:62% 100%;will-change:transform}
+#app::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 34%,rgba(9,7,15,.88) 57%,#0b0912 68%);pointer-events:none}
+main{position:absolute;z-index:2;left:20px;right:20px;bottom:calc(var(--sb) + 18px)}
+h1{font:400 clamp(50px,16.4vw,82px)/.98 "Anton",Impact,sans-serif;margin:0 0 8px -2px;text-wrap:balance}
+main>p{font:500 17px/1.38 "Barlow",system-ui,sans-serif;color:#e4dcea;margin-bottom:14px;max-width:34ch}
+.b{position:relative;display:grid;grid-template-columns:46px 1fr auto;align-items:center;width:100%;min-height:60px;background:none;border:0;border-top:1px solid rgba(251,246,238,.22);color:#fbf6ee;text-align:left;cursor:pointer;touch-action:manipulation;font:600 15px/1.2 "Barlow",system-ui,sans-serif;overflow:hidden}
+.b b{font:400 23px/1.15 "Anton",Impact,sans-serif}.b span{color:#cfc5d8}.b em{font-style:normal;color:#cfc5d8;padding-right:2px}
+.b i{position:absolute;left:0;bottom:0;height:3px;width:100%;background:#fbf6ee;transform:scaleX(0);transform-origin:left}
+.on{background:#ff4300;border-color:#ff4300;color:#140702;padding-left:12px;padding-right:12px;margin:0 -12px;width:calc(100% + 24px)}.on span,.on em{color:#140702}.on i{background:#140702}
+#nota{font-size:14px;line-height:1.35;color:#b8aec2;margin:12px 0 0}
+@media(max-height:700px){.b{min-height:52px}h1{font-size:46px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c"></canvas><img id="ele" src="palco/capas/heroi_mosca.webp?v=4" alt="m0sca, de fone, no celular">
+  <button class="sair" id="sair" aria-label="Voltar para o mapa da noite"></button>
+  <main><h1>Sala do produtor</h1><p>Você passou a noite inteira com o m0sca. Aqui dentro só toca o beat.</p><div id="lista"></div><p id="nota">Prévia: beats separados das faixas até chegarem os arquivos dele.</p></main>
+</div>
+<script>
+const $=i=>document.getElementById(i),LISTA=[["23h","Rockstar","audio/beat_rockstar.mp3?v=1",95],["01h","Festa Privada","festa/mod/festa_mosca.mp3",135,7.0962,42.6518],["03h","Sombras","sombras/mod/s_mosca.mp3",146],["06h","Consequências do Trap","recolhe/mod/c_mosca.mp3?v=1",135]];
+let ctx,an,dados,saida,toca=null,vez=0;const buf={},bt=[];
+$("sair").onclick=()=>location.href="index.html?noite=mosca";
+LISTA.forEach((l,i)=>{const b=document.createElement("button");b.className="b";b.innerHTML=`<span>${l[0]}</span><b>${l[1]}</b><em>Tocar</em><i></i>`;b.setAttribute("aria-pressed","false");b.onclick=()=>muda(i);$("lista").append(b);bt.push(b)});
+function para(){if(!toca)return;const t=toca;toca=null;t.v.gain.setTargetAtTime(0,ctx.currentTime,.03);t.s.stop(ctx.currentTime+.2);const b=bt[t.i];b.className="b";b.setAttribute("aria-pressed","false");b.querySelector("em").textContent="Tocar";b.querySelector("i").style.transform="scaleX(0)"}
+async function muda(i){const eu=++vez;if(toca&&toca.i===i){para();return}
+  if(!ctx){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}ctx=new(window.AudioContext||webkitAudioContext)();an=ctx.createAnalyser();an.fftSize=512;an.smoothingTimeConstant=.72;dados=new Uint8Array(an.frequencyBinCount);saida=ctx.createGain();saida.connect(an);an.connect(ctx.destination)}
+  ctx.resume();const e=bt[i].querySelector("em");
+  try{if(!buf[i]){e.textContent="Carregando";const r=await fetch(LISTA[i][2]);if(!r.ok)throw r.status;buf[i]=await ctx.decodeAudioData(await r.arrayBuffer())}}catch(x){e.textContent="Tentar de novo";return}
+  if(eu!==vez){e.textContent="Tocar";return}para();const s=ctx.createBufferSource(),v=ctx.createGain(),a=LISTA[i][4]||0,z=LISTA[i][5]||buf[i].duration;s.buffer=buf[i];s.loop=true;if(a){s.loopStart=a;s.loopEnd=z}s.connect(v);v.connect(saida);s.start(0,a);toca={s,v,i,t:ctx.currentTime,d:z-a};bt[i].className="b on";bt[i].setAttribute("aria-pressed","true");e.textContent="Parar"}
+document.addEventListener("visibilitychange",()=>{if(ctx)document.hidden?ctx.suspend():ctx.resume()});
+/* parede de caixas atras dele: cada coluna e uma faixa do som */
+const c=$("c"),g=c.getContext("2d"),N=[];let g0=0;
+(function quadro(ts){requestAnimationFrame(quadro);const W=c.clientWidth,H=c.clientHeight,D=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(W*D)||c.height!==Math.round(H*D)){c.width=Math.round(W*D);c.height=Math.round(H*D)}g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+  if(toca)an.getByteFrequencyData(dados);const n=14,m=20,l=W/n,h=H*.60/m;let gr=0;
+  for(let i=0;i<n;i++){const k=Math.floor(Math.pow(i/n,1.7)*90)+1,x=toca?dados[k]/255:.10+.06*Math.sin(ts/900+i*.7);N[i]=Math.max(x,(N[i]||0)-.018);if(i<2)gr+=x/2;const liga=Math.round(N[i]*m*1.02);for(let j=0;j<m;j++){const on=j<liga,u=j/m;g.fillStyle=on?`hsl(${262-u*46} ${54+u*30}% ${34+u*32}%)`:"rgba(150,130,190,.07)";g.fillRect(i*l+2,H*.60-j*h-h+2,l-4,h-4)}}
+  g0+=((toca?Math.max(0,gr-.5):0)-g0)*.3;$("ele").style.transform=`scale(${1+g0*.045}) rotate(${toca?Math.sin((ctx.currentTime-toca.t)*Math.PI*LISTA[toca.i][3]/60)*.35:0}deg)`;
+  if(toca)bt[toca.i].querySelector("i").style.transform=`scaleX(${((ctx.currentTime-toca.t)%toca.d)/toca.d})`})(0);
+</script>
+</body>
+</html>

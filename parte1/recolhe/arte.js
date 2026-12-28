@@ -1,6 +1,6 @@
 /* O Recolhe: arte em pixel. Tudo e desenhado por codigo numa tela pequena e ampliado sem borrar. */
 const $ = i => document.getElementById(i), cv = $("c"), tela = cv.getContext("2d");
-const GENTE = { prince: "Prince", lipeh: "MC Lipeh", lazzaro: "Lazzaro", mosca: "m0sca" };
+const GENTE = { prince: "Prince", lipeh: "MC Lipeh", lazzaro: "Lazzaro", mosca: "m0sca" }; try { if (localStorage.getItem("ne-ficha")) GENTE.torres = "Torres" } catch (e) { } /* o Torres so entra depois da ficha da laje */
 let EU = new URLSearchParams(location.search).get("a"); if (!GENTE[EU]) EU = "prince";
 let W = 216, H = 460, CH = 330, K = 2;
 const novaTela = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); g.imageSmoothingEnabled = false; g.p = (x, y, a, b, cor) => { g.fillStyle = cor; g.fillRect(x | 0, y | 0, a, b) }; return g };
@@ -40,7 +40,7 @@ function boneco(id, q, pose = "corre") {        // 26 x 38, virado para a direit
   return contorno(g) }
 function contorno(g, cor = [18, 9, 16]) { const w = g.canvas.width, h = g.canvas.height, a = g.getImageData(0, 0, w, h), o = g.createImageData(w, h); o.data.set(a.data); const c = (x, y) => x >= 0 && y >= 0 && x < w && y < h && a.data[(y * w + x) * 4 + 3] > 200; for (let y = 0; y < h; y++)for (let x = 0; x < w; x++)if (!c(x, y) && (c(x - 1, y) || c(x + 1, y) || c(x, y - 1) || c(x, y + 1))) { const i = (y * w + x) * 4; o.data[i] = cor[0]; o.data[i + 1] = cor[1]; o.data[i + 2] = cor[2]; o.data[i + 3] = 255 } if (cor[0] === 18) for (let y = 0; y < h; y++)for (let x = 0; x < w; x++)if (c(x, y) && !c(x + 1, y)) { const i = (y * w + x) * 4; [255, 140, 62].forEach((k, q) => o.data[i + q] = o.data[i + q] * .55 + k * .45) }          // luz do amanhecer na borda
   g.putImageData(o, 0, 0); return g.canvas }
-const FOLHA = {}; for (const id of [...Object.keys(GENTE), "torres"]) FOLHA[id] = { corre: Array.from({ length: 8 }, (_, i) => boneco(id, i)), pula: [boneco(id, 1, "pula")], para: [0, 4].map(i => boneco(id, i, "para")) };
+const FOLHA = {}; for (const id of ["prince", "lipeh", "lazzaro", "mosca", "torres"]) FOLHA[id] = { corre: Array.from({ length: 8 }, (_, i) => boneco(id, i)), pula: [boneco(id, 1, "pula")], para: [0, 4].map(i => boneco(id, i, "para")) };
 
 /* ---------- inimigos: as consequencias ---------- */
 const INI = { contrato: [0, 1].map(q => { const g = novaTela(24, 28), y = 2 + q; g.p(5, y, 14, 18, "#f3ead6"); g.p(5, y, 3, 18, "#cdbfa2"); g.p(15, y, 4, 4, "#b7a888"); g.p(9, y + 3, 5, 1, "#8d8069"); g.p(9, y + 14, 8, 1, "#8d8069"); g.p(9, y + 5, 3, 3, "#1a1014"); g.p(14, y + 5, 3, 3, "#1a1014"); g.p(10, y + 6, 1, 1, "#ff3a1e"); g.p(15, y + 6, 1, 1, "#ff3a1e"); g.p(8, y + 9, 10, 4, "#5e0f14"); for (let i = 0; i < 5; i++) { g.p(8 + i * 2, y + 9, 1, 1, "#fff"); g.p(9 + i * 2, y + 12, 1, 1, "#fff") } g.p(q ? 6 : 8, 21 + (q ? 0 : 0), 3, 4, "#3a2a26"); g.p(q ? 15 : 13, 21, 3, 4, "#3a2a26"); g.p(q ? 6 : 8, 25, 5, 2, "#17100f"); g.p(q ? 15 : 13, 25, 5, 2, "#17100f"); return contorno(g) }),

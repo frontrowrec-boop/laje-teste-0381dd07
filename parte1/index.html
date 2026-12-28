@@ -122,6 +122,7 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 .cab{flex:none;display:flex;align-items:center;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 20px 14px}
 .cab i{width:52px;height:52px;border-radius:50%;background:#2a1710 50% 20%/150% no-repeat;flex:none}
 .cab b{display:block;font:400 30px/1.05 "Anton",Impact,sans-serif;color:#fbf6ee}.cab span{font-size:15px;font-weight:500;color:#e2d6c9}
+#sala{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;padding:8px 20px;background:#ff4300;color:#140702;text-decoration:none;font:500 15px/1.2 "Barlow",system-ui,sans-serif}#sala b{font:400 22px/1.1 "Anton",Impact,sans-serif}
 .volta{margin-left:auto;background:none;border:0;color:#fbf6ee;font:600 16px/1 "Barlow",system-ui,sans-serif;padding:14px 0 14px 14px;min-height:48px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:5px}
 #fases{flex:1;min-height:0;display:flex;flex-direction:column}
 .hora{position:relative;flex:1 1 0;min-height:92px;overflow:hidden;background:var(--c2);transition:flex-grow .5s cubic-bezier(.4,0,.15,1);cursor:pointer}
@@ -186,6 +187,7 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 
   <section class="scr off" id="fim">
     <header class="cab"><i id="fimCara"></i><div><b id="fimNome"></b><span id="fimArq"></span></div><button class="volta" id="voltar">Trocar</button></header>
+    <a id="sala" href="sala.html" style="display:none"><b>Sala do produtor</b><span>Os beats da noite, sem voz</span></a>
     <div id="fases"></div>
   </section>
 
@@ -194,7 +196,7 @@ html,body{height:100%;background:#050505;color:#f2ece4;font-family:"Barlow Conde
 
 <script src="dados.js?v=10"></script>
 <script>
-const VERSAO="2026-12-25-b";
+const VERSAO="2026-12-28-a";
 /* saiu versao nova? troca a pagina guardada no celular sem a pessoa fazer nada */
 (()=>{let indo=false;const ve=async()=>{if(indo)return;try{
   const r=await fetch("versao.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const n=(await r.json()).versao,u=new URL(location.href);
@@ -319,24 +321,29 @@ const FASES=[
  {id:"consequencias",h:"06h",n:"O recolhe",f:"Consequências do Trap",d:"Pegue o que é seu e chegue no QG.",pronta:true,arq:"recolhe/index.html",c:"laje"}];
 /* segredo: quem termina a fuga com os tres que cantam Sombras ganha o Lipeh nela */
 const SUV=(()=>{try{const f=JSON.parse(localStorage.getItem("ne-sombras")||"[]");return ["prince","lazzaro","torres"].every(k=>f.includes(k))}catch(e){return false}})(); if(SUV&&!ARTISTAS.lipeh.faixas.includes("sombras"))ARTISTAS.lipeh.faixas.push("sombras");
-const CAPA="palco/capas/",VC=".webp?v=3";
+const CAPA="palco/capas/",VC=".webp?v=4";
 const LUZ={rockstar:["#8a1c08","#3a0a02"],festa:["#a3105f","#2b0630"],sombras:["#1c5a94","#04101f"],consequencias:["#ff9a63","#3b1230"]};
 function fim(a){
   try{localStorage.setItem("ne-personagem",a.id)}catch(e){}
   $("fimCara").style.backgroundImage=`url("${a.retrato}")`;$("fimNome").textContent={prince:"PrinceTheRich",lipeh:"MC Lipeh"}[a.id]||a.nome;$("fimArq").textContent=a.arq;
   const ja=k=>{try{return JSON.parse(localStorage.getItem("ne-"+k)||"[]")}catch(e){return []}},cx=$("fases"),vai=(f,q)=>location.href=f.arq+"?"+q+"&v="+VERSAO;cx.innerHTML="";
-  const dela=FASES.filter(f=>a.faixas.includes(f.id)),vez=dela.find(f=>!ja(f.id).includes(a.id))||dela[0];
+  const tem=(k,q)=>q.every(x=>ja(k).includes(x)),marca=k=>{try{return !!localStorage.getItem(k)}catch(e){return false}},joga=f=>a.faixas.includes(f.id)||(f.id==="consequencias"&&a.id==="torres"&&marca("ne-ficha"));
+  const sala=FASES.every(f=>ja(f.id).includes("mosca")),formado=FASES.every(f=>ja(f.id).length)&&marca("ne-final");$("sala").style.display=sala?"":"none";if(formado)$("fimArq").textContent="Formado na Nova Escola";
+  const dela=FASES.filter(joga),vez=dela.find(f=>!ja(f.id).includes(a.id))||dela[0];
   const abre=d=>{[...cx.children].forEach(x=>{const on=x===d;x.classList.toggle("ab",on);x.querySelector(".tt").setAttribute("aria-expanded",on)})};
   FASES.forEach(f=>{
-    const nela=a.faixas.includes(f.id),quem=LISTA.filter(x=>x.faixas.includes(f.id)).sort((x,y)=>(x.id==="mosca")-(y.id==="mosca")),fez=ja(f.id).includes(a.id),est=nela?a:quem[0],d=document.createElement("div");
-    const suv=f.id==="sombras"&&SUV&&a.id!=="lipeh"&&!ja("sombras").includes("lipeh"),toda=f.id==="rockstar"&&["torres","prince","lipeh"].every(x=>ja("rockstar").includes(x));
+    const nela=joga(f),quem=LISTA.filter(x=>x.faixas.includes(f.id)).sort((x,y)=>(x.id==="mosca")-(y.id==="mosca")),fez=ja(f.id).includes(a.id),est=nela?a:quem[0],d=document.createElement("div");
+    const cab=f.id==="festa"&&tem("festa",["torres","lazzaro","lipeh"]),fin=f.id==="consequencias"&&marca("ne-final"),fic=f.id==="consequencias"&&marca("ne-ficha")&&a.id!=="torres"&&!ja("consequencias").includes("torres"),suv=f.id==="sombras"&&SUV&&a.id!=="lipeh"&&!ja("sombras").includes("lipeh"),toda=f.id==="rockstar"&&["torres","prince","lipeh"].every(x=>ja("rockstar").includes(x));
     d.className="hora h"+f.h.slice(0,2)+(nela?"":" fora")+" q-"+f.c+" p-"+est.id;d.id="h_"+f.id;d.style.setProperty("--c1",LUZ[f.id][0]);d.style.setProperty("--c2",LUZ[f.id][1]);
     d.innerHTML=`<img class="fd" src="${CAPA}fundo_${f.carro?f.c+"_"+est.id:f.c}${VC}" alt=""><i class="co"></i><i class="lz"></i><img class="ps" src="${CAPA}${f.c}_${est.id}${VC}" alt=""><i class="som"></i><i class="fio${fez?" ok":""}"></i>${f===vez?'<i class="bola"></i>':""}
-      <div class="tx"><button class="tt"><small>${f.h}</small><b>${f.n}</b><em>${suv?"<strong>O Lipeh chegou de SUV</strong>":toda?"<strong>Rockstar, a faixa completa</strong>":nela?f.f:"Troque de personagem"}</em></button><div class="mais"></div></div>`;
+      <div class="tx"><button class="tt"><small>${f.h}</small><b>${f.n}</b><em>${suv?"<strong>O Lipeh chegou de SUV</strong>":toda?"<strong>Rockstar, a faixa completa</strong>":cab?"<strong>A cabine é sua</strong>":fic?"<strong>O Torres entrou no jogo</strong>":nela?f.f:"Troque de personagem"}</em></button><div class="mais"></div></div>`;
     const m=d.querySelector(".mais"),bt=(t,c,fn)=>{const b=document.createElement("button");b.className="jg"+(c?" cl":"");b.textContent=t;b.onclick=fn;m.append(b)};
     if(nela)bt(fez?"Jogar de novo":"Jogar",false,()=>vai(f,"a="+a.id));
     else quem.forEach(x=>{const b=document.createElement("button");b.className="cr";b.style.backgroundImage=`url("${x.retrato}")`;b.setAttribute("aria-label","Entrar como "+nomeDe(x));b.onclick=()=>{if(atual)atual=x;fim(x);abre($("h_"+f.id))};m.append(b)});
     if(suv)bt("Fugir com o Lipeh",true,()=>vai(f,"a=lipeh"));
+    if(cab)bt("Cabine livre",true,()=>vai(f,"a="+(a.id==="prince"?"torres":a.id)+"&livre=1"));
+    if(fic)bt("Jogar com o Torres",true,()=>vai(f,"a=torres"));
+    if(fin&&!fic)bt("Rever o final",true,()=>vai(f,"a="+(joga(f)?a.id:"prince")+"&final=1"));
     if(toda)bt("Ouvir",true,()=>vai(f,"a="+a.id+"&completa=1"));
     d.querySelector(".tt").onclick=()=>abre(d);cx.append(d)});
   abre($("h_"+vez.id));$("sel").classList.add("off");$("fim").classList.remove("off");

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>O Recolhe · teste em Godot</title>
+<meta name="claude:search" content="Teste da primeira rua do jogo O Recolhe refeita na engine Godot, com luz, reflexo e física, para jogar no celular.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--o:#ff4300;--tinta:#140702;--cl:#fbf6ee;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#170f33;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;display:block;outline:none;touch-action:none}
+.tela{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:0 20px calc(22px + var(--sb));color:var(--cl);font:500 17px/1.38 "Barlow",system-ui,sans-serif;background:linear-gradient(180deg,rgba(12,6,28,.35),transparent 24%,transparent 34%,rgba(12,6,20,.95) 78%);transition:opacity .45s,visibility .45s}
+.tela>*{width:100%;max-width:460px;margin-left:auto;margin-right:auto}
+.off{opacity:0;visibility:hidden;pointer-events:none}
+h1{font:400 clamp(56px,19vw,92px)/.98 "Anton",Impact,sans-serif;margin:0 0 10px;text-wrap:balance}
+p{margin:0;max-width:460px}
+.caras{display:flex;gap:14px;margin-top:18px;margin-bottom:20px}
+.caras button{width:52px;height:52px;border:0;border-radius:50%;padding:0;background:#1a1210 50% 20%/150% no-repeat;filter:grayscale(1) brightness(.72);cursor:pointer;touch-action:manipulation}
+.caras .on{filter:none;outline:2.5px solid var(--cl);outline-offset:2px}
+.larg{display:block;min-height:58px;border:0;background:var(--o);color:var(--tinta);font:700 19px/1.2 "Barlow",system-ui,sans-serif;padding:17px 14px;cursor:pointer;touch-action:manipulation;position:relative;overflow:hidden}
+.larg:disabled{background:#3a2130;color:#f1dfd4;cursor:default}
+.larg i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,67,0,.45);transition:width .2s}.larg b{position:relative;font-weight:700}
+.fio{background:none;border:0;color:var(--cl);font:600 16px/1.2 "Barlow",system-ui,sans-serif;padding:16px 4px;min-height:48px;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,255,255,.4);text-underline-offset:5px}
+button:focus-visible{outline:3px solid var(--cl);outline-offset:3px}
+.nums{display:flex;gap:30px;margin-top:16px;margin-bottom:22px;font-weight:600}
+.nums b{display:block;font:400 30px/1.1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums}
+#tec{display:none;margin-top:12px;font-size:16px}
+@media(hover:hover) and (pointer:fine){#tec{display:block}}
+@media(max-height:560px){h1{font-size:46px}.caras{margin:10px auto 12px}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="-1" aria-label="Jogo O Recolhe"></canvas>
+<section class="tela" id="ini">
+  <h1>O Recolhe</h1>
+  <p id="sub">Pegue o dinheiro da rua e não deixe a multidão te alcançar.</p>
+  <p id="tec">Setas andam, espaço pula, E usa o poder.</p>
+  <div class="caras" id="caras" role="group" aria-label="Quem joga"></div>
+  <button class="larg" id="go" disabled><i id="bar"></i><b id="txt">Carregando</b></button>
+</section>
+<section class="tela off" id="fim">
+  <h1 id="tot">R$ 0</h1>
+  <p id="frase">Você atravessou a rua. A parte de teste acaba aqui.</p>
+  <div class="nums"><span><b id="nt">0</b>segundos</span><span><b id="nf">0</b>selfies</span></div>
+  <button class="larg" id="de">Jogar de novo</button>
+  <button class="fio" id="outro">Trocar de artista</button>
+</section>
+<audio id="mus" loop preload="none" playsinline></audio>
+<script>
+"use strict";
+const $ = i => document.getElementById(i), GENTE = { prince: "PrinceTheRich", lipeh: "MC Lipeh", lazzaro: "Lazzaro", mosca: "m0sca" };
+let quem = "prince", jogando = false, alvo = 1;
+const mus = $("mus"); mus.preservesPitch = false; mus.webkitPreservesPitch = false;
+/* o som do jogo so acorda com um toque: guarda os contextos para acordar no botao */
+const ctxs = []; for (const n of ["AudioContext", "webkitAudioContext"]) if (window[n]) try { const A = window[n]; window[n] = class extends A { constructor(...a) { super(...a); ctxs.push(this) } } } catch (e) { }
+const acorda = () => ctxs.forEach(c => c.state !== "running" && c.resume().catch(() => { }));
+window.areaTopo = 0; { const d = document.createElement("div"); d.style.cssText = "position:fixed;height:env(safe-area-inset-top,0px)"; document.body.append(d); window.areaTopo = d.offsetHeight; d.remove() }
+for (const id in GENTE) { const b = document.createElement("button"); b.style.backgroundImage = `url(rosto_${id}.webp)`; b.setAttribute("aria-label", GENTE[id]); b.className = id === quem ? "on" : ""; b.onclick = () => { quem = id; mus.src = `c_${id}.mp3`; for (const x of $("caras").children) x.className = x === b ? "on" : "" }; $("caras").append(b) }
+mus.src = "c_prince.mp3";
+const comeca = () => { acorda(); jogando = true; alvo = 1; mus.playbackRate = 1; mus.volume = .8; try { mus.currentTime = 0 } catch (e) { } mus.play().catch(() => { }); $("ini").classList.add("off"); $("fim").classList.add("off"); $("canvas").focus(); window.jogoComeca(quem) };
+$("go").onclick = $("de").onclick = comeca; $("outro").onclick = () => { $("fim").classList.add("off"); $("ini").classList.remove("off") };
+setInterval(() => { if (Math.abs(mus.playbackRate - alvo) > .02) mus.playbackRate += (alvo - mus.playbackRate) * .35 }, 50);
+window.doJogo = (o, v) => {
+  if (o === "pronto") { pronto = true; clearTimeout(relogio); $("go").disabled = false; $("bar").style.width = 0; $("txt").textContent = "Jogar" }
+  if (o === "musica") alvo = v < 1 ? .55 : 1;
+  if (o === "fim") { const r = JSON.parse(v); jogando = false; $("tot").textContent = "R$ " + r.dinheiro.toLocaleString("pt-BR"); $("nt").textContent = r.tempo; $("nf").textContent = r.fotos; $("fim").classList.remove("off"); const d = setInterval(() => { if (jogando) return clearInterval(d); mus.volume = Math.max(0, mus.volume - .05); if (!mus.volume) { mus.pause(); clearInterval(d) } }, 60) }
+};
+document.addEventListener("visibilitychange", () => { if (document.hidden) { mus.pause(); ctxs.forEach(c => c.suspend().catch(() => { })) } else if (jogando) { acorda(); mus.play().catch(() => { }) } });
+addEventListener("pointerdown", () => jogando && acorda(), { passive: true, capture: true }); addEventListener("contextmenu", e => e.preventDefault());
+/* carrega por etapas, com plano B em cada uma, e conta na tela o que falhou */
+let etapa = "começando", pronto = false, relogio = 0;
+const diz = (t, p) => { if (pronto) return; $("txt").textContent = t; if (p != null) $("bar").style.width = p + "%"; clearTimeout(relogio); relogio = setTimeout(() => falhou(Error("parou por 40 segundos")), 40000) };
+const falhou = e => { if (pronto) return; clearTimeout(relogio); console.error(e); $("txt").textContent = "Tentar de novo"; $("bar").style.width = 0; $("go").disabled = false; $("go").onclick = () => location.reload(); $("sub").textContent = "Não abriu neste aparelho. Etapa: " + etapa + ". Motivo: " + String(e && e.message || e).slice(0, 180) };
+addEventListener("error", e => { if (e.message) falhou(e.error || Error(e.message)) });
+const script = u => new Promise((ok, no) => { const x = document.createElement("script"); x.src = u; x.onload = ok; x.onerror = () => no(Error("não baixou " + u.split("/").pop())); document.head.append(x) });
+async function baixa(u, total, de, ate) {
+  const r = await fetch(u); if (!r.ok) throw Error(u + " deu " + r.status);
+  if (!r.body || !r.body.getReader) return new Uint8Array(await r.arrayBuffer());
+  const l = r.body.getReader(), ps = []; let n = 0;
+  for (;;) { const { done, value } = await l.read(); if (done) break; ps.push(value); n += value.length; const p = Math.min(ate, de + (ate - de) * n / total); diz("Baixando " + (p | 0) + "%", p) }
+  const o = new Uint8Array(n); let k = 0; for (const x of ps) { o.set(x, k); k += x.length } return o
+}
+async function abre(z) {
+  if (z[0] === 0 && z[1] === 0x61) return z;                       /* o servidor já entregou aberto */
+  if (window.DecompressionStream) try { return new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) } catch (e) { console.warn(e) }
+  await script("https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"); return pako.ungzip(z)
+}
+</script>
+<script>
+(async () => {
+  const TAM = {"z":9550079,"index.pck":295940,"index.wasm":32012415};
+  try {
+    diz("Baixando 0%", 0);
+    etapa = "aparelho"; if (typeof WebAssembly !== "object") throw Error("sem WebAssembly");
+    if (!document.createElement("canvas").getContext("webgl2")) throw Error("sem WebGL 2");
+    etapa = "baixar o motor"; const z = await baixa("motor.bin", TAM.z, 0, 88);
+    etapa = "baixar o jogo"; const jogo = await baixa("jogo.bin", TAM["index.pck"], 88, 92);
+    etapa = "abrir o motor"; diz("Abrindo", 94); const motor = await abre(z);
+    etapa = "ligar o motor"; diz("Ligando", 97); await script("motor.js");
+    const f0 = window.fetch.bind(window); window.fetch = async (u, o) => { const s = String(u && u.url || u); return /index\.wasm/.test(s) ? new Response(motor, { headers: { "Content-Type": "application/wasm" } }) : /index\.pck/.test(s) ? new Response(jogo) : f0(u, o) };
+    await new Engine({ args: [], canvasResizePolicy: 2, executable: "index", canvas: $("canvas"), focusCanvas: false, experimentalVK: false, fileSizes: { "index.pck": TAM["index.pck"], "index.wasm": TAM["index.wasm"] }, gdextensionLibs: [], unloadAfterInit: true, onExit: c => falhou(Error("o motor fechou, código " + c)) }).startGame();
+  } catch (e) { falhou(e) }
+})();
+</script>
+</body>
+</html>

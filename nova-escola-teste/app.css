@@ -23,7 +23,7 @@ h1{font:400 clamp(50px,14vw,68px)/.92 var(--got);color:var(--cl);letter-spacing:
 .cab{position:absolute;left:18px;right:12px;top:calc(12px + var(--st));display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .cab h1{font-size:clamp(38px,10.6vw,52px)}
 .vt{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;font:700 19px/1 var(--cor)}
-.vt i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#4d4f4a,#20221e);border:2px solid;border-color:#8c8f86 #0b0c0a #0b0c0a #8c8f86;font:400 15px/1 var(--ant);font-style:normal}
+.vt i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#4d4f4a,#20221e);border:2px solid #8c8f86;box-shadow:0 2px 5px rgba(0,0,0,.6);font-size:0;font-style:normal}.vt i::before{content:"";width:9px;height:14px;margin-left:-2px;background:#f6edd6;clip-path:polygon(100% 0,0 50%,100% 100%)}
 /* ===== ligar ===== */
 #boot{background:#000;transition:opacity .7s,visibility .7s;z-index:30}
 #boot img{position:absolute;left:50%;top:44%;width:min(62vw,300px);transform:translate(-50%,-50%);animation:chega 1.5s .15s cubic-bezier(.2,.8,.2,1) both}
@@ -76,7 +76,7 @@ h1{font:400 clamp(50px,14vw,68px)/.92 var(--got);color:var(--cl);letter-spacing:
 .so{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* ===== a noite ===== */
 #rel{font:400 clamp(44px,13vw,60px)/.9 var(--ant);font-variant-numeric:tabular-nums}
-#noite .cab{align-items:center}
+#noite .cab{align-items:center;left:8px}#menu .cab{left:auto}#noite .vt{padding:6px 6px}@media(max-width:400px){#rel{font-size:40px}#noite .cab{gap:6px}#noite .vt,#trocar{font-size:17px}#trocar{gap:7px}}@media(max-width:350px){#trocar span{display:none}}
 #trocar{display:flex;align-items:center;gap:9px;min-height:50px;text-align:right;font:700 18px/1.1 var(--cor)}
 #trocar i{width:48px;height:48px;border:3px solid;border-color:#a3b58d #141b12 #141b12 #a3b58d;background:#1b241a 50% 16%/150% no-repeat;flex:none}
 #noite .pn{border-top-color:var(--hc)}

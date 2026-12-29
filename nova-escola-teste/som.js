@@ -13,6 +13,8 @@ const SOM = (() => {
     volta: () => { nota(392, 330, .08, "square", .10); nota(247, 196, .16, "square", .10, .06) },
     nao: () => { nota(140, 120, .12, "square", .14); nota(140, 110, .14, "square", .14, .12) },
     armario: () => { chia(.09, 900, .7); chia(.28, 2600, .26, .01, "bandpass", 5);[211, 433, 1130, 1873].forEach((f, i) => nota(f, f * .985, .34 - i * .06, "triangle", .22 / (i + 1))) },
+    luz: () => { chia(.05, 1500, .8); nota(120, 62, .16, "triangle", .8); nota(980, 760, .05, "square", .08); chia(.22, 5200, .07, .03) },
+    canal: () => { chia(.035, 2400, .9); nota(190, 120, .06, "square", .18); nota(9400, 9000, .22, "sine", .03, .05); chia(.12, 700, .3, .06) },
     porta: () => { chia(.9, 340, .9, 0, "lowpass", .7); nota(58, 38, .8, "sine", 1);[173, 367, 911].forEach((f, i) => nota(f, f * .97, .5, "triangle", .16 / (i + 1), .05)) },
     comeca: () => { nota(82, 41, 1.5, "sine", 1.1); chia(1.1, 500, .5, 0, "lowpass", .7);[196, 294, 392, 587].forEach((f, i) => nota(f, f, 1.1, "square", .06, .05 * i)) },
     salvou: () => { nota(880, 880, .07, "square", .07); nota(1175, 1175, .16, "square", .07, .08) } };

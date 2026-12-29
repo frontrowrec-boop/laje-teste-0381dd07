@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0a0310">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link href="noite.css?v=eb18c2ee" rel="stylesheet">
+<link href="noite.css?v=afd64e10" rel="stylesheet">
 <style>
 :root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--pe:rgba(14,4,20,.97);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -176,7 +176,7 @@ const NOITE=(()=>{const H=["23h","01h","03h","06h"],DE=[0,33.33,66.66,90],ATE=[3
 </script>
 <script>
 "use strict";
-const $ = i => document.getElementById(i), V = "?v=eb18c2ee", le = (k, d) => { try { return localStorage.getItem(k) || d } catch (e) { return d } }, por = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } };
+const $ = i => document.getElementById(i), V = "?v=afd64e10", le = (k, d) => { try { return localStorage.getItem(k) || d } catch (e) { return d } }, por = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } };
 const QUEM = { torres: ["Torres", "Luz pro alto"], lazzaro: ["Lazzaro", "Fumaça na sala"], lipeh: ["Lipeh", "Todo mundo pula"], mosca: ["m0sca", "m0sca na mesa"] };
 let EU = le("ne-personagem", "torres"), estado = "carrega", montei = le("ne-festa-montei", "") === "1"; if (!QUEM[EU]) EU = "torres";
 $("capa").src = "abre_" + EU + ".webp" + V; NOITE.regua(1);
@@ -185,9 +185,15 @@ const DICAS = ["Uma das tomadas está queimada. Dá para ver qual.", "Fita rosa 
 const BT = 60 / 135, ctxs = []; for (const n of ["AudioContext", "webkitAudioContext"]) if (window[n]) try { const A = window[n]; window[n] = class extends A { constructor(...a) { super(...a); ctxs.push(this) } } } catch (e) { }
 const acorda = () => ctxs.forEach(c => c.state !== "running" && c.resume().catch(() => { }));
 const AU = {}, B = {}, pede = (u, t = 3) => fetch(u).then(r => { if (!r.ok) throw Error(u + " deu " + r.status); return r.arrayBuffer() }).catch(e => { if (!t) throw e; return new Promise(r => setTimeout(r, 600 * (4 - t))).then(() => pede(u, t - 1)) });
-const traz = id => AU[id] || (AU[id] = pede("festa_" + id + ".mp3" + V).catch(e => { AU[id] = null; throw e })), EF = ["sobe", "impacto", "freio", "risco"]; for (const n of EF) AU["_" + n] = pede(n + ".mp3" + V).catch(() => null);
+const traz = id => AU[id] || (AU[id] = pede("festa_" + id + ".mp3" + V).catch(e => { AU[id] = null; throw e })), EF = ["sobe", "impacto", "freio", "disco"]; for (const n of EF) AU["_" + n] = pede(n + ".mp3" + V).catch(() => null);
 let ctx, N, modo = "", t0 = 0, tl = 0, musica = null, laco = null, soltos = [], sir = null;
 const g_ = v => { const x = ctx.createGain(); x.gain.value = v; return x }, fil = (t, f, q = .7) => { const x = ctx.createBiquadFilter(); x.type = t; x.frequency.value = f; x.Q.value = q; return x }, vai = (p, v, k = .03) => p.setTargetAtTime(v, ctx.currentTime, k);
+/* a agulha: le a amostra na posicao da mao. Para a frente, para tras, rapido agudo, devagar grave, parado mudo, como num disco. Mao parada um instante = volta para a marca */
+const AGULHA = `registerProcessor("agulha",class extends AudioWorkletProcessor{constructor(){super();this.b=null;this.de=0;this.ate=0;this.n=0;this.dur=1;this.p=0;this.v=0;this.g=0;this.q=0;this.r=1;this.lp=0;this.port.onmessage=e=>{const d=e.data;if(d.b){this.b=d.b;this.sr=d.sr;this.cue=d.cue;return}const x=d.p-(this.off||0);if(!this.ini){this.ini=1;this.de=this.ate=this.p=x}this.de=this.de+(this.ate-this.de)*Math.min(1,this.n/this.dur);this.ate=x;if(this.n<5200)this.nm=((this.nm||900)*2+this.n)/3;this.dur=Math.max(400,Math.min(4200,(this.nm||900)*1.15));this.n=0}}
+process(_,o){const s=o[0][0],b=this.b;if(!b)return true;const L=b.length,h=1/sampleRate,w=130;for(let i=0;i<s.length;i++){this.n++;const a=this.de+(this.ate-this.de)*Math.min(1,this.n/this.dur);this.v+=(w*w*(a-this.p)-2*w*this.v)*h;this.p+=this.v*h;const k=Math.abs(this.v);if(k<.02){if(++this.q>sampleRate*.14){const z=this.p;this.p-=z;this.de-=z;this.ate-=z;this.off=(this.off||0)+z;this.q=0}}else this.q=0;
+let x=(this.cue+this.p)*this.sr;x=((x%L)+L)%L;const i0=x|0,f=x-i0,y0=b[(i0+L-1)%L],y1=b[i0],y2=b[(i0+1)%L],y3=b[(i0+2)%L],c=y1+.5*f*(y2-y0+f*(2*y0-5*y1+4*y2-y3+f*(3*(y1-y2)+y3-y0)));
+const alvo=k<.05?0:Math.min(1,Math.pow(k*1.1,.55));this.g+=(alvo-this.g)*.012;this.r=(this.r*16807)%2147483647;const ru=this.r/1073741824-1;this.lp+=(ru-this.lp)*.35;s[i]=c*this.g+(ru-this.lp)*Math.min(.05,k*.018)*this.g}return true}})`;
+const liga_disco = async () => { if (!ctx.audioWorklet) return; const u = URL.createObjectURL(new Blob([AGULHA], { type: "text/javascript" })); await Promise.race([ctx.audioWorklet.addModule(u), new Promise((_, n) => setTimeout(n, 4000, Error("demorou")))]); const n = new AudioWorkletNode(ctx, "agulha", { numberOfInputs: 0, outputChannelCount: [1] }), f = B._disco, d = f.getChannelData(0).slice(); let i = 0; while (i < d.length && Math.abs(d[i]) < .08) i++; n.port.postMessage({ b: d, sr: f.sampleRate, cue: i / f.sampleRate + .02 }); N.risV = g_(1.15); n.connect(N.risV); N.risV.connect(N.fx); N.dis = n };
 const abreSom = async () => {
   if (!ctx) { try { if (navigator.audioSession) navigator.audioSession.type = "playback" } catch (e) { } ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
     N = { lp: fil("lowpass", 20000, .8), hp: fil("highpass", 20, .9), vol: g_(1), an: ctx.createAnalyser(), geral: g_(1), fx: g_(.8), sobe: g_(0), e: g_(1), d: g_(1), fone: g_(1), chia: g_(0), comp: ctx.createDynamicsCompressor() };
@@ -197,7 +203,8 @@ const abreSom = async () => {
     const o = ctx.createOscillator(); o.frequency.value = 1180; const o2 = ctx.createOscillator(); o2.frequency.value = 1770; o.connect(N.chia); o2.connect(N.chia); N.chia.connect(N.geral); o.start(); o2.start() }
   await ctx.resume(); const dec = async (k, p) => { if (B[k]) return; const a = await p; if (a) B[k] = await ctx.decodeAudioData(a.slice(0)) };
   await Promise.all([dec(EU, traz(EU)), dec("mosca", traz("mosca")), ...EF.map(n => dec("_" + n, AU["_" + n]))]);
-  if (!N.ris && B._risco) { const f = B._risco, r = ctx.createBuffer(1, f.length, f.sampleRate), a = f.getChannelData(0), b = r.getChannelData(0); for (let i = 0; i < a.length; i++)b[i] = a[a.length - 1 - i]; N.ris = [f, r].map(x => { const s = ctx.createBufferSource(); s.buffer = x; s.loop = true; s.playbackRate.value = .01; const v = g_(0); s.connect(v); v.connect(N.fx); s.start(); return { s, v } }) }
+  if (!N.dis && B._disco) try { await liga_disco() } catch (e) { console.warn("disco simples", e) }
+  if (!N.dis && !N.ris && B._disco) { const f = B._disco, r = ctx.createBuffer(1, f.length, f.sampleRate), a = f.getChannelData(0), b = r.getChannelData(0); for (let i = 0; i < a.length; i++)b[i] = a[a.length - 1 - i]; N.ris = [f, r].map(x => { const s = ctx.createBufferSource(); s.buffer = x; s.loop = true; s.playbackRate.value = .01; const v = g_(0); s.connect(v); v.connect(N.fx); s.start(); return { s, v } }) }
 };
 const para = () => { for (const s of soltos) try { s.stop() } catch (e) { } soltos = []; if (musica) try { musica.stop() } catch (e) { } musica = null; if (laco) try { laco.stop() } catch (e) { } laco = null; if (sir) { try { sir.o.stop(); sir.l.stop() } catch (e) { } sir = null } modo = "" };
 const zera = () => { for (const p of [N.lp.frequency, N.hp.frequency, N.vol.gain, N.e.gain, N.d.gain, N.sobe.gain, N.chia.gain]) p.cancelScheduledValues(0); N.lp.frequency.value = 20000; N.hp.frequency.value = 20; N.vol.gain.value = 1; N.e.gain.value = N.d.gain.value = 1; N.sobe.gain.value = N.chia.gain.value = 0 };
@@ -207,7 +214,9 @@ window.somCamadas = t => { if (!ctx) return; if (modo === "musica") { const c = 
 window.tempoMusica = () => !ctx || ctx.state !== "running" ? -99 : modo === "liga" ? Math.max(0, ctx.currentTime - tl) : modo === "musica" ? ctx.currentTime - t0 - Math.min(.22, ctx.outputLatency || ctx.baseLatency || .02) : -99;
 window.graveMusica = () => { if (!ctx || !modo) return 0; N.an.getByteFrequencyData(N.dados); let s = 0; for (let i = 1; i < 5; i++)s += N.dados[i]; return s / 1020 };
 window.somMesa = (lp, hp, v, sobe, risco) => { if (!ctx || !modo) return; vai(N.lp.frequency, lp, .035); vai(N.hp.frequency, hp, .035); vai(N.vol.gain, v, .03); vai(N.sobe.gain, modo === "musica" ? sobe * .95 : 0, .05); vai(N.chia.gain, modo === "liga" ? sobe * .07 : 0, .04);
-  if (N.ris) { const x = risco, a = Math.min(1, Math.abs(x) * .9), k = Math.max(.05, Math.min(2.6, Math.abs(x) * .85)); N.ris.forEach((r, i) => { const on = (i === 0) === (x >= 0); vai(r.s.playbackRate, k, .012); vai(r.v.gain, on && a > .06 && modo === "musica" ? a * .62 : 0, .012) }) } };
+  const ag = performance.now(), dp = risco - (N.rp ?? risco), vm = dp / Math.max(.004, (ag - (N.rt || ag - 16)) / 1000); N.rp = risco; N.rt = ag;
+  if (N.dis) { N.risV.gain.value = modo === "musica" ? 1.15 : 0; if (dp || !N.pos) N.dis.port.postMessage({ p: N.pos = (N.pos || 1e-6) + dp * 1.25 }) }
+  else if (N.ris) { N.rv = (N.rv || 0) + (vm - (N.rv || 0)) * .5; const x = N.rv, a = Math.min(1, Math.abs(x) * .9), k = Math.max(.05, Math.min(2.6, Math.abs(x) * .85)); N.ris.forEach((r, i) => { const on = (i === 0) === (x >= 0); vai(r.s.playbackRate, k, .012); vai(r.v.gain, on && a > .06 && modo === "musica" ? a : 0, .012) }) } };
 window.somToca = (n, v) => { if (!ctx || !B["_" + n]) return; const s = ctx.createBufferSource(), a = g_(v); s.buffer = B["_" + n]; s.connect(a); a.connect(N.fx); s.start(); soltos.push(s) };
 const SOBES = [[8, 4], [36, 8], [68, 8], [100, 8]];
 const tocaMusica = () => { const a = ctx.currentTime; if (laco) { vai(N.fone.gain, 0, .12); const l = laco; laco = null; setTimeout(() => { try { l.stop() } catch (e) { } }, 900) } zera(); modo = "musica"; t0 = a + 1.2; musica = ctx.createBufferSource(); musica.buffer = B[EU]; musica.connect(N.ent); musica.start(t0); window.somToca("impacto", .5);
@@ -260,7 +269,7 @@ const baixa = (u, total, de, ate) => DISCO.pega(/^motor/.test(u) ? "../motor/mot
 async function baixaAntiga(u, total, de, ate) { const r = await fetch(u); if (!r.ok) throw Error(u + " deu " + r.status); if (!r.body || !r.body.getReader) return new Uint8Array(await r.arrayBuffer());
   const l = r.body.getReader(), ps = []; let n = 0; for (;;) { const { done, value } = await l.read(); if (done) break; ps.push(value); n += value.length; diz("Subindo as caixas", Math.min(ate, de + (ate - de) * n / total)) } const o = new Uint8Array(n); let k = 0; for (const x of ps) { o.set(x, k); k += x.length } return o }
 async function abre(z) { if (z[0] === 0 && z[1] === 0x61) return z; if (window.DecompressionStream) try { return new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) } catch (e) { console.warn(e) } await script("https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"); return pako.ungzip(z) }
-(async () => { const TAM = {"z": 9550079, "index.pck": 12890936, "index.wasm": 32012415}; try {
+(async () => { const TAM = {"z": 9550079, "index.pck": 12891016, "index.wasm": 32012415}; try {
   diz("Subindo as caixas", 0); etapa = "aparelho"; if (typeof WebAssembly !== "object") throw Error("sem WebAssembly"); if (!document.createElement("canvas").getContext("webgl2")) throw Error("sem WebGL 2");
   etapa = "baixar o motor"; const z = await baixa("motor.bin", TAM.z, 0, 66); etapa = "baixar o jogo"; const jogo = await baixa("jogo.bin" + V, TAM["index.pck"], 66, 90); traz(EU); traz("mosca");
   etapa = "abrir o motor"; diz("Ligando o motor", 91); const motor = await abre(z); etapa = "ligar o motor"; diz("Ligando o motor", 94); await script("../motor/motor.js?v=255148c4");

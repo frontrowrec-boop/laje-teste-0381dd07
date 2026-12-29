@@ -1,13 +1,14 @@
 {
  "name": "Nova Escola",
  "short_name": "Nova Escola",
+ "description": "Uma noite na Nova Escola. FRONTROW Records.",
+ "lang": "pt-BR",
  "start_url": "./index.html",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#050302",
- "theme_color": "#050302",
- "lang": "pt-BR",
+ "background_color": "#0b0605",
+ "theme_color": "#0b0605",
  "icons": [
   {
    "src": "icone/icone-192.png",

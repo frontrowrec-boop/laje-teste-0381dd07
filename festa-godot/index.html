@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A festa</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0310">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="noite.css?v=c5b4e38c" rel="stylesheet">
+<style>
+:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--pe:rgba(14,4,20,.97);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0a0310;color:var(--cl);font:500 16px/1.45 "Barlow",system-ui,sans-serif;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#canvas{position:fixed;inset:0;display:block;outline:none;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+#app{position:fixed;inset:0;overflow:hidden;pointer-events:none}#app>.off{pointer-events:none!important}
+.reg{max-width:480px;z-index:25}
+#ini{pointer-events:none}#ini button{pointer-events:auto}#ini::after{background:linear-gradient(180deg,rgba(14,4,20,.45),transparent 15%,transparent 50%,var(--pe) 78%)}
+#abre{position:absolute;inset:0;z-index:20;background:#0a0310;overflow:hidden;transition:opacity .6s,visibility .6s;pointer-events:auto}#abre.off{opacity:0;visibility:hidden}
+#abre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:chega 20s ease-out both}@keyframes chega{from{transform:scale(1.07)}}
+#abre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,4,20,.45),transparent 16%,transparent 50%,var(--pe) 82%)}
+#abre .ab{position:absolute;z-index:2;left:20px;right:20px;bottom:calc(30px + var(--b));max-width:460px}
+#abre h1{font:400 clamp(58px,19.5vw,92px)/.96 "Anton",Impact,sans-serif;margin:0 0 12px -2px}
+.et{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-weight:700;font-size:17px}#pct{font:400 22px/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums}
+.barra{height:4px;background:rgba(251,246,238,.24);margin:10px 0 15px;overflow:hidden}.barra i{display:block;height:100%;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out}
+#truque{min-height:46px;color:#f0e6f2;font-size:17px}#erro:not(:empty){padding:12px 0}#erro button{text-decoration:underline;font-weight:700;min-height:44px}
+/* parte 1 */
+.pt{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.liga #monta,.toca #hud{opacity:1;visibility:visible}
+.rel{position:absolute;right:20px;top:calc(56px + var(--t));text-align:right;text-shadow:0 2px 9px rgba(10,2,14,.8)}.rel b{display:block;font:400 44px/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums}.rel span{font-weight:600;font-size:15px}.rel.fim b{color:#ffb08f}
+#pas{position:absolute;left:20px;top:calc(60px + var(--t));list-style:none;font-weight:600;font-size:16px;line-height:1;text-shadow:0 1px 8px rgba(10,2,14,.9)}
+#pas li{display:flex;align-items:center;gap:9px;padding:5px 0;opacity:.62}#pas li::before{content:"";width:13px;height:13px;border:2px solid currentColor;border-radius:50%}#pas .ja{opacity:1}#pas .ja::before{background:#35f0a0;border-color:#35f0a0}#pas .ag{opacity:1}#pas .ag::before{background:var(--o);border-color:var(--o)}
+#fala{position:absolute;left:14px;right:14px;bottom:calc(18px + var(--b));max-width:460px;margin:auto;display:flex;gap:14px;align-items:center;padding:14px 16px 14px 14px;background:rgba(16,5,24,.90)}
+#fala i{flex:none;width:58px;height:58px;border-radius:50%;background:#1a1210 50% 20%/150% no-repeat}#fala p{font-size:18px;line-height:1.3;font-weight:600;min-height:47px;display:flex;align-items:center;text-wrap:pretty}#fala b{margin-left:auto;font:400 30px/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#curto{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(255,240,220,.65),rgba(255,120,40,.20) 45%,transparent 75%);opacity:0;transition:opacity .4s}#curto.x{opacity:1;transition:none}
+/* parte 2 */
+.al{position:absolute;left:20px;right:20px;top:calc(54px + var(--t));display:flex;justify-content:space-between;align-items:flex-start;text-shadow:0 2px 9px rgba(10,2,14,.8)}.al b{display:block;font:400 48px/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums}.al span{font-weight:600;font-size:16px}.le{text-align:right;transition:opacity .2s}.le b{transform-origin:100% 50%}.le.x b{animation:pula .22s}@keyframes pula{40%{transform:scale(1.22)}}
+#poder{position:absolute;left:18px;bottom:calc(16px + var(--b));width:76px;height:76px;border-radius:50%;pointer-events:none}.toca #poder{pointer-events:auto}#poder i{position:absolute;inset:8px;border-radius:50%;background:#1a1210 50% 20%/150% no-repeat;filter:grayscale(.85) brightness(.7);transition:filter .25s}#poder svg{position:absolute;inset:0;width:100%;height:100%}#anelE{stroke-dasharray:226;stroke-dashoffset:226}
+#poder span{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font-weight:700;font-size:17px;opacity:0;transition:opacity .25s;text-shadow:0 1px 7px #0a0310}#poder.cheio i,#poder.usa i{filter:none}#poder.cheio span,#poder.usa span{opacity:1}#poder.cheio{animation:bate .888s infinite}@keyframes bate{0%{transform:scale(1.10)}40%{transform:scale(1)}}
+.al,.reg{transition:opacity .4s}.cabo .al,.dt .al,.dt .reg{opacity:0}.cabo #aviso{top:17%}.cabo #dica{top:auto;bottom:calc(120px + var(--b))}.jz{position:absolute;top:47%;width:33.3%;text-align:center;font:400 27px/1 "Anton",Impact,sans-serif;opacity:0;text-shadow:0 2px 0 rgba(14,4,20,.8),0 2px 14px rgba(14,4,20,.9)}.jz.a{animation:jz .55s ease-out}@keyframes jz{0%{opacity:1;transform:translateY(10px) scale(1.15)}60%{opacity:1}100%{opacity:0;transform:translateY(-16px)}}.jz.q0{color:#cbbfd2}.jz.q2{color:#fff}.jz.q1{color:#ffd0b8}
+#aviso{position:absolute;left:12px;right:12px;top:27%;text-align:center;font:400 clamp(38px,12.5vw,66px)/1.05 "Anton",Impact,sans-serif;opacity:0;text-shadow:0 3px 0 rgba(20,4,26,.75),0 3px 18px rgba(14,2,20,.9);transform:scale(1.2);transition:opacity .2s,transform .2s cubic-bezier(.2,1.6,.4,1);text-wrap:balance}#aviso.vai{opacity:1;transform:none}#aviso.spray{font-family:"Permanent Marker",cursive;font-size:clamp(60px,20vw,100px)}
+#dica{position:absolute;left:50%;top:37%;width:max-content;max-width:min(420px,calc(100vw - 40px));translate:-50% 0;font-weight:700;font-size:19px;line-height:1.3;text-align:center;padding:9px 15px;background:rgba(16,5,24,.82);opacity:0;transition:opacity .25s;text-wrap:balance}#dica.on{opacity:1}
+#nome{position:absolute;left:0;right:0;top:41%;text-align:center;font:400 clamp(22px,6.6vw,34px)/1 "Anton",Impact,sans-serif;letter-spacing:.16em;text-indent:.16em;opacity:0;transition:opacity .6s;text-shadow:0 2px 12px #0a0310}#nome.on{opacity:1}
+#res{pointer-events:auto}#res .cart .tot{margin-top:clamp(50px,18vw,92px)}#tec{display:none;font-size:15px;color:#e6d9ea;margin-top:8px}@media(hover:hover) and (pointer:fine){#tec{display:block}}
+@media(min-width:760px){#ini,#res{padding-left:5vw;padding-right:calc(95vw - 440px)}#abre .ab{left:5vw}}
+@media(max-height:700px){#abre h1,#ini h1{font-size:54px}#fala{padding:10px 12px}#fala i{width:46px;height:46px}#poder{width:64px;height:64px}.jz{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#abre img,#poder.cheio,.le.x b{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="-1" aria-label="Casa de festa à noite, vista de trás da mesa de DJ"></canvas>
+<div id="app">
+  <i id="curto"></i>
+  <div id="monta" class="pt"><ul id="pas"><li>Força</li><li>Discos</li><li>Caixas</li><li>Volume</li></ul><div class="rel" id="rel"><b id="seg">1:00</b><span>a galera chega</span></div>
+    <div id="fala"><i id="fr"></i><p id="ft" role="status"></p><b id="fc"></b></div></div>
+  <div id="hud" class="pt"><div class="al"><div><b id="ge">6</b><span>na casa</span></div><div class="le" id="le"><b id="co">0</b><span>seguidas</span></div></div>
+    <div class="jz" style="left:0"></div><div class="jz" style="left:33.3%"></div><div class="jz" style="left:66.6%"></div>
+    <button id="poder" aria-label="Especial"><i id="pr"></i><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36" fill="none" stroke="rgba(251,246,238,.26)" stroke-width="4.5"/><circle id="anelE" cx="40" cy="40" r="36" fill="none" stroke="#ff4300" stroke-width="4.5" transform="rotate(-90 40 40)"/></svg><span id="pn"></span></button></div>
+  <div id="nome">NOVA ESCOLA</div><div id="aviso" role="status"></div><div id="dica"></div>
+  <section class="abre off" id="ini">
+    <h1>A festa</h1>
+    <p class="sub"><b>Festa Privada.</b> A casa está vazia e a mesa, desmontada. Ligue tudo antes de a galera chegar.</p>
+    <p id="tec">No computador: arraste com o mouse. Para tocar, A e D são os discos, espaço é o botão, setas cruzam e E usa o especial.</p>
+    <div class="caras" id="quem" role="group" aria-label="Quem toca com você"></div>
+    <button class="larg" id="vai">Montar a mesa</button><div class="fios"><button id="so" hidden>Pular a montagem</button></div>
+  </section>
+  <section class="bole off" id="res"><div class="cart"><div class="cab"><span>01h, a festa</span><span id="rQ"></span></div><div class="nota" id="rN"></div><div class="tot" id="rC"></div><span>na casa, de 120</span>
+    <div class="num"><div><b id="rA"></b>no tempo</div><div><b id="rS"></b>seguidas</div><div><b id="rM"></b>de montagem</div></div><p class="rec">A luz da janela não era farol. Pega o carro.</p></div>
+    <a class="larg claro" id="fugir" href="../fuga-godot/">Fugir de carro</a><div class="fios"><button id="denovo">Tocar de novo</button><button id="outro">Trocar de artista</button></div></section>
+  <section id="abre" aria-live="polite"><img id="capa" alt="">
+    <div class="ab"><h1>A festa</h1><div class="et"><span id="esp">Subindo as caixas</span><span id="pct">0%</span></div><div class="barra"><i id="carga"></i></div><p id="truque"></p><p id="erro"></p></div></section>
+</div>
+<script src="noite.js?v=c5b4e38c"></script>
+<script>
+"use strict";
+const $ = i => document.getElementById(i), V = "?v=c5b4e38c", le = (k, d) => { try { return localStorage.getItem(k) || d } catch (e) { return d } }, por = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } };
+const QUEM = { torres: ["Torres", "Luz pro alto"], lazzaro: ["Lazzaro", "Fumaça na sala"], lipeh: ["Lipeh", "Todo mundo pula"], mosca: ["m0sca", "m0sca na mesa"] };
+let EU = le("ne-personagem", "torres"), estado = "carrega", sabe = le("ne-festa-sabe", "") === "1", montei = le("ne-festa-montei", "") === "1"; if (!QUEM[EU]) EU = "torres";
+$("capa").src = "abre_" + EU + ".webp" + V; NOITE.regua(1);
+const DICAS = ["Uma das tomadas está queimada. Dá para ver qual.", "Fita rosa é disco 1. Fita azul é disco 2.", "O cabo da caixa só trava se você girar.", "No drop, segure o botão, puxe para cima e solte.", "Encheu o anel do artista? Toque na foto.", "De fone é outra festa."]; let di = 0; $("truque").textContent = DICAS[0]; const giraDica = setInterval(() => { $("truque").textContent = DICAS[++di % DICAS.length] }, 3400);
+/* som: a mesa inteira passa por aqui */
+const BT = 60 / 135, ctxs = []; for (const n of ["AudioContext", "webkitAudioContext"]) if (window[n]) try { const A = window[n]; window[n] = class extends A { constructor(...a) { super(...a); ctxs.push(this) } } } catch (e) { }
+const acorda = () => ctxs.forEach(c => c.state !== "running" && c.resume().catch(() => { }));
+const AU = {}, B = {}, pede = (u, t = 3) => fetch(u).then(r => { if (!r.ok) throw Error(u + " deu " + r.status); return r.arrayBuffer() }).catch(e => { if (!t) throw e; return new Promise(r => setTimeout(r, 600 * (4 - t))).then(() => pede(u, t - 1)) });
+const traz = id => AU[id] || (AU[id] = pede("festa_" + id + ".mp3" + V).catch(e => { AU[id] = null; throw e })), EF = ["sobe", "impacto", "freio", "risco"]; for (const n of EF) AU["_" + n] = pede(n + ".mp3" + V).catch(() => null);
+let ctx, N, modo = "", t0 = 0, tl = 0, musica = null, laco = null, soltos = [], sir = null;
+const g_ = v => { const x = ctx.createGain(); x.gain.value = v; return x }, fil = (t, f, q = .7) => { const x = ctx.createBiquadFilter(); x.type = t; x.frequency.value = f; x.Q.value = q; return x }, vai = (p, v, k = .03) => p.setTargetAtTime(v, ctx.currentTime, k);
+const abreSom = async () => {
+  if (!ctx) { try { if (navigator.audioSession) navigator.audioSession.type = "playback" } catch (e) { } ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
+    N = { lp: fil("lowpass", 20000, .8), hp: fil("highpass", 20, .9), vol: g_(1), an: ctx.createAnalyser(), geral: g_(1), fx: g_(.8), sobe: g_(0), e: g_(1), d: g_(1), fone: g_(1), chia: g_(0), comp: ctx.createDynamicsCompressor() };
+    N.an.fftSize = 1024; N.an.smoothingTimeConstant = .5; N.dados = new Uint8Array(N.an.frequencyBinCount); N.comp.threshold.value = -8; N.comp.ratio.value = 4; N.comp.release.value = .12;
+    const s = ctx.createChannelSplitter(2), m = ctx.createChannelMerger(2); N.ent = g_(1); N.ent.channelCount = 2; N.ent.channelCountMode = "explicit"; N.ent.connect(s); s.connect(N.e, 0); s.connect(N.d, 1); N.e.connect(m, 0, 0); N.d.connect(m, 0, 1); m.connect(N.lp); N.lp.connect(N.hp); N.hp.connect(N.vol); N.vol.connect(N.an); N.an.connect(N.geral); N.sobe.connect(N.fx); N.fx.connect(N.geral); N.geral.connect(N.comp); N.comp.connect(ctx.destination);
+    N.faixas = { "1e": [fil("lowpass", 150)], "1d": [fil("highpass", 150), fil("lowpass", 900)], "2e": [fil("highpass", 900), fil("lowpass", 4200)], "2d": [fil("highpass", 4200)] }; N.lent = g_(1); N.fhp = fil("highpass", 20); N.fhp.connect(N.fone); N.fone.connect(N.ent); for (const k in N.faixas) { const f = N.faixas[k], v = g_(0); N.lent.connect(f[0]); f.reduce((a, b) => (a.connect(b), b)).connect(v); v.connect(N.fhp); f.v = v }
+    const o = ctx.createOscillator(); o.frequency.value = 1180; const o2 = ctx.createOscillator(); o2.frequency.value = 1770; o.connect(N.chia); o2.connect(N.chia); N.chia.connect(N.geral); o.start(); o2.start() }
+  await ctx.resume(); const dec = async (k, p) => { if (B[k]) return; const a = await p; if (a) B[k] = await ctx.decodeAudioData(a.slice(0)) };
+  await Promise.all([dec(EU, traz(EU)), dec("mosca", traz("mosca")), ...EF.map(n => dec("_" + n, AU["_" + n]))]);
+  if (!N.ris && B._risco) { const f = B._risco, r = ctx.createBuffer(1, f.length, f.sampleRate), a = f.getChannelData(0), b = r.getChannelData(0); for (let i = 0; i < a.length; i++)b[i] = a[a.length - 1 - i]; N.ris = [f, r].map(x => { const s = ctx.createBufferSource(); s.buffer = x; s.loop = true; s.playbackRate.value = .01; const v = g_(0); s.connect(v); v.connect(N.fx); s.start(); return { s, v } }) }
+};
+const para = () => { for (const s of soltos) try { s.stop() } catch (e) { } soltos = []; if (musica) try { musica.stop() } catch (e) { } musica = null; if (laco) try { laco.stop() } catch (e) { } laco = null; if (sir) { try { sir.o.stop(); sir.l.stop() } catch (e) { } sir = null } modo = "" };
+const zera = () => { for (const p of [N.lp.frequency, N.hp.frequency, N.vol.gain, N.e.gain, N.d.gain, N.sobe.gain, N.chia.gain]) p.cancelScheduledValues(0); N.lp.frequency.value = 20000; N.hp.frequency.value = 20; N.vol.gain.value = 1; N.e.gain.value = N.d.gain.value = 1; N.sobe.gain.value = N.chia.gain.value = 0 };
+const tocaLaco = () => { para(); zera(); laco = ctx.createBufferSource(); laco.buffer = B.mosca; laco.loop = true; laco.loopStart = 7.0962; laco.loopEnd = 21.3185; laco.connect(N.lent); tl = ctx.currentTime + .12; laco.start(tl, 7.0962); modo = "liga"; window.somCamadas("") };
+window.somCamadas = t => { if (!ctx) return; if (modo === "musica") { const c = t === "caiu"; vai(N.e.gain, c ? .12 : 1, .02); vai(N.d.gain, c ? .55 : 1, .02); return }
+  const l = t.split(","), ce = l.includes("ce"), cd = l.includes("cd"); for (const k in N.faixas) vai(N.faixas[k].v.gain, l.includes(k) ? 1 : 0, .05); vai(N.fone.gain, ce || cd ? .62 : .26, .05); vai(N.fhp.frequency, ce || cd ? 20 : 260, .05); vai(N.e.gain, ce || !cd ? 1 : .05); vai(N.d.gain, cd || !ce ? 1 : .05) };
+window.tempoMusica = () => !ctx || ctx.state !== "running" ? -99 : modo === "liga" ? Math.max(0, ctx.currentTime - tl) : modo === "musica" ? ctx.currentTime - t0 - Math.min(.22, ctx.outputLatency || ctx.baseLatency || .02) : -99;
+window.graveMusica = () => { if (!ctx || !modo) return 0; N.an.getByteFrequencyData(N.dados); let s = 0; for (let i = 1; i < 5; i++)s += N.dados[i]; return s / 1020 };
+window.somMesa = (lp, hp, v, sobe, risco) => { if (!ctx || !modo) return; vai(N.lp.frequency, lp, .035); vai(N.hp.frequency, hp, .035); vai(N.vol.gain, v, .03); vai(N.sobe.gain, modo === "musica" ? sobe * .95 : 0, .05); vai(N.chia.gain, modo === "liga" ? sobe * .07 : 0, .04);
+  if (N.ris) { const x = risco * 34, a = Math.min(1, Math.abs(x) * .9), k = Math.max(.05, Math.min(2.6, Math.abs(x) * .85)); N.ris.forEach((r, i) => { const on = (i === 0) === (x >= 0); vai(r.s.playbackRate, k, .012); vai(r.v.gain, on && a > .06 && modo === "musica" ? a * .62 : 0, .012) }) } };
+window.somToca = (n, v) => { if (!ctx || !B["_" + n]) return; const s = ctx.createBufferSource(), a = g_(v); s.buffer = B["_" + n]; s.connect(a); a.connect(N.fx); s.start(); soltos.push(s) };
+const SOBES = [[8, 4], [36, 8], [68, 8], [100, 8]];
+const tocaMusica = () => { const a = ctx.currentTime; if (laco) { vai(N.fone.gain, 0, .12); const l = laco; laco = null; setTimeout(() => { try { l.stop() } catch (e) { } }, 900) } zera(); modo = "musica"; t0 = a + 1.2; musica = ctx.createBufferSource(); musica.buffer = B[EU]; musica.connect(N.ent); musica.start(t0); window.somToca("impacto", .5);
+  if (B._sobe) for (const [c, d] of SOBES) { const q = ctx.createBufferSource(); q.buffer = B._sobe; q.connect(N.sobe); q.start(t0 + 1.7629 + c * BT, Math.max(0, (8 - d) * BT)); soltos.push(q) } };
+const foge = () => { const n = ctx.currentTime; try { musica.playbackRate.setValueAtTime(1, n); musica.playbackRate.linearRampToValueAtTime(.05, n + .75); vai(N.geral.gain, 1); N.vol.gain.cancelScheduledValues(0); N.vol.gain.setTargetAtTime(0, n + .45, .1); musica.stop(n + 1.3) } catch (e) { } modo = "fuga"; window.somToca("freio", .9);
+  const o = ctx.createOscillator(), l = ctx.createOscillator(), lg = g_(330), f = fil("lowpass", 1100), v = g_(0); o.type = "triangle"; o.frequency.value = 880; l.frequency.value = .42; l.connect(lg); lg.connect(o.frequency); f.frequency.linearRampToValueAtTime(3200, n + 3); v.gain.setTargetAtTime(.2, n + .35, .55); o.connect(f); f.connect(v); v.connect(N.geral); o.start(); l.start(); sir = { o, l, v }; setTimeout(() => sir && vai(sir.v.gain, 0, .3), 5200) };
+/* escolha */
+const pinta = () => { for (const x of $("quem").children) { x.className = x.dataset.id === EU ? "on" : ""; x.setAttribute("aria-pressed", x.dataset.id === EU) } const r = `url(rosto_${EU}.webp)`; $("fr").style.backgroundImage = $("pr").style.backgroundImage = r; $("pn").textContent = QUEM[EU][1]; $("so").hidden = !montei };
+for (const id in QUEM) { const b = document.createElement("button"); b.style.backgroundImage = `url(rosto_${id}.webp)`; b.setAttribute("aria-label", QUEM[id][0]); b.dataset.id = id; b.onclick = () => { if (EU === id) return; EU = id; por("ne-personagem", id); pinta(); traz(id).catch(() => { }); window.jogoMostra && window.jogoMostra(id) }; $("quem").append(b) }
+const vitrine = () => { estado = "vitrine"; document.body.className = ""; if (ctx) para(); NOITE.anda(0); pinta(); $("nome").className = ""; $("res").classList.add("off"); $("ini").classList.remove("off"); window.jogoMostra(EU) };
+let abrindo = false; const comeca = async montar => { if (abrindo) return; abrindo = true; const b = $("vai"), t = b.textContent; b.textContent = "Abrindo o som"; try { await abreSom() } catch (e) { console.warn(e); b.textContent = "O som não abriu. Toque de novo"; abrindo = false; return } b.textContent = t; abrindo = false;
+  for (const i of ["ini", "res"]) $(i).classList.add("off"); $("dica").className = $("nome").className = ""; $("poder").className = ""; ultimo = -1; NOITE.anda(0); estado = "corre"; $("canvas").focus();
+  if (montar) { document.body.className = "liga"; tocaLaco() } else para(); window.jogoComeca(EU, montar ? 1 : 0) };
+$("vai").onclick = () => comeca(true); $("so").onclick = $("denovo").onclick = () => comeca(false); $("outro").onclick = vitrine;
+$("poder").addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); acorda(); window.jogoEspecial(1) });
+const aviso = (t, c = "", ms = 1300) => { const a = $("aviso"); a.className = c; void a.offsetWidth; a.textContent = t; a.className = "vai " + c; clearTimeout(aviso.k); aviso.k = setTimeout(() => a.className = c, ms) };
+const treme = v => { if (navigator.vibrate) try { navigator.vibrate(v) } catch (e) { } }, jz = document.querySelectorAll(".jz"), PAL = ["Errou", "Boa", "Perfeito"];
+const LISTA = [[.3, 3.1, "Toque no botão quando a luz chegar na linha"], [3.7, 6.7, "Segure o botão, puxe para cima e solte no drop"], [8.0, 10.3, "Segure o disco até a faixa acabar"], [13.3, 15.6, "Risque o disco: vai e volta"], [24.0, 26.2, "Arraste para o lado da seta"]]; let ultimo = -1, dicaF = 0, passoA = -1;
+window.doJogo = (o, v) => {
+  if (o === "liga") { const [p, n, de, r, g] = v.split("|").map(Number), s = Math.ceil(r); $("seg").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); $("rel").classList.toggle("fim", s <= 10); $("fc").textContent = p < 3 ? n + "/" + de : ""; if (r <= 0 && !$("rel").dataset.z) { $("rel").dataset.z = 1; $("rel").lastChild.textContent = "chegaram cedo" } }
+  else if (o === "passo") { const [p, , t] = v.split("|"); passoA = +p; if (passoA === 0) { delete $("rel").dataset.z; $("rel").lastChild.textContent = "a galera chega" } $("ft").textContent = t; [...$("pas").children].forEach((x, i) => x.className = i < p ? "ja" : i == p ? "ag" : "") }
+  else if (o === "certo") treme(18); else if (o === "errado") { const d = $("curto"); d.className = "x"; requestAnimationFrame(() => requestAnimationFrame(() => d.className = "")); treme([40, 40, 40]); if (passoA === 0) $("ft").textContent = "Essa queimou! Procure uma tomada boa."; else $("ft").textContent = passoA === 1 ? "Aí não. Olhe a cor da fita e a do plugue." : "Troque o lado dessa caixa." }
+  else if (o === "abre") { if (montei !== true) { montei = true; por("ne-festa-montei", "1") } document.body.className = "toca"; tocaMusica(); aviso("Abriu a casa"); treme(60) }
+  else if (o === "hud") { const [g, c, e, u, on] = v.split("|").map(Number); $("ge").textContent = g; if (c !== ultimo) { $("co").textContent = c; $("le").style.opacity = c > 2 ? 1 : 0; if (c > ultimo && c > 2) { $("le").classList.remove("x"); void $("le").offsetWidth; $("le").classList.add("x") } ultimo = c } $("anelE").style.strokeDashoffset = 226 * (1 - e); if (!on) $("poder").classList.remove("usa"); NOITE.anda(u);
+    const t = window.tempoMusica(); if (!sabe && performance.now() > dicaF) { const d = LISTA.find(q => t > q[0] && t < q[1]); if (d) $("dica").textContent = d[2]; $("dica").classList.toggle("on", !!d); if (t > 30) { sabe = true; por("ne-festa-sabe", "1") } } }
+  else if (o === "nota") { const [l, q] = v.split("|").map(Number), j = jz[l]; j.className = "jz"; void j.offsetWidth; j.textContent = PAL[q]; j.className = "jz a q" + q; if (q === 2) treme(12) }
+  else if (o === "drop") { aviso(["Passou", "Boa!", "Que drop!"][v], "", 1100); treme(v ? [70, 40, 90] : 30) }
+  else if (o === "fala") aviso(v, "", 1500); else if (o === "dica") { $("dica").textContent = v; $("dica").className = "on"; dicaF = performance.now() + 4200; setTimeout(() => $("dica").className = "", 4000) }
+  else if (o === "cabo") { document.body.classList.add("cabo"); aviso("Caiu um cabo!", "", 1600); $("dica").textContent = "Esbarraram na mesa. Ligue de volta, rápido!"; $("dica").className = "on"; dicaF = 1e12; treme(90) }
+  else if (o === "voltou") { $("dica").className = ""; dicaF = performance.now() + 500; document.body.classList.remove("cabo"); aviso("Voltou!"); treme(40) }
+  else if (o === "cheio") { $("poder").className = "cheio"; if (!le("ne-festa-esp", "")) { por("ne-festa-esp", "1"); $("dica").textContent = "Toque na foto e use o especial"; $("dica").className = "on"; dicaF = performance.now() + 3400; setTimeout(() => $("dica").className = "", 3200) } } else if (o === "usa") { $("poder").className = "usa"; $("dica").className = ""; dicaF = 0 }
+  else if (o === "data") document.body.classList.add("dt"), setTimeout(() => { if (estado === "corre") { $("nome").className = "on"; setTimeout(() => $("nome").className = "", 1900) } }, 1300);
+  else if (o === "fuga") { foge(); aviso("CORRE!", "spray", 2600); document.body.className = ""; treme([200, 100, 200]) }
+  else if (o === "aquece") diz("Testando as luzes", 95 + v * 4);
+  else if (o === "pronto") { pronto = true; clearTimeout(relogio); clearInterval(giraDica); diz2("Pode entrar", 100); setTimeout(() => { $("abre").classList.add("off"); vitrine() }, 350) }
+  else if (o === "fim") fim(JSON.parse(v))
+};
+function fim(r) { estado = "fim"; let f = []; try { f = JSON.parse(le("ne-festa", "[]")) } catch (e) { } if (Array.isArray(f) && !f.includes(EU)) { f.push(EU); por("ne-festa", JSON.stringify(f)) }
+  $("rQ").textContent = QUEM[EU][0]; $("rN").textContent = r.nota >= 88 ? "S" : r.nota >= 65 ? "A" : r.nota >= 40 ? "B" : "C"; $("rC").textContent = r.casa; $("rA").textContent = r.certas + "/" + r.total; $("rS").textContent = r.combo; $("rM").textContent = (60 - r.tempo) + " s"; $("rM").parentElement.hidden = !r.montou; $("res").classList.remove("off"); NOITE.anda(1) }
+/* teclado */
+const TEC = { a: 0, A: 0, d: 2, D: 2, " ": 1 };
+addEventListener("keydown", e => { if (estado !== "corre" || e.repeat) return; if (e.key in TEC) { e.preventDefault(); window.jogoTecla && window.jogoTecla(TEC[e.key], 1) } else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); window.jogoTecla && window.jogoTecla(e.key === "ArrowRight" ? 3 : 4, 1) } else if (e.key === "e" || e.key === "E") window.jogoEspecial(1) }); addEventListener("keyup", e => { if (e.key in TEC && window.jogoTecla) window.jogoTecla(TEC[e.key], 0) });
+document.addEventListener("visibilitychange", () => { if (document.hidden) ctxs.forEach(c => c.suspend().catch(() => { })); else acorda() }); addEventListener("pointerdown", () => { if (estado === "corre") acorda() }, { passive: true, capture: true }); addEventListener("contextmenu", e => e.preventDefault());
+/* carrega por etapas, com plano B em cada uma, e conta na tela o que falhou */
+let etapa = "começando", pronto = false, relogio = 0; const diz2 = (t, p) => { $("esp").textContent = t; $("pct").textContent = (p | 0) + "%"; $("carga").style.transform = `scaleX(${p / 100})` };
+const falhou = e => { if (pronto) return; clearTimeout(relogio); console.error(e); $("esp").textContent = "Não abriu neste aparelho"; $("truque").textContent = "Etapa: " + etapa + ". Motivo: " + String(e && e.message || e).slice(0, 180); clearInterval(giraDica); $("erro").innerHTML = "<button>Tentar de novo</button>"; $("erro").firstChild.onclick = () => location.reload() };
+const diz = (t, p) => { if (pronto) return; diz2(t, p); clearTimeout(relogio); relogio = setTimeout(() => falhou(Error("parou por 40 segundos")), 40000) };
+addEventListener("error", e => { if (e.message) falhou(e.error || Error(e.message)) });
+const script = u => new Promise((ok, no) => { const x = document.createElement("script"); x.src = u; x.onload = ok; x.onerror = () => no(Error("não baixou " + u.split("/").pop())); document.head.append(x) });
+async function baixa(u, total, de, ate) { const r = await fetch(u); if (!r.ok) throw Error(u + " deu " + r.status); if (!r.body || !r.body.getReader) return new Uint8Array(await r.arrayBuffer());
+  const l = r.body.getReader(), ps = []; let n = 0; for (;;) { const { done, value } = await l.read(); if (done) break; ps.push(value); n += value.length; diz("Subindo as caixas", Math.min(ate, de + (ate - de) * n / total)) } const o = new Uint8Array(n); let k = 0; for (const x of ps) { o.set(x, k); k += x.length } return o }
+async function abre(z) { if (z[0] === 0 && z[1] === 0x61) return z; if (window.DecompressionStream) try { return new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) } catch (e) { console.warn(e) } await script("https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"); return pako.ungzip(z) }
+(async () => { const TAM = {"z": 9550079, "index.pck": 12865564, "index.wasm": 32012415}; try {
+  diz("Subindo as caixas", 0); etapa = "aparelho"; if (typeof WebAssembly !== "object") throw Error("sem WebAssembly"); if (!document.createElement("canvas").getContext("webgl2")) throw Error("sem WebGL 2");
+  etapa = "baixar o motor"; const z = await baixa("motor.bin", TAM.z, 0, 66); etapa = "baixar o jogo"; const jogo = await baixa("jogo.bin" + V, TAM["index.pck"], 66, 90); traz(EU); traz("mosca");
+  etapa = "abrir o motor"; diz("Ligando o motor", 91); const motor = await abre(z); etapa = "ligar o motor"; diz("Ligando o motor", 94); await script("motor.js");
+  const f0 = window.fetch.bind(window); window.fetch = async (u, o) => { const s = String(u && u.url || u); return /index\.wasm/.test(s) ? new Response(motor, { headers: { "Content-Type": "application/wasm" } }) : /index\.pck/.test(s) ? new Response(jogo) : f0(u, o) };
+  await new Engine({ args: [], canvasResizePolicy: 2, executable: "index", canvas: $("canvas"), focusCanvas: false, experimentalVK: false, fileSizes: { "index.pck": TAM["index.pck"], "index.wasm": TAM["index.wasm"] }, gdextensionLibs: [], unloadAfterInit: true, onExit: c => falhou(Error("o motor fechou, código " + c)) }).startGame();
+} catch (e) { falhou(e) } })();
+</script>
+</body>
+</html>

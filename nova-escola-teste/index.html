@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#050605">
+<title>Nova Escola</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icone/icone.svg"><link rel="apple-touch-icon" href="icone/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Nova Escola">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&family=Permanent+Marker&family=Pirata+One&display=swap">
+<style>/* Nova Escola: menus com cara de jogo de PS2. Titulos goticos, itens com contorno, painel de metal */
+:root{--o:#ff4300;--cl:#f6edd6;--tinta:#120a05;--vd:#39503a;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--hc:#ff4300;--got:"Pirata One","Old English Text MT",serif;--ant:"Anton",Impact,sans-serif;--cor:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050605;color:var(--cl);font:600 19px/1.25 var(--cor);overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+#cena{position:fixed;inset:0;width:100%;height:100%;display:block}
+#app{position:fixed;inset:0;overflow:hidden}
+.t{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s;pointer-events:none}
+.t.on{opacity:1;visibility:visible;pointer-events:auto}
+/* texto de jogo: miolo claro, contorno escuro, sombra dura */
+.ct{-webkit-text-stroke:5px var(--tinta);paint-order:stroke fill;text-shadow:3px 4px 0 rgba(0,0,0,.55)}
+h1{font:400 clamp(50px,14vw,68px)/.92 var(--got);color:var(--cl);letter-spacing:.005em}
+/* painel: chapa de metal verde com chanfro */
+.pn{position:absolute;left:0;right:0;bottom:0;padding:18px 20px calc(16px + var(--sb));background:linear-gradient(180deg,rgba(38,52,36,.94),rgba(17,24,17,.97));border-top:3px solid #8fa07a;box-shadow:inset 0 3px 0 #1a2318,inset 0 -40px 60px rgba(0,0,0,.35)}
+.pn::before{content:"";position:absolute;left:0;right:0;top:-9px;height:6px;background:#0c100b;opacity:.75}
+.bt{position:relative;display:block;width:100%;min-height:56px;padding:12px 16px;font:400 23px/1.15 var(--ant);letter-spacing:.012em;color:var(--tinta);background:linear-gradient(180deg,#ff6a2e,#ff4300 46%,#d83600);border:3px solid;border-color:#ffab84 #7c2000 #7c2000 #ffab84;text-align:center}
+.bt:active,.bt.ap{filter:brightness(1.18);transform:translateY(2px)}
+.bt.b2{color:var(--cl);background:linear-gradient(180deg,#5d6f52,#43553b 46%,#2f3d29);border-color:#a3b58d #141b12 #141b12 #a3b58d}
+.bt small{display:block;font:600 16px/1.15 var(--cor);opacity:.85}
+.par{display:flex;gap:10px}.par .bt{flex:1}
+:focus-visible{outline:3px solid var(--cl);outline-offset:3px}
+/* topo das telas */
+.cab{position:absolute;left:18px;right:12px;top:calc(12px + var(--st));display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cab h1{font-size:clamp(38px,10.6vw,52px)}
+.vt{flex:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 10px;font:700 19px/1 var(--cor)}
+.vt i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#4d4f4a,#20221e);border:2px solid;border-color:#8c8f86 #0b0c0a #0b0c0a #8c8f86;font:400 15px/1 var(--ant);font-style:normal}
+/* ===== ligar ===== */
+#boot{background:#000;transition:opacity .7s,visibility .7s;z-index:30}
+#boot img{position:absolute;left:50%;top:44%;width:min(62vw,300px);transform:translate(-50%,-50%);animation:chega 1.5s .15s cubic-bezier(.2,.8,.2,1) both}
+@keyframes chega{0%{opacity:0;transform:translate(-50%,-50%) scale(1.22);filter:brightness(4)}55%{opacity:1;filter:brightness(1.6)}100%{filter:none}}
+#boot p{position:absolute;left:0;right:0;top:calc(44% + min(20vw,96px));text-align:center;font:600 19px/1.2 var(--cor);opacity:0;animation:some .6s 1s forwards}@keyframes some{to{opacity:.9}}
+#boot .bar{position:absolute;left:50%;bottom:calc(9% + var(--sb));width:min(56vw,260px);height:10px;transform:translateX(-50%);border:2px solid #4a4d45;padding:1px}#boot .bar i{display:block;height:100%;background:var(--o);transform-origin:0 0;transform:scaleX(0);transition:transform .2s}
+#falha{position:absolute;left:24px;right:24px;bottom:18%;text-align:center;display:none}#falha .bt{margin-top:14px}
+/* ===== titulo ===== */
+#titulo{cursor:pointer}
+#titulo .bv{position:absolute;left:0;right:0;top:calc(4.2vh + var(--st));text-align:center;font:400 clamp(26px,7.4vw,36px)/1 "Permanent Marker",cursive;color:var(--o);transform:rotate(-3deg)}
+#titulo .pe{position:absolute;left:0;right:0;bottom:calc(5.4vh + var(--sb));text-align:center;padding:0 22px}
+#titulo .fita{display:inline-block;background:var(--o);color:var(--tinta);font:400 19px/1 var(--ant);letter-spacing:.04em;padding:8px 13px 9px;transform:rotate(-2deg);margin-bottom:12px}
+#titulo .fr{font:700 20px/1.3 var(--cor)}
+#toque{margin-top:4.2vh;font:400 clamp(27px,7.6vw,36px)/1 var(--got);animation:pulsa 1.5s ease-in-out infinite}
+@keyframes pulsa{50%{opacity:.35}}
+/* ===== menu principal ===== */
+#menu .lg{position:absolute;left:20px;top:calc(18px + var(--st));width:58px}
+#menu nav{position:absolute;left:12px;bottom:calc(8.5vh + var(--sb));display:flex;flex-direction:column;align-items:flex-start;width:min(74vw,400px)}
+.op{position:relative;min-height:52px;padding:7px 14px 8px 12px;font:400 clamp(27px,7.7vw,35px)/1.1 var(--ant);text-align:left;color:var(--cl);transition:transform .14s;transform-origin:0 50%}
+.op.on{color:var(--o);transform:translateX(12px) scale(1.09)}
+.op::before{content:"";position:absolute;left:-10px;top:50%;width:11px;height:20px;margin-top:-10px;background:var(--o);clip-path:polygon(0 0,100% 50%,0 100%);opacity:0;filter:drop-shadow(2px 2px 0 #120a05)}.op.on::before{opacity:1}
+#eu{position:absolute;right:16px;bottom:calc(3.4vh + var(--sb));text-align:right;font:700 19px/1.15 var(--cor)}
+#eu b{display:block;font:400 25px/1.1 var(--ant)}
+#ops .op:focus-visible{outline:0}
+/* ===== quem te representa ===== */
+.seta{position:absolute;width:58px;height:92px;top:30%;display:grid;place-items:center}
+.seta::before{content:"";width:21px;height:36px;background:var(--cl);filter:drop-shadow(0 0 0 #000) drop-shadow(3px 3px 0 rgba(0,0,0,.7))}
+.seta.e{left:0}.seta.e::before{clip-path:polygon(100% 0,0 50%,100% 100%)}.seta.d{right:0}.seta.d::before{clip-path:polygon(0 0,100% 50%,0 100%)}
+.seta:active::before{background:var(--o)}
+.nm{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.nm b{font:400 clamp(34px,10vw,46px)/1.05 var(--ant)}.nm span{font:400 25px/1 var(--got);text-align:right;color:#ffd9b8}
+.nt{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:9px 0 14px;font:600 18px/1.1 var(--cor);align-items:center}
+.nt i{height:13px;background:#0d120c;border:2px solid;border-color:#0a0d09 #6d7f5e #6d7f5e #0a0d09;position:relative}
+.nt i::after{content:"";position:absolute;inset:0;width:var(--v);background:repeating-linear-gradient(90deg,var(--o) 0 calc(var(--w) - 2px),#0d120c calc(var(--w) - 2px) var(--w));animation:enche .5s steps(10) both}@keyframes enche{from{width:0}}
+#artista .fr{margin:1px 0 0;font-weight:600;color:#dfe3cd}
+/* ===== ficha ===== */
+#ficha .pn{top:36%;display:flex;flex-direction:column;overflow:hidden}
+.ab{display:flex;margin:12px -20px 14px;padding:0 20px;gap:5px;border-bottom:3px solid #8fa07a}
+.ab button{flex:1;min-height:46px;font:400 20px/1 var(--ant);background:#222d20;border:3px solid;border-color:#6d7f5e #10160f transparent #6d7f5e;border-bottom:0;color:#c8cfb4}
+.ab .on{background:var(--o);color:var(--tinta);border-color:#ffab84 #7c2000 transparent #ffab84}
+.cx{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:12px;scrollbar-width:none}
+.cx p{font:500 20px/1.38 "Barlow",var(--cor);max-width:40ch}
+.cx dl{display:flex;gap:28px;margin-top:14px}.cx dt{font-size:17px;color:#c3cbae}.cx dd{font:400 22px/1.15 var(--ant)}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gr button{aspect-ratio:1;background:linear-gradient(180deg,#ff5a1c,#e23c00);border:3px solid;border-color:#7c2000 #ffab84 #ffab84 #7c2000;padding:5px}
+.gr button.on{outline:3px solid var(--cl);outline-offset:1px}
+.gr img{width:100%;height:100%;object-fit:contain;pointer-events:none;display:block}
+.dz{margin-top:12px;min-height:76px}.dz b{display:block;font:400 23px/1.2 var(--ant)}.dz span{font:500 19px/1.32 "Barlow",var(--cor)}
+.nb{margin-top:14px;font:500 16px/1.3 "Barlow",var(--cor)!important;color:#b9c1a4}
+/* ===== a noite ===== */
+#rel{font:400 clamp(44px,13vw,60px)/.9 var(--ant);font-variant-numeric:tabular-nums}
+#noite .cab{align-items:center}
+#trocar{display:flex;align-items:center;gap:9px;min-height:50px;text-align:right;font:700 18px/1.1 var(--cor)}
+#trocar i{width:48px;height:48px;border:3px solid;border-color:#a3b58d #141b12 #141b12 #a3b58d;background:#1b241a 50% 16%/150% no-repeat;flex:none}
+#noite .pn{border-top-color:var(--hc)}
+#noite .seta{top:33%}
+.pips{display:flex;gap:7px;margin-bottom:9px}
+.pips button{flex:1;height:44px;margin:-15px 0;position:relative}.pips button::before{content:"";position:absolute;left:0;right:0;top:15px;height:14px;background:color-mix(in srgb,var(--c) 34%,#0b0f0a);border:2px solid;border-color:#0a0d09 #6d7f5e #6d7f5e #0a0d09}
+.pips .ja::before{background:var(--c)}.pips .on::before{outline:3px solid var(--cl);outline-offset:1px}
+#hN{font:400 clamp(48px,14vw,64px)/.95 var(--got)}
+#hF{font:400 23px/1.15 var(--ant)}
+#hD{font:600 19px/1.25 var(--cor);color:#dfe3cd;margin:3px 0 11px}
+.qm{display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:18px;flex-wrap:wrap}
+.qm button{width:50px;height:50px;border:3px solid;border-color:#a3b58d #141b12 #141b12 #a3b58d;background:#1b241a 50% 16%/150% no-repeat}
+.qm button.ja{border-color:var(--o)}
+#hB{display:grid;gap:8px}
+#hB .par .bt{font-size:20px;min-height:50px;padding:9px 8px}
+/* ===== cartao de memoria ===== */
+.esc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,10,14,.72),rgba(7,10,14,.93) 40%);z-index:-1}
+#cartao{overflow-y:auto}#ico{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.mio{position:absolute;left:18px;right:18px;top:calc(82px + var(--st));bottom:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:calc(20px + var(--sb))}
+#cartao .mio{top:calc(124px + var(--st))}
+.liv{display:flex;justify-content:space-between;font-size:19px;margin-bottom:10px;color:#d5dbe0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.slot{position:relative;aspect-ratio:1/1.06;background:linear-gradient(160deg,rgba(120,140,170,.26),rgba(40,50,70,.24));border:2px solid;border-color:rgba(200,215,235,.5) rgba(0,0,0,.7) rgba(0,0,0,.7) rgba(200,215,235,.5);overflow:hidden}
+.slot canvas{position:absolute;inset:0;width:100%;height:100%}
+.slot.vz{background:rgba(120,140,170,.07);border-color:rgba(200,215,235,.16);pointer-events:none}
+.slot.on{border-color:var(--o);box-shadow:0 0 0 2px var(--o)}
+#cD{min-height:112px;margin:14px 0 16px}#cD b{display:block;font:400 25px/1.2 var(--ant)}#cD p{font:500 19px/1.32 "Barlow",var(--cor)}#cD .bt{margin-top:10px}
+h2{font:400 31px/1 var(--got);margin:6px 0 9px}
+.cn{display:grid;gap:7px}.cn button{display:flex;align-items:center;gap:12px;min-height:58px;padding:6px 12px 6px 6px;text-align:left;font:400 20px/1.15 var(--ant);background:linear-gradient(160deg,rgba(120,140,170,.22),rgba(40,50,70,.22));border:2px solid;border-color:rgba(200,215,235,.4) rgba(0,0,0,.7) rgba(0,0,0,.7) rgba(200,215,235,.4)}
+.cn i{width:74px;height:46px;background:#000 50% 30%/cover;flex:none}.cn .vz{opacity:.42;pointer-events:none}.cn .vz i{background:#0c1016}
+/* ===== opcoes e creditos ===== */
+.li{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:60px;padding:8px 4px;text-align:left;font:400 24px/1.15 var(--ant);border-bottom:2px solid rgba(200,215,235,.18)}
+.li span{font:700 21px/1 var(--cor);color:#ffb48f}.li.pg{color:#ff9a78}
+.cr p{font:500 20px/1.4 "Barlow",var(--cor);margin-bottom:17px}.cr b{display:block;font:400 22px/1.3 var(--ant);color:#ffd9b8}.cr a{color:inherit}
+/* salvando */
+#salva{position:absolute;right:14px;top:calc(82px + var(--st));display:flex;align-items:center;gap:10px;padding:9px 14px 9px 9px;background:rgba(10,13,10,.9);border:2px solid;border-color:#8fa07a #0c100b #0c100b #8fa07a;font:700 19px/1.1 var(--cor);transform:translateX(120%);transition:transform .3s;z-index:20}
+#salva.on{transform:none}#salva svg{width:34px;height:34px}#salva.on.g svg{animation:gira .8s linear infinite}@keyframes gira{to{transform:rotateY(360deg)}}
+/* conversa: confirmar, trocar */
+#caixa{z-index:25;background:rgba(5,8,5,.72);display:grid;place-items:end center}#caixa>div{position:relative;width:100%;max-width:520px;padding:22px 20px calc(20px + var(--sb));background:linear-gradient(180deg,#3a4c36,#192118);border-top:3px solid #8fa07a}#caixa p{font:400 26px/1.2 var(--ant);margin-bottom:16px}#caixa .bt+.bt{margin-top:9px}
+/* sai para o jogo */
+#preto{position:absolute;inset:0;z-index:40;background:#000;opacity:0;visibility:hidden;transition:opacity .42s,visibility .42s;pointer-events:none}#preto.on{opacity:1;visibility:visible}
+.tc{display:none}
+/* tela larga: os paineis ficam de lado, a cena respira */
+@media(min-width:760px){.pn{left:auto;right:4vw;bottom:5vh;width:440px;border:3px solid;border-color:#8fa07a #0c100b #0c100b #8fa07a;padding-bottom:18px}#noite .pn{border-color:var(--hc) #0c100b #0c100b var(--hc)}.pn::before{display:none}#ficha .pn{top:9vh}.seta{top:44%}.seta.d{right:auto;left:calc(96vw - 520px)}.mio{left:50%;right:auto;width:560px;margin-left:-280px}.cab{left:4vw;right:4vw}#menu nav{left:6vw;bottom:13vh}#menu .lg{left:6vw;width:80px;top:6vh}#eu{right:6vw}#caixa{place-items:center}#caixa>div{border:3px solid;border-color:#8fa07a #0c100b #0c100b #8fa07a}
+.tc{display:flex;position:absolute;left:4vw;bottom:2.2vh;gap:22px;font:600 17px/1 var(--cor)}.tc b{display:inline-block;margin-right:7px;padding:5px 9px;background:linear-gradient(180deg,#4d4f4a,#20221e);border:2px solid;border-color:#8c8f86 #0b0c0a #0b0c0a #8c8f86;font:400 14px/1 var(--ant)}#titulo .tc{display:none}}
+@media(max-height:700px){#titulo .bv{font-size:22px;top:calc(.9vh + var(--st))}#titulo .fr{font-size:18px}#ficha .pn{top:27%}.ab{margin:8px -20px 10px}.gr{gap:6px}.dz{margin-top:8px;min-height:70px}#ficha .gr button{aspect-ratio:1.18}.nt{gap:3px 12px;margin:6px 0 10px}.pn{padding-top:13px}#hD{margin-bottom:8px}.qm button{width:44px;height:44px}.op{min-height:46px}.bt{min-height:50px;padding:9px 14px}}
+@media(prefers-reduced-motion:reduce){#toque{animation:none}.nt i::after{animation:none}.op{transition:none}#salva.on.g svg{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="cena" aria-hidden="true"></canvas>
+<div id="app">
+  <section class="t" id="titulo" role="button" tabindex="0" aria-label="Nova Escola. Toque para começar">
+    <div class="bv ct">Bem-vindos à</div>
+    <div class="pe"><div class="fita">FRR · Mixtape</div><p class="fr ct">A noite ensina. A manhã cobra.<br>E na madruga nóis fatura.</p><div id="toque" class="ct">Toque para começar</div></div>
+  </section>
+
+  <section class="t" id="menu" aria-label="Menu principal">
+    <svg class="lg" viewBox="-12 -12 614 624" aria-hidden="true"><g stroke="#120a05" stroke-width="22" paint-order="stroke"><path fill="#f6edd6" d="M0 0H118L232 330V0H350V600H232L118 270V600H0Z"/><path fill="#ff4300" d="M372 0H590V128H372Z M372 236H556V364H372Z M372 472H590V600H372Z"/></g></svg>
+    <nav id="ops"></nav>
+    <div id="eu" class="ct"><b id="euN"></b><span id="euA"></span></div>
+    <div class="tc"><span><b>↑ ↓</b>Escolher</span><span><b>Enter</b>Entrar</span></div>
+  </section>
+
+  <section class="t" id="artista" aria-label="Quem te representa">
+    <div class="cab"><h1 class="ct">Quem te<br>representa</h1><button class="vt ct" data-volta><i>‹</i>Voltar</button></div>
+    <button class="seta e" id="aAnt" aria-label="Artista anterior"></button><button class="seta d" id="aProx" aria-label="Próximo artista"></button>
+    <div class="pn"><div class="nm"><b id="aN"></b><span id="aA"></span></div><p class="fr" id="aF"></p><div class="nt" id="aS"></div>
+      <div class="par"><button class="bt b2" id="aFicha">Ver a ficha</button><button class="bt" id="aOk">Escolher</button></div></div>
+    <div class="tc"><span><b>← →</b>Trocar</span><span><b>Enter</b>Escolher</span><span><b>Esc</b>Voltar</span></div>
+  </section>
+
+  <section class="t" id="ficha" aria-label="Ficha do aluno">
+    <div class="cab"><h1 class="ct">Ficha do<br>aluno</h1><button class="vt ct" data-volta><i>‹</i>Voltar</button></div>
+    <div class="pn"><div class="nm"><b id="fN"></b><span id="fA"></span></div>
+      <div class="ab" role="tablist" id="fAb"><button data-a="arm">Armário</button><button data-a="his">História</button><button data-a="not">Notas</button></div>
+      <div class="cx" id="fC"></div><button class="bt" id="fOk"></button></div>
+  </section>
+
+  <section class="t" id="noite" aria-label="A noite">
+    <div class="cab"><b id="rel" class="ct">23:00</b><button id="trocar" class="ct"><span id="trN"></span><i id="trF"></i></button></div>
+    <button class="seta e" id="nAnt" aria-label="Hora anterior"></button><button class="seta d" id="nProx" aria-label="Próxima hora"></button>
+    <div class="pn"><div class="pips" id="pips"></div><h1 id="hN"></h1><p id="hF"></p><p id="hD"></p><div class="qm" id="hQ"></div><div id="hB"></div></div>
+    <div class="tc"><span><b>← →</b>Trocar de porta</span><span><b>Enter</b>Entrar</span><span><b>Esc</b>Menu</span></div>
+  </section>
+
+  <section class="t esc" id="cartao" aria-label="Cartão de memória">
+    <div class="cab"><h1 class="ct">Cartão de<br>memória</h1><button class="vt ct" data-volta><i>‹</i>Voltar</button></div>
+    <div class="mio"><div class="liv"><span id="cL"></span><span id="cF"></span></div><div class="slots" id="cS"></div><div id="cD" role="status"></div><h2>Cenas</h2><div class="cn" id="cC"></div></div>
+  </section>
+
+  <section class="t esc" id="opcoes" aria-label="Opções">
+    <div class="cab"><h1 class="ct">Opções</h1><button class="vt ct" data-volta><i>‹</i>Voltar</button></div>
+    <div class="mio" id="oL"></div>
+  </section>
+
+  <section class="t esc" id="creditos" aria-label="Créditos">
+    <div class="cab"><h1 class="ct">Créditos</h1><button class="vt ct" data-volta><i>‹</i>Voltar</button></div>
+    <div class="mio cr">
+      <p><b>Nova Escola</b>Uma mixtape FRONTROW Records.</p>
+      <p><b>Quem canta</b>Torres, PrinceTheRich, MC Lipeh e Lazzaro.</p>
+      <p><b>Produção musical</b>m0sca.</p>
+      <p><b>Faixas</b>Rockstar, Festa Privada, Sombras e Consequências do Trap.</p>
+      <p><b>Carros da fuga</b>Adaptados de modelos publicados no Sketchfab com licença <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>: cupê de Yan Carvalho, moto de EmanuelRestrepoVelez, hatch de ArnaudGaidon, muscle de Daniel Zhabotinsky e picape de David_Holiday.</p>
+      <p><b>Texturas</b>Algumas foram feitas a partir de fotos do Poly Haven, de uso livre (CC0).</p>
+      <p><b>Motor dos jogos</b>Godot Engine, licença MIT.</p>
+    </div>
+  </section>
+
+  <div id="salva" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 3h19l6 6v28H8z" fill="#2c3b2a" stroke="#a3b58d" stroke-width="2.4"/><path d="M13 22h15v11H13z" fill="#ff4300"/><path d="M13 7h3v6h-3zM18 7h3v6h-3zM23 7h3v6h-3z" fill="#f6edd6"/></svg><span id="svT"></span></div>
+  <section class="t" id="caixa" role="dialog" aria-modal="true"><div><p id="bxT"></p><button class="bt" id="bxS"></button><button class="bt b2" id="bxN">Voltar</button></div></section>
+  <section class="t on" id="boot"><img src="logo-frontrow-g.png" alt="FRONTROW Records"><p>Do asfalto à primeira fileira</p><div class="bar"><i id="bB"></i></div><div id="falha"><p style="position:static;animation:none;opacity:1" id="flT"></p><button class="bt" onclick="location.reload()">Tentar de novo</button></div></section>
+  <div id="preto"></div>
+</div>
+<script>/* Textos, notas e objetos = RASCUNHO. A confirmar com cada artista. */
+const ARTISTAS={
+prince:{faixas:["rockstar","sombras","consequencias"],id:"prince",nome:"Prince",sub:"The Rich",curto:"prince.",arq:"O Louco",frase:"Doido por música.",turno:"Noite",marca:"Olhos brancos",
+ corpo:"ficha/corpo2.webp",retrato:"ficha/retrato2.webp",
+ notas:[["Rima",8],["Presença",9],["Estilo",10],["Visão",8],["Rua",9]],
+ hist:"Vive a música como quem vive um filme. Transforma o próprio guarda-roupa em obra, pinta a jaqueta à mão e leva o caos para dentro da batida. Se a ideia é doida, é por aqui que ela começa.",
+ itens:[
+  {id:"fone",f:"ficha/fone.webp",nome:"Fone grande",desc:"Nunca sai do pescoço. A batida vem primeiro."},
+  {id:"corrente",f:"ficha/corrente.webp",nome:"Corrente fina",desc:"Prata fina, sempre à mostra."},
+  {id:"jaqueta",f:"ficha/jaqueta.webp",nome:"Jaqueta customizada",desc:"Pintada e costurada por ele. Cada remendo é uma história."},
+  {id:"isqueiro",f:"ficha/isqueiro.webp",nome:"Isqueiro",desc:"Faísca de ideia."},
+  {id:"maco",f:"ficha/maco.webp",nome:"Maço de cigarro",desc:"Companhia das madrugadas."},
+  {id:"tinta",f:"ficha/tinta.webp",nome:"Pincel e tinta",desc:"Customiza tudo o que veste."},
+  {id:"maca",f:"ficha/maca.webp",nome:"Maçã vermelha",desc:"Uma mordida, outra ideia."},
+  {id:"aneis",f:"ficha/aneis.webp",nome:"Anéis de prata",desc:"Prata nos dedos, sempre."}],
+ lig:[["fone","fone",.44,.21],["isqueiro","isqueiro",.37,.29],["jaqueta","jaqueta",.20,.39],["corrente","corrente",.49,.26],["aneis","anéis",.89,.29],["maco","maço",.75,.45]]},
+torres:{faixas:["rockstar","festa","sombras"],id:"torres",nome:"Torres",sub:"",curto:"torres.",arq:"O Menino Rei",frase:"Fez da igreja da rua uma catedral.",turno:"Madrugada",marca:"Coroa no peito",
+ corpo:"ficha/torres_corpo.webp",retrato:"ficha/torres_retrato.webp",
+ notas:[["Rima",10],["Presença",8],["Estilo",8],["Visão",9],["Rua",9]],
+ hist:"Comunicativo e extrovertido, rei por dentro e por fora. Cresceu na frente de uma igreja e decidiu que a rua também podia ter a sua catedral. Escreve de madrugada e entra no palco como quem já nasceu com a coroa.",
+ itens:[
+  {id:"coroa",f:"ficha/torres_coroa.webp",nome:"Coroa dourada",desc:"Pequena, bordada no peito. Quem é rei não precisa avisar."},
+  {id:"relogio",f:"ficha/torres_relogio.webp",nome:"Relógio de prata",desc:"Cada minuto de estúdio conta."},
+  {id:"moletom",f:"ficha/torres_jaqueta.webp",nome:"Jaqueta preta",desc:"O uniforme de quem trabalha de madrugada."},
+  {id:"colar",f:"ficha/torres_colar.webp",nome:"Colar da catedral",desc:"A miniatura da igreja da rua dele."},
+  {id:"caderno",f:"ficha/torres_caderno.webp",nome:"Caderno de letras",desc:"Onde cada verso nasce antes de virar música."},
+  {id:"tenis",f:"ficha/torres_tenis.webp",nome:"Tênis branco",desc:"Impecável, até o último degrau."},
+  {id:"microfone",f:"ficha/torres_microfone.webp",nome:"Microfone",desc:"O cetro do reinado."},
+  {id:"vela",f:"ficha/torres_vela.webp",nome:"Vela acesa",desc:"Luz de igreja. A calma antes do show."}],
+ lig:[["colar","colar",.56,.30],["moletom","jaqueta",.20,.45],["caderno","caderno",.27,.57],["coroa","coroa",.75,.31],["relogio","relógio",.88,.58],["tenis","tênis",.84,.92]]},
+lipeh:{faixas:["rockstar","festa","consequencias"],id:"lipeh",nome:"MC",sub:"Lipeh",curto:"o L.",arq:"O Cara da Vibe",frase:"É o L que traz a vibe.",turno:"Noite",marca:"Braço pro alto",
+ corpo:"ficha/lipeh_corpo.webp",retrato:"ficha/lipeh_retrato.webp",
+ notas:[["Rima",8],["Presença",10],["Estilo",9],["Visão",9],["Rua",8]],
+ hist:"Quando ele chega, o lugar muda de clima. Levanta o braço, puxa o coro e transforma qualquer cantinho em festa. Se a noite esfria, é o L que traz a vibe de volta.",
+ itens:[
+  {id:"bone",f:"ficha/lipeh_bone.webp",nome:"Boné desbotado",desc:"Aba curva, quase sempre por baixo do capuz."},
+  {id:"oculos",f:"ficha/lipeh_oculos.webp",nome:"Óculos de grau",desc:"Armação fina de metal. Enxerga a festa antes de ela começar."},
+  {id:"moletom",f:"ficha/lipeh_jaqueta.webp",nome:"Jaqueta jeans",desc:"Lavada, larga e com capuz. Quando ele tira o capuz, é hora do jogo."},
+  {id:"pochete",f:"ficha/lipeh_pochete.webp",nome:"Pochete preta",desc:"Cabe o essencial: letra, isqueiro e a chave do estúdio."},
+  {id:"corrente",f:"ficha/lipeh_corrente.webp",nome:"Corrente dourada",desc:"Pesada no peito, com o pingente sempre à mostra."},
+  {id:"relogio",f:"ficha/lipeh_relogio.webp",nome:"Relógio preto",desc:"Nunca atrasa pro palco."},
+  {id:"pulseira",f:"ficha/lipeh_pulseira.webp",nome:"Pulseira dourada",desc:"Brilha quando ele levanta o braço."},
+  {id:"caixa",f:"ficha/lipeh_caixa.webp",nome:"Caixinha de som",desc:"Onde ele está, tem música."}],
+ lig:[["bone","boné",.57,.08],["moletom","jaqueta",.28,.38],["pochete","pochete",.40,.58],["oculos","óculos",.65,.135],["corrente","corrente",.50,.235],["relogio","relógio",.93,.52]]},
+lazzaro:{faixas:["festa","sombras","consequencias"],id:"lazzaro",nome:"Lazzaro",sub:"",curto:"lz.",arq:"O Malandro Rebelde",frase:"Zona Ouro de SP.",turno:"Madrugada",marca:"LZ no peito",
+ corpo:"ficha/lazzaro_corpo.webp",retrato:"ficha/lazzaro_retrato.webp",
+ notas:[["Rima",9],["Presença",8],["Estilo",9],["Visão",8],["Rua",10]],
+ hist:"Não pede licença: entra. Sempre um passo à frente, de corrente no pescoço e a mente sempre acesa, carrega a Zona Oeste no peito. Para ele, regra é só um convite pra quebrar com estilo.",
+ itens:[
+  {id:"oculos",f:"ficha/lazzaro_jaqueta.webp",nome:"Corta-vento LZ",desc:"As iniciais no peito. A noite pode esfriar."},
+  {id:"bone",f:"ficha/lazzaro_bone.webp",nome:"Boné branco",desc:"Quase nunca na cabeça. Sempre na mão."},
+  {id:"dichavador",f:"ficha/lazzaro_dichavador.webp",nome:"Dichavador",desc:"Sempre no bolso. A pausa antes de a ideia vir."},
+  {id:"corrente",f:"ficha/lazzaro_corrente.webp",nome:"Corrente dourada",desc:"Zona Ouro de SP."},
+  {id:"baseado",f:"ficha/lazzaro_baseado.webp",nome:"Baseado",desc:"Guardado pro depois do corre. A mente fica acesa."},
+  {id:"moeda",f:"ficha/lazzaro_moeda.webp",nome:"Moeda dourada",desc:"Cara ou coroa? Ele já virou o jogo."},
+  {id:"baralho",f:"ficha/lazzaro_baralho.webp",nome:"Baralho e coringa",desc:"Sempre tem uma carta na manga."},
+  {id:"spray",f:"ficha/lazzaro_spray.webp",nome:"Spray amarelo",desc:"Assina o muro antes de assinar o contrato."}],
+ lig:[["oculos","jaqueta",.45,.105],["dichavador","dichavador",.20,.50],["moeda","moeda",.27,.58],["baseado","baseado",.68,.30],["corrente","corrente",.60,.25],["bone","boné",.90,.70]]},
+mosca:{faixas:["rockstar","festa","sombras","consequencias"],id:"mosca",nome:"m0sca",sub:"Produtor",curto:"m0.",arq:"O Arquiteto do Som",frase:"Fez a batida de tudo.",turno:"Madrugada",marca:"Braços fechados em tinta",
+ corpo:"ficha/mosca_corpo.webp",retrato:"ficha/mosca_retrato.webp",
+ notas:[["Beat",10],["Mix",9],["Ouvido",10],["Visão",9],["Rua",8]],
+ hist:"Zona Oeste, boné baixo e a cabeça sempre numa batida. Produziu a mixtape inteira e prefere o estúdio ao palco: primeiro vem o som, depois o nome. Quando a cabeça cansa, pega o skate e deixa a ideia chegar sozinha.",
+ itens:[
+  {id:"fone",f:"ficha/mosca_fone.webp",nome:"Fone de estúdio",desc:"No pescoço o dia todo. É onde a mixtape nasceu."},
+  {id:"notebook",f:"ficha/mosca_notebook.webp",nome:"Notebook",desc:"Cada faixa começou aqui, numa sessão aberta."},
+  {id:"controlador",f:"ficha/mosca_controlador.webp",nome:"Controlador de pads",desc:"Onde a batida ganha mão."},
+  {id:"monitor",f:"ficha/mosca_monitor.webp",nome:"Monitor de áudio",desc:"Se soa bem aqui, soa bem em qualquer lugar."},
+  {id:"skate",f:"ficha/mosca_skate.webp",nome:"Skate",desc:"Pra limpar a cabeça entre um beat e outro."},
+  {id:"guitarra",f:"ficha/mosca_guitarra.webp",nome:"Guitarra",desc:"A cordinha escondida em meio ao trap."},
+  {id:"bone",f:"ficha/mosca_bone.webp",nome:"Boné desbotado",desc:"Já viu mais madrugadas que muita gente."},
+  {id:"caderno",f:"ficha/mosca_caderno.webp",nome:"Caderno de beats",desc:"Ideias de batida que ainda não viraram nada. Ainda."}],
+ lig:[["bone","boné",.52,.05],["guitarra","guitarra",.10,.38],["skate","skate",.20,.95],["fone","fone",.50,.19],["notebook","notebook",.58,.32],["controlador","pads",.84,.55]]}
+};
+
+/* versão das imagens (evita cache antigo) */
+Object.values(ARTISTAS).forEach(a=>{const v=s=>s+"?v=2215";a.corpo=v(a.corpo);a.retrato=v(a.retrato);a.itens.forEach(i=>i.f=v(i.f))});
+/* personagens em render: selecao, fichas e porao */
+Object.keys(ARTISTAS).forEach(k=>{const a=ARTISTAS[k];a.palco=a.corpo="palco/"+k+".webp?v=3";a.retrato="palco/"+k+"_retrato.webp?v=3"});
+/* video girando na selecao: caixa do corpo no primeiro quadro (cx, topo e base em pixels de 512x1120) */
+const GIRA={mosca:{cx:.5059,topo:64,base:1080},torres:{cx:0.4922,topo:136,base:1076},prince:{cx:.4941,topo:114,base:1072},lipeh:{cx:.4668,topo:56,base:1064},lazzaro:{cx:.5117,topo:134,base:1076}};
+Object.keys(GIRA).forEach(k=>{ARTISTAS[k].palco="palco/"+k+"_sel.webp?v=4";GIRA[k].v="palco/"+k+"_gira.mp4?v=4"});
+/* pontos do corpo (pose nova) onde cada fio da ficha prende */
+const PONTOS={
+ torres:{colar:[.5,.28],moletom:[.2,.4],caderno:[.3,.58],coroa:[.62,.275],relogio:[.92,.5],tenis:[.8,.97]},
+ prince:{fone:[.42,.2],isqueiro:[.06,.55],jaqueta:[.2,.4],corrente:[.5,.26],aneis:[.95,.56],maco:[.7,.6]},
+ lipeh:{bone:[.5,.05],moletom:[.2,.34],pochete:[.32,.56],oculos:[.57,.092],corrente:[.5,.265],relogio:[.91,.49]},
+ lazzaro:{oculos:[.24,.36],dichavador:[.3,.58],moeda:[.05,.57],baseado:[.68,.42],corrente:[.54,.25],bone:[.95,.58]},
+ mosca:{bone:[.52,.05],guitarra:[.05,.56],skate:[.2,.97],fone:[.5,.19],notebook:[.58,.32],controlador:[.95,.56]}};
+Object.keys(PONTOS).forEach(k=>ARTISTAS[k].lig.forEach(l=>{const p=PONTOS[k][l[0]];if(p){l[2]=p[0];l[3]=p[1]}}));
+</script><script>/* Guarda no aparelho o que e pesado (motor e jogos), para baixar uma vez so. DISCO.pega(url, total, conta) -> Uint8Array */
+const DISCO = (() => {
+  const NOME = "nova-escola-1", abre = () => window.caches ? caches.open(NOME).catch(() => null) : Promise.resolve(null), indo = {};
+  const limpa = async (c, u) => { /* apaga a versao velha do mesmo arquivo */ const a = new URL(u, location.href); for (const k of await c.keys()) { const b = new URL(k.url); if (b.pathname === a.pathname && b.search !== a.search) await c.delete(k) } };
+  function pega(u, total = 0, conta) {
+    const x = new URL(u, location.href).href; if (indo[x]) { conta && indo[x].f.push(conta); return indo[x].p } const f = conta ? [conta] : [], diz = n => f.forEach(q => q(n));
+    const p = (async () => {
+      const c = await abre(); if (c) { const r = await c.match(x).catch(() => null); if (r) { const b = new Uint8Array(await r.arrayBuffer()); if (!total || b.length === total) { diz(1); return b } await c.delete(x) } }
+      let r, e0; for (let t = 0; t < 3; t++) { try { r = await fetch(x); if (r.ok) break; e0 = Error(u.split("/").pop() + " deu " + r.status) } catch (e) { e0 = e } r = null; await new Promise(k => setTimeout(k, 700 * (t + 1))) } if (!r) throw e0;
+      let o; if (!r.body || !r.body.getReader) o = new Uint8Array(await r.arrayBuffer()); else { const l = r.body.getReader(), ps = []; let n = 0; for (;;) { const { done, value } = await l.read(); if (done) break; ps.push(value); n += value.length; total && diz(Math.min(.999, n / total)) } o = new Uint8Array(n); let k = 0; for (const q of ps) { o.set(q, k); k += q.length } }
+      if (c) try { await limpa(c, x); await c.put(x, new Response(o.slice(0).buffer, { headers: { "Content-Type": "application/octet-stream" } })) } catch (e) { } diz(1); return o
+    })(); indo[x] = { p, f }; p.catch(() => { }).finally(() => { delete indo[x] }); return p }
+  return { pega, tem: async u => { const c = await abre(); return !!(c && await c.match(new URL(u, location.href).href).catch(() => null)) } };
+})();
+</script><script>/* Som do menu: beats da noite abafados pela parede + barulhos de menu feitos na hora */
+const SOM = (() => {
+  let c = null, mus, fil, fx, cv, atual = -1, laco = null, nb = null, vol = 1; const B = {}, INI = .2, DUR = [20.2105, 14.2222, 13.1507, 14.2222];
+  const abre = () => { if (c) { c.state !== "running" && c.resume().catch(() => { }); return } try { if (navigator.audioSession) navigator.audioSession.type = "playback" } catch (e) { } try { c = new (window.AudioContext || webkitAudioContext)() } catch (e) { return }
+    mus = c.createGain(); fil = c.createBiquadFilter(); fil.type = "lowpass"; fil.frequency.value = 520; fil.Q.value = .9; fx = c.createGain(); fx.gain.value = .5; const k = c.createDynamicsCompressor(); k.threshold.value = -9; k.ratio.value = 4; mus.gain.value = 0; mus.connect(fil); fil.connect(k); fx.connect(k); k.connect(c.destination);
+    const n = c.sampleRate * 1.4 | 0, ir = c.createBuffer(2, n, c.sampleRate); for (let q = 0; q < 2; q++) { const d = ir.getChannelData(q); for (let i = 0; i < n; i++)d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3.2) } cv = c.createConvolver(); cv.buffer = ir; const e = c.createGain(); e.gain.value = .34; fx.connect(cv); fil.connect(cv); cv.connect(e); e.connect(k);
+    nb = c.createBuffer(1, c.sampleRate, c.sampleRate); const d = nb.getChannelData(0); for (let i = 0; i < d.length; i++)d[i] = Math.random() * 2 - 1; c.resume().catch(() => { }) };
+  const nota = (f0, f1, t, tp, v, q = 0) => { const o = c.createOscillator(), g = c.createGain(), a = c.currentTime + q; o.type = tp; o.frequency.setValueAtTime(f0, a); o.frequency.exponentialRampToValueAtTime(f1, a + t); g.gain.setValueAtTime(0, a); g.gain.linearRampToValueAtTime(v, a + .004); g.gain.exponentialRampToValueAtTime(.0006, a + t); o.connect(g).connect(fx); o.start(a); o.stop(a + t + .02) };
+  const chia = (t, f, v, q = 0, tp = "bandpass", Q = 1.2) => { const s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(), a = c.currentTime + q; s.buffer = nb; s.loop = true; b.type = tp; b.frequency.value = f; b.Q.value = Q; g.gain.setValueAtTime(v, a); g.gain.exponentialRampToValueAtTime(.0006, a + t); s.connect(b).connect(g).connect(fx); s.start(a, Math.random() * .5); s.stop(a + t + .02) };
+  const F = {
+    anda: () => { nota(620, 410, .045, "square", .10); chia(.03, 3200, .22) },
+    sim: () => { nota(196, 98, .24, "triangle", .7); nota(392, 392, .10, "square", .11); nota(587, 587, .22, "square", .10, .07); chia(.06, 1800, .3) },
+    volta: () => { nota(392, 330, .08, "square", .10); nota(247, 196, .16, "square", .10, .06) },
+    nao: () => { nota(140, 120, .12, "square", .14); nota(140, 110, .14, "square", .14, .12) },
+    armario: () => { chia(.09, 900, .7); chia(.28, 2600, .26, .01, "bandpass", 5);[211, 433, 1130, 1873].forEach((f, i) => nota(f, f * .985, .34 - i * .06, "triangle", .22 / (i + 1))) },
+    porta: () => { chia(.9, 340, .9, 0, "lowpass", .7); nota(58, 38, .8, "sine", 1);[173, 367, 911].forEach((f, i) => nota(f, f * .97, .5, "triangle", .16 / (i + 1), .05)) },
+    comeca: () => { nota(82, 41, 1.5, "sine", 1.1); chia(1.1, 500, .5, 0, "lowpass", .7);[196, 294, 392, 587].forEach((f, i) => nota(f, f, 1.1, "square", .06, .05 * i)) },
+    salvou: () => { nota(880, 880, .07, "square", .07); nota(1175, 1175, .16, "square", .07, .08) } };
+  const toca = n => { if (c && c.state === "running" && F[n]) try { F[n]() } catch (e) { } };
+  const pega = k => B[k] || (B[k] = fetch("som/m" + k + ".mp3").then(r => { if (!r.ok) throw r.status; return r.arrayBuffer() }).then(a => c.decodeAudioData(a)).catch(e => { B[k] = null; throw e }));
+  let vez = 0; async function musica(k, perto = 0) { if (!c) return; const corte = [520, 1150, 19000][perto]; fil.frequency.setTargetAtTime(corte, c.currentTime, perto === 2 ? .35 : .25); mus.gain.setTargetAtTime([.62, .74, .9][perto] * vol, c.currentTime, .2); if (k === atual) return; atual = k; const eu = ++vez, velho = laco; try { const b = await pega(k); if (eu !== vez) return; const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.loop = true; s.loopStart = INI; s.loopEnd = INI + DUR[k]; g.gain.value = 0; g.gain.setTargetAtTime(1, c.currentTime, .16); s.connect(g); g.connect(mus); s.start(0, INI); laco = { s, g } } catch (e) { atual = -1; return } if (velho) { velho.g.gain.setTargetAtTime(0, c.currentTime, .12); velho.s.stop(c.currentTime + .7) } }
+  const cala = (t = .2) => { if (c) mus.gain.setTargetAtTime(0, c.currentTime, t) };
+  document.addEventListener("visibilitychange", () => { if (!c) return; document.hidden ? c.suspend().catch(() => { }) : c.resume().catch(() => { }) });
+  return { abre, toca, musica, cala, set vol(v) { vol = v; if (c) mus.gain.setTargetAtTime(.66 * v, c.currentTime, .1) }, get vol() { return vol }, get c() { return c } };
+})();
+</script><script>/* Cena em filme entre duas fases. Toca no mesmo toque do botao (no iPhone, so assim o som sai) e depois abre a proxima fase.
+   nePonte({src, capa, leg:[[de, ate, "texto"]], vai:"url"})  |  nePonte.prepara(src) baixa antes, sem tocar */
+(() => {
+  const css = document.createElement("style"); css.textContent = `
+#nePonte{position:fixed;inset:0;z-index:90;background:#000;opacity:0;transition:opacity .45s;overflow:hidden;touch-action:manipulation}
+#nePonte.on{opacity:1}#nePonte video{position:absolute;inset:0;width:100%;height:100%;opacity:1;visibility:visible;object-fit:cover}
+#nePonte .fundo{filter:blur(38px) brightness(.38);transform:scale(1.15);display:none}
+@media(min-aspect-ratio:74/100){#nePonte .cena{object-fit:contain}#nePonte .fundo{display:block}}
+#nePonte p{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);margin:0 auto;padding:0 26px;max-width:560px;text-align:center;font:700 clamp(23px,6.4vw,30px)/1.2 "Barlow Condensed","Barlow",system-ui,sans-serif;color:#f6edd6;-webkit-text-stroke:5px #0b0705;paint-order:stroke fill;text-shadow:2px 3px 0 rgba(0,0,0,.6);opacity:0;transition:opacity .22s;text-wrap:balance}
+#nePonte p.on{opacity:1}#nePonte p b{color:#ff4300;font-weight:700}
+#nePonte button{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:2;min-height:48px;min-width:48px;padding:12px 16px;background:none;border:0;clip-path:none;color:#f6edd6;-webkit-text-stroke:4px #0b0705;paint-order:stroke fill;font:700 21px "Barlow Condensed","Barlow",system-ui,sans-serif;cursor:pointer}
+#nePonte .preto{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s}#nePonte.sai .preto{opacity:1}`;
+  const pronto = {};
+  const nePonte = o => {
+    if (document.getElementById("nePonte")) return; css.isConnected || document.head.append(css);
+    const d = document.createElement("div"), v = pronto[o.src] || document.createElement("video"), f = document.createElement("canvas"), p = document.createElement("p"), b = document.createElement("button"), k = document.createElement("div");
+    d.id = "nePonte"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cena"); v.className = "cena"; v.playsInline = true; v.setAttribute("playsinline", ""); if (!v.src) v.src = o.src;
+    p.setAttribute("aria-live", "polite"); b.type = "button"; b.textContent = "Pular"; k.className = "preto"; f.className = "fundo"; f.width = 27; f.height = 48; f.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; d.append(f, v, k, p, b); document.body.append(d); void d.offsetWidth; d.classList.add("on");
+    let foi = false, parado = 0, ult = -1; const g = f.getContext("2d"), sai = () => { if (foi) return; foi = true; clearInterval(r); d.classList.add("sai"); p.className = ""; const z = setInterval(() => { v.volume = Math.max(0, v.volume - .12) }, 50); setTimeout(() => { clearInterval(z); v.pause(); if (o.vai) location.href = o.vai; else { d.remove(); removeEventListener("keydown", tec); o.fim && o.fim() } }, 560) };
+    const r = setInterval(() => { const t = v.currentTime, l = (o.leg || []).find(l => t >= l[0] && t < l[1]); if (l && p.dataset.t !== l[2]) { p.innerHTML = l[2]; p.dataset.t = l[2] } p.className = l ? "on" : ""; if (f.offsetWidth && v.readyState > 1) g.drawImage(v, 0, 0, 27, 48);
+      parado = t === ult && !document.hidden ? parado + 1 : 0; ult = t; if (parado > 75) sai() /* 9 s sem andar: internet ruim, segue para o jogo */ }, 120);
+    v.onended = v.onerror = sai; b.onclick = sai; const tec = e => { if (e.key === "Escape") { e.stopImmediatePropagation(); sai() } }; addEventListener("keydown", tec, true);
+    document.addEventListener("visibilitychange", () => { if (foi) return; document.hidden ? v.pause() : v.play().catch(() => { }) });
+    v.currentTime = 0; v.play().catch(() => { v.muted = true; v.play().catch(sai) });
+  };
+  nePonte.prepara = s => { if (pronto[s]) return; const v = document.createElement("video"); v.preload = "auto"; v.playsInline = true; v.setAttribute("playsinline", ""); v.src = s; v.load(); pronto[s] = v };
+  window.nePonte = nePonte;
+})();
+</script><script>/* A escola em 3D: poucos poligonos, luz por vertice, texturas pequenas. Sem biblioteca nenhuma.
+   CENA.abre(canvas, base) carrega; CENA.vai(pose, seg) move a camera; CENA.artista / CENA.porta mudam o que aparece. Coordenadas: x direita, y para dentro da escola, z altura. */
+const CENA = (() => {
+  let g, cv, P = {}, T = {}, M = [], J, base = "", W = 1, H = 1, tempo = 0, ant = 0, roda = false, parado = false, naAbertura = true;
+  const lp = (a, b, k) => a + (b - a) * k, lim = (x, a, b) => Math.max(a, Math.min(b, x)), suave = x => { x = lim(x, 0, 1); return x * x * x * (x * (x * 6 - 15) + 10) };
+  /* ---------- matrizes ---------- */
+  const mul = (a, b) => { const o = new Float32Array(16); for (let i = 0; i < 4; i++)for (let j = 0; j < 4; j++) { let s = 0; for (let k = 0; k < 4; k++)s += a[k * 4 + j] * b[i * 4 + k]; o[i * 4 + j] = s } return o };
+  const persp = (fy, as, n, f, sy) => { const t = 1 / Math.tan(fy / 2); return new Float32Array([t / as, 0, 0, 0, 0, t, 0, 0, 0, -sy, (f + n) / (n - f), -1, 0, 0, 2 * f * n / (n - f), 0]) };
+  const olha = (e, c) => { let z = [e[0] - c[0], e[1] - c[1], e[2] - c[2]], n = Math.hypot(...z); z = z.map(q => q / n); let x = [z[2], 0, -z[0]]; n = Math.hypot(...x); x = x.map(q => q / n); const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]]; return new Float32Array([x[0], y[0], z[0], 0, x[1], y[1], z[1], 0, x[2], y[2], z[2], 0, -(x[0] * e[0] + x[1] * e[1] + x[2] * e[2]), -(y[0] * e[0] + y[1] * e[1] + y[2] * e[2]), -(z[0] * e[0] + z[1] * e[1] + z[2] * e[2]), 1]) };
+  const gl3 = p => [p[0], p[2], -p[1]];
+  /* ---------- programas ---------- */
+  const VS = `#version 300 es
+precision highp float;in vec3 p;in vec2 u;in vec4 c;uniform mat4 m;uniform mat4 mo;uniform float pisca,espelho;out vec2 vu;out vec3 vc;out float vd;out float vy;
+void main(){vec4 q=mo*vec4(p,1.);vy=q.y;q.y*=espelho;gl_Position=m*q;vu=vec2(u.x,1.-u.y);vec4 k=pow(c,vec4(1.6))*2.;vc=k.rgb+k.a*pisca*vec3(.80,1.,.74);vd=gl_Position.w;}`;
+  const FS = `#version 300 es
+precision highp float;in vec2 vu;in vec3 vc;in float vd;in float vy;uniform sampler2D t;uniform vec4 cor;uniform vec4 nev;uniform float alfa,corta;out vec4 o;
+void main(){if(corta>.5&&vy<.0)discard;vec4 q=texture(t,vu);if(q.a<alfa)discard;vec3 k=q.rgb*vc*cor.rgb;k=mix(k,nev.rgb,clamp(1.-exp(-max(vd-3.,0.)*nev.a),0.,.92));o=vec4(k,cor.a*(alfa>0.?1.:1.));}`;
+  const VB = `#version 300 es
+precision highp float;uniform mat4 m;uniform vec3 o,dx,dy;uniform vec4 uv;uniform float espelho;out vec2 u;out vec2 w;void main(){vec2 k=vec2(float(gl_VertexID&1),float(gl_VertexID>>1));w=k;vec3 q=o+dx*k.x+dy*k.y;q.y*=espelho;gl_Position=m*vec4(q,1.);u=vec2(mix(uv.x,uv.z,k.x),mix(uv.y,uv.w,1.-k.y));}`;
+  const FB = `#version 300 es
+precision highp float;in vec2 u;in vec2 w;uniform sampler2D t;uniform vec4 cor,luz;uniform int modo;out vec4 o;
+void main(){vec4 q;if(modo==1){vec3 c=texture(t,vec2(clamp(u.x,.004,.996)*.5,u.y)).rgb;float a=smoothstep(.05,.94,texture(t,vec2(clamp(u.x,.004,.996)*.5+.5,u.y)).r);q=vec4(min(c,vec3(a))/max(a,.02),a);}else q=texture(t,u);
+ if(modo==3){float b=1.-smoothstep(.1,1.,length((w-.5)*2.));o=vec4(0.,0.,0.,b*cor.a);return;}
+ if(modo==2){float b=(1.-smoothstep(.0,.5,length((w-.5)*vec2(1.,1.))));o=vec4(cor.rgb*b*b,1.)*cor.a;return;}
+ vec3 k=q.rgb*cor.rgb+q.rgb*luz.rgb*smoothstep(.25,1.,w.y)*luz.a;o=vec4(k,1.)*q.a*cor.a;}`;
+  function prog(v, f) { const s = (t, c) => { const o = g.createShader(t); g.shaderSource(o, c); g.compileShader(o); if (!g.getShaderParameter(o, g.COMPILE_STATUS)) throw Error(g.getShaderInfoLog(o)); return o }, p = g.createProgram(); g.attachShader(p, s(g.VERTEX_SHADER, v)); g.attachShader(p, s(g.FRAGMENT_SHADER, f)); ["p", "u", "c"].forEach((n, i) => g.bindAttribLocation(p, i, n)); g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p)); const u = {}; for (let i = 0; i < g.getProgramParameter(p, g.ACTIVE_UNIFORMS); i++) { const a = g.getActiveUniform(p, i); u[a.name] = g.getUniformLocation(p, a.name) } return { p, u } }
+  function textura(im, rep, mip = true) { const t = g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, im); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, mip ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR); const r = rep ? g.REPEAT : g.CLAMP_TO_EDGE; g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, r); g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, r); if (mip) g.generateMipmap(g.TEXTURE_2D); return t }
+  const imagem = (u, t = 3) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => t ? setTimeout(() => imagem(u, t - 1).then(ok, no), 500 * (4 - t)) : no(Error("não abriu " + u)); i.src = u });
+  const menor = (i, w) => { const k = Math.min(1, w / i.width), c = document.createElement("canvas"); c.width = Math.round(i.width * k); c.height = Math.round(i.height * k); c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); return c };
+  function malha(buf, j, tipo) { return j.mat.map(m => { const a = g.createVertexArray(), v = g.createBuffer(), i = g.createBuffer(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, v); g.bufferData(g.ARRAY_BUFFER, new Uint8Array(buf, m.v[0], m.v[1] * 20), g.STATIC_DRAW); [0, 1, 2].forEach(k => g.enableVertexAttribArray(k)); g.vertexAttribPointer(0, 3, g.SHORT, false, 20, 0); g.vertexAttribPointer(1, 2, g.FLOAT, false, 20, 8); g.vertexAttribPointer(2, 4, g.UNSIGNED_BYTE, true, 20, 16); g.bindBuffer(g.ELEMENT_ARRAY_BUFFER, i); g.bufferData(g.ELEMENT_ARRAY_BUFFER, new Uint16Array(buf, m.i[0], m.i[1]), g.STATIC_DRAW); g.bindVertexArray(null); return { a, n: m.i[1], m: m.m } }) }
+  /* ---------- carga ---------- */
+  const MATS = ["parede", "piso", "teto", "armario", "armario2", "fundoarm", "metal", "madeira", "tubo", "mural", "fachada", "tijolo", "janela", "janelaon", "asfalto", "calcada", "grade", "letra", "lado", "placas", "relogio", "lixo", "ceu", "brilho"];
+  async function abre(canvas, pasta, conta) {
+    cv = canvas; base = pasta; g = cv.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "default" }); if (!g) throw Error("sem WebGL 2");
+    P.m = prog(VS, FS); P.b = prog(VB, FB); let n = 0; const mais = x => { conta && conta(++n / (MATS.length + 2)); return x };
+    const [j, b] = await Promise.all([fetch(base + "escola.json" + V_).then(r => r.json()).then(mais), fetch(base + "escola.bin" + V_).then(r => r.arrayBuffer()).then(mais), ...MATS.map(m => imagem(base + m + ".webp" + V_).then(i => { T[m] = textura(i, m !== "brilho"); mais() }))]);
+    J = j; M = malha(b, j); { const c = document.createElement("canvas"); c.width = c.height = 2; const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 2, 2); T.branco = textura(c, true); x.fillStyle = "#4c7a3c"; x.fillRect(0, 0, 2, 2); T.folha = textura(c, true); x.fillStyle = "#0a0810"; x.fillRect(0, 0, 2, 2); T.lado2 = textura(c, true) }
+    tam(); addEventListener("resize", tam); roda = true; requestAnimationFrame(quadro);
+  }
+  let V_ = "", escala = 1.3;
+  function tam() { const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(devicePixelRatio || 1, escala); W = cv.width = Math.max(2, Math.round(w * k)); H = cv.height = Math.max(2, Math.round(h * k)) }
+  /* ---------- camera ----------  pose: de, para, l (largura que precisa caber no alvo), a (altura), sy (desloca o centro da tela) */
+  const POSE = {
+    rua: () => ({ de: [-1.6, -24.5, 1.15], para: [0, -.8, 6.2], l: 7.1, a: 12.6, sy: 0 }),
+    titulo: () => ({ de: [.35, -19.5, .75], para: [0, -.8, 6.35], l: 6.9, a: 14.7, sy: -.012 }),
+    porta: () => ({ de: [0, -5.2, 1.35], para: [0, 6, 1.5], l: 3.6, a: 3.4, sy: 0 }),
+    menu: () => ({ de: [.62, .95, 1.5], para: [-.14, 7.2, 1.42], l: 2.35, a: 5.2, sy: .02 }),
+    artista: () => { const y = J.lug[S.lug]; return { de: [1.62, y - .22, 1.32], para: [-.75, y + .02, .98], l: 1.2, a: 3.34, sy: .37 } },
+    ficha: () => { const y = J.lug[S.lug]; return { de: [1.2, y - .75, 1.5], para: [-.75, y + .16, 1.30], l: .98, a: 1.7, sy: .42 } },
+    noite: () => { const y = J.portas[S.porta]; return { de: [-.96, y, 1.45], para: [1.9, y, 1.42], l: 1.86, a: 3.75, sy: .34 } },
+    entra: () => { const y = J.portas[S.porta]; return { de: [1.35, y, 1.5], para: [2.9, y, 1.45], l: 1.5, a: 1.6, sy: .1 } },
+    cartao: () => ({ de: [-.35, 1.1, 1.62], para: [-1.9, 2.15, 1.72], l: 1.5, a: 2.1, sy: .1 }),
+    fim: () => ({ de: [.1, 17.2, 1.45], para: [0, 25, 1.7], l: 2.4, a: 3.6, sy: 0 })
+  };
+  const S = { lug: 0, porta: 0, hora: 0, foco: 0 }, C = { de: [0, -24, 1], para: [0, 0, 6], fy: .8, sy: 0 }; let mov = null, nome = "rua", deriva = 1;
+  const alvo = n => { const p = POSE[n](), as = W / H, d = Math.hypot(p.para[0] - p.de[0], p.para[1] - p.de[1], p.para[2] - p.de[2]), fy = Math.max(2 * Math.atan(p.l / 2 / d / as), 2 * Math.atan(p.a / 2 / d)); const larga = lim((as - .75) / .6, 0, 1); return { de: p.de, para: p.para, fy: Math.min(fy, 1.75), sy: p.sy * (1 - larga) } };
+  function vai(n, seg = 1.1, via) { nome = n; const b = alvo(n); if (!seg) { Object.assign(C, JSON.parse(JSON.stringify(b))); mov = null; return Promise.resolve() } return new Promise(ok => { mov = { a: { de: [...C.de], para: [...C.para], fy: C.fy, sy: C.sy }, n, t0: performance.now(), seg, ok, via } }) }
+  function anda(t) { const m = mov, b = alvo(nome), x = (A, B, k) => A.map((q, i) => lp(q, B[i], k)); if (m) { const k = suave((t - m.t0) / 1000 / m.seg); if (m.via) { const v = POSE[m.via](), u = 1 - k; C.de = m.a.de.map((q, i) => u * u * q + 2 * u * k * v.de[i] + k * k * b.de[i]); const k2 = suave((t - m.t0) / 1000 / m.seg * 1.08); C.para = m.a.para.map((q, i) => (1 - k2) * (1 - k2) * q + 2 * (1 - k2) * k2 * v.para[i] + k2 * k2 * b.para[i]) } else { C.de = x(m.a.de, b.de, k); C.para = x(m.a.para, b.para, k) } C.fy = lp(m.a.fy, b.fy, k); C.sy = lp(m.a.sy, b.sy, k); if (k >= 1) { mov = null; m.ok() } } else { C.de = b.de; C.para = b.para; C.fy = b.fy; C.sy = b.sy } }
+  /* ---------- pecas soltas: artista, capas, brilhos ---------- */
+  const gente = {}; /* id -> {t: textura parada, cx, topo, base} */ const capas = {};
+  function poeGente(id, url, caixa) { gente[id] = { cx: caixa.cx, topo: caixa.topo, base: caixa.base, t: null }; imagem(url).then(i => gente[id].t = textura(i, false)) }
+  function poeCapa(k, fundo, frente) { const c = capas[k] = capas[k] || {}; if (c.f !== fundo) { c.f = fundo; imagem(fundo).then(i => { if (c.f === fundo) { const a = c.tf; c.tf = textura(menor(i, 640), false); a && g.deleteTexture(a) } }) } if (c.p !== frente) { c.p = frente; imagem(frente).then(i => { if (c.p === frente) { const a = c.tp; c.tp = textura(menor(i, 720), false); a && g.deleteTexture(a) } }) } }
+  let vid = null, tv = null, vidDe = "", vidOk = false; const video = (v, id) => { vid = v; vidDe = id; vidOk = false };
+  function carta(tex, o, dx, dy, uv, cor, luz, modo, esp = 1) { const b = P.b; g.uniform3fv(b.u.o, gl3(o)); g.uniform3fv(b.u.dx, gl3(dx)); g.uniform3fv(b.u.dy, gl3(dy)); g.uniform4fv(b.u.uv, uv); g.uniform4fv(b.u.cor, cor); g.uniform4fv(b.u.luz, luz); g.uniform1i(b.u.modo, modo); g.uniform1f(b.u.espelho, esp); g.bindTexture(g.TEXTURE_2D, tex); g.drawArrays(g.TRIANGLE_STRIP, 0, 4) }
+  const ALTO = { torres: 1.78, prince: 1.80, mosca: 1.80, lipeh: 1.78, lazzaro: 1.76 };
+  function pessoa(id, x, y, esp, a = 1, esc = 1, sombra = true) {
+    const q = gente[id]; if (!q || !q.t) return; const dxy = [C.de[0] - x, C.de[1] - y], n = Math.hypot(...dxy); a *= Math.min(1, Math.max(0, (n - .85) / .45)); if (a <= 0) return; const r = [-dxy[1] / n, dxy[0] / n, 0], A = (ALTO[id] || 1.78) * esc, usa = vidDe === id && vidOk; const ind = [1, 1, 1];
+    if (sombra && esp > 0) carta(T.branco, [x - r[0] * .5 - .0, y - r[1] * .5 - .0, .012].map((v, i) => v + [-.36 * (-r[1]), -.36 * r[0], 0][i]), [r[0], r[1], 0], [-r[1] * .72, r[0] * .72, 0], [0, 0, 1, 1], [0, 0, 0, .62], [0, 0, 0, 0], 3);
+    if (usa) { const alt = q.base - q.topo, HH = A * 1120 / alt, L = HH * 512 / 1120, z0 = -(1120 - q.base) / alt * A; carta(tv, [x - r[0] * L * q.cx, y - r[1] * L * q.cx, z0], [r[0] * L, r[1] * L, 0], [0, 0, HH], [0, 0, 1, 1], [ind[0] * .96, ind[1] * .98, ind[2] * .94, a], [.10, .13, .08, 1], 1, esp) }
+    else { const L = A * 344 / 940; carta(q.t, [x - r[0] * L / 2, y - r[1] * L / 2, 0], [r[0] * L, r[1] * L, 0], [0, 0, A], [0, 0, 1, 1], [.96, .98, .94, a], [.10, .13, .08, 1], 0, esp) }
+  }
+  /* ---------- quadro ---------- */
+  const ID = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), MM = new Float32Array([.001, 0, 0, 0, 0, .001, 0, 0, 0, 0, .001, 0, 0, 0, 0, 1]); let pisca = 1, px = 0, py = 0, tx = 0, ty = 0;
+  const HORAC = [[1, .20, .05], [1, .10, .55], [.15, .45, 1], [1, .55, .2]];
+  let extra = null;
+  function quadro(t) {
+    if (!roda) return; requestAnimationFrame(quadro); if (parado || document.hidden) { ant = t; return } const dt = Math.min(.05, (t - ant) / 1000); ant = t; tempo += dt; anda(t);
+    px += (tx - px) * Math.min(1, dt * 3); py += (ty - py) * Math.min(1, dt * 3);
+    { const q = tempo % 7.3; pisca = q > 6.2 && q < 6.95 ? (Math.sin(q * 71) > .1 ? 1 : .12) : 1 }
+    const fora = C.de[1] < -.2, vivo = deriva, de = [C.de[0] + (Math.sin(tempo * .43) * .035 + px * .09) * vivo * (fora ? 5 : 1), C.de[1] + (fora ? 0 : Math.cos(tempo * .37) * .02) * vivo, C.de[2] + (Math.sin(tempo * .61) * .014 - py * .05) * vivo * (fora ? 3 : 1)];
+    const pr = persp(C.fy, W / H, .05, 90, C.sy), vista = olha(gl3(de), gl3(C.para)), m = mul(pr, vista), dentro = C.de[1] > -9;
+    if (vid && vid.readyState > 1 && !vid.paused) { if (!tv) { tv = g.createTexture(); g.bindTexture(g.TEXTURE_2D, tv); for (const [a, b] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, a, b) } g.bindTexture(g.TEXTURE_2D, tv); try { g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, vid); vidOk = true } catch (e) { } }
+    g.viewport(0, 0, W, H); g.disable(g.BLEND); g.enable(g.DEPTH_TEST); g.depthMask(true); const n0 = fora ? [.16, .06, .20] : [.030, .034, .026]; g.clearColor(...n0, 1); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.activeTexture(g.TEXTURE0);
+    const nev = fora ? [.30, .12, .28, .004] : [.035, .045, .032, .035];
+    const mundo = (esp, quais) => { const q = P.m; g.useProgram(q.p); g.uniformMatrix4fv(q.u.m, false, m); g.uniformMatrix4fv(q.u.mo, false, MM); g.uniform1f(q.u.pisca, pisca); g.uniform1f(q.u.espelho, esp); g.uniform1f(q.u.corta, esp < 0 ? 1 : 0); g.uniform4fv(q.u.nev, nev); for (const k of M) { if (!quais(k.m)) continue; const gr = k.m === "grade"; g.uniform1f(q.u.alfa, gr ? .5 : 0); g.uniform4f(q.u.cor, 1, 1, 1, k.m === "piso" ? .80 : 1); g.bindTexture(g.TEXTURE_2D, T[k.m] || T.branco); g.bindVertexArray(k.a); g.drawElements(g.TRIANGLES, k.n, g.UNSIGNED_SHORT, 0) } g.bindVertexArray(null) };
+    const solto = () => { const b = P.b; g.useProgram(b.p); g.uniformMatrix4fv(b.u.m, false, m) };
+    /* ceu */
+    if (fora) { solto(); g.depthMask(false); carta(T.ceu, [-58, 38, -4.5], [116, 0, 0], [0, 0, 58], [.0, 0, 1, 1], [1, 1, 1, 1], [0, 0, 0, 0], 0); g.depthMask(true) }
+    const capasF = esp => { solto(); for (let k = 0; k < 4; k++) { const c = capas[k], y = J.portas[k]; if (!c || !c.tf) continue; g.disable(g.BLEND); const L = 3.5, A = L * 1.2; carta(c.tf, [2.95, y + L / 2, -.62], [0, -L, 0], [0, 0, A], [0, 0, 1, 1], [.92, .92, .92, 1], [0, 0, 0, 0], 0, esp); if (c.tp) { g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); g.depthMask(false); const Z = 3.02, B = Z * 1.2, bal = Math.sin(tempo * 1.1 + k) * .012; carta(c.tp, [2.28, y + Z / 2 + .0, -.42 + bal * .4], [0, -Z, 0], [0, 0, B], [0, 0, 1, 1], [1, 1, 1, 1], [0, 0, 0, 0], 0, esp); g.depthMask(true); g.disable(g.BLEND) } } };
+    const quem = esp => { solto(); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE_MINUS_SRC_ALPHA); if (nome === "menu" || (mov && S.solo)) pessoa(S.eu, .36, 5.0, esp); if (["artista", "ficha"].includes(nome) || (mov && S.fila)) { const L = S.ordem.map((id, i) => [id, J.lug[i]]).sort((a, b) => Math.abs(b[1] - C.de[1]) - Math.abs(a[1] - C.de[1])); for (const [id, y] of L) pessoa(id, -.78, y, esp, 1) } g.disable(g.BLEND) };
+    if (dentro) { /* reflexo no piso encerado */ g.frontFace(g.CW); mundo(-1, k => !["piso", "asfalto", "calcada", "fachada", "tijolo", "grade", "letra", "lado", "lado2", "folha"].includes(k)); capasF(-1); g.depthMask(false); quem(-1); g.depthMask(true); g.frontFace(g.CCW); g.enable(g.BLEND); g.blendFunc(g.SRC_ALPHA, g.ONE_MINUS_SRC_ALPHA); mundo(1, k => k === "piso"); g.disable(g.BLEND) }
+    mundo(1, k => k !== "piso" || !dentro); if (dentro) { capasF(1); quem(1) }
+    /* relogio: ponteiros de verdade */
+    if (dentro) { solto(); const h = S.relogio, c = [0, 24.86, 2.74], pt = (a, l, w) => { const s = Math.sin(a), k = Math.cos(a); carta(T.branco, [c[0] - k * w / 2 - s * .03, c[1], c[2] + s * w / 2 - k * .03], [k * w, 0, -s * w], [s * l, 0, k * l], [0, 0, 1, 1], [.05, .04, .03, 1], [0, 0, 0, 0], 0) }; pt(h / 12 * 6.2832, .13, .022); pt((h % 1) * 6.2832, .19, .014) }
+    /* luz no ar */
+    solto(); g.enable(g.BLEND); g.blendFunc(g.ONE, g.ONE); g.depthMask(false); const halo = (p, r, c, a) => { const z = [gl3(de)[0] - p[0], 0, 0], v = [de[0] - p[0], de[1] - p[1]], n = Math.hypot(...v) || 1, d = [-v[1] / n, v[0] / n, 0]; carta(T.branco, [p[0] - d[0] * r, p[1] - d[1] * r, p[2] - r], [d[0] * r * 2, d[1] * r * 2, 0], [0, 0, r * 2], [0, 0, 1, 1], [...c, a], [0, 0, 0, 0], 2) };
+    if (dentro) { [2, 4.6, 8, 12, 20, 23.2].forEach(y => halo([0, y, 2.78], .85, [.62, .85, .56], .20)); halo([0, 16, 2.78], .85, [.62, .85, .56], .2 * pisca); J.portas.forEach((y, k) => { const f = nome === "noite" && k === S.porta ? 1.25 : .75; halo([1.7, y, 1.3], 1.5, HORAC[k], .20 * f) }) }
+    if (fora) { halo([2.41, -7.2, 7.1], 1.9, [1, .55, .2], .75); halo([2.41, -7.2, 7.1], .5, [1, .85, .6], .9); [-1, 1].forEach(s => halo([s * 2.42, -6.2, 2.34], .75, [1, .66, .3], .6)); const br = .85 + .15 * Math.sin(tempo * 1.7); halo([0, -1.4, J.topo - 2.3], 5.2, [1, .22, .03], .34 * br); halo([0, -.6, 1.7], 2.1, [1, .66, .3], .42) }
+    if (extra) extra({ carta, halo, solto, T, C, tempo, dt, g, de });
+    g.depthMask(true); g.disable(g.BLEND);
+  }
+  S.relogio = 11; S.eu = "torres"; S.ordem = ["torres", "prince", "mosca", "lipeh", "lazzaro"]; S.noMenu = true;
+  addEventListener("pointermove", e => { tx = e.clientX / innerWidth * 2 - 1; ty = e.clientY / innerHeight * 2 - 1 }, { passive: true });
+  return { abre, vai, S, C, video, poeGente, poeCapa, imagem, set v(x) { V_ = x }, set extra(f) { extra = f }, set parado(x) { parado = x }, set deriva(x) { deriva = x }, set escala(x) { escala = x; tam() }, get escala() { return escala }, tam, get J() { return J }, get nome() { return nome }, get movendo() { return !!mov } };
+})();
+</script><script>/* Pecas do cartao de memoria: objetos em 3D girando, um por segredo. ICONES.poe(canvas, "fita") */
+const ICONES = (() => {
+  const G = () => { const v = []; const o = { v, tri(a, b, c, k, n) { if (!n) { const u = b.map((q, i) => q - a[i]), w = c.map((q, i) => q - a[i]); n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]; const l = Math.hypot(...n) || 1; n = n.map(q => q / l) } for (const p of [a, b, c]) v.push(...p, ...n, ...k) }, quad(a, b, c, d, k) { o.tri(a, b, c, k); o.tri(a, c, d, k) },
+    cx(x, y, z, l, a, p, k) { const [X, Y, Z] = [l / 2, a / 2, p / 2], q = (i, j, m) => [x + i * X, y + j * Y, z + m * Z]; o.quad(q(-1, -1, 1), q(1, -1, 1), q(1, 1, 1), q(-1, 1, 1), k); o.quad(q(1, -1, -1), q(-1, -1, -1), q(-1, 1, -1), q(1, 1, -1), k); o.quad(q(1, -1, 1), q(1, -1, -1), q(1, 1, -1), q(1, 1, 1), k); o.quad(q(-1, -1, -1), q(-1, -1, 1), q(-1, 1, 1), q(-1, 1, -1), k); o.quad(q(-1, 1, 1), q(1, 1, 1), q(1, 1, -1), q(-1, 1, -1), k); o.quad(q(-1, -1, -1), q(1, -1, -1), q(1, -1, 1), q(-1, -1, 1), k) },
+    disco(x, y, z, r, e, k, n = 20, kb = k, r0 = 0) { const p = (i, R, m) => [x + Math.cos(i / n * 6.2832) * R, y + Math.sin(i / n * 6.2832) * R, z + m * e / 2]; for (let i = 0; i < n; i++) { if (r0) { o.quad(p(i, r0, 1), p(i, r, 1), p(i + 1, r, 1), p(i + 1, r0, 1), k); o.quad(p(i + 1, r0, -1), p(i + 1, r, -1), p(i, r, -1), p(i, r0, -1), k); o.quad(p(i + 1, r0, -1), p(i, r0, -1), p(i, r0, 1), p(i + 1, r0, 1), kb) } else { o.tri([x, y, z + e / 2], p(i, r, 1), p(i + 1, r, 1), k); o.tri([x, y, z - e / 2], p(i + 1, r, -1), p(i, r, -1), k) } o.quad(p(i, r, -1), p(i + 1, r, -1), p(i + 1, r, 1), p(i, r, 1), kb) } } }; return o };
+  const LA = [1, .26, 0], CL = [.96, .92, .82], PR = [.10, .10, .11], CZ = [.36, .37, .38], OU = [1, .76, .22], VM = [.7, .08, .05];
+  const FAZ = {
+    fita() { const o = G(); o.cx(0, 0, 0, 1.7, 1.08, .22, PR); o.cx(0, .16, .115, 1.42, .52, .02, LA); o.cx(0, .16, .127, .74, .24, .02, [.05, .05, .05]); for (const s of [-1, 1]) for (const z of [.14, -.12]) { o.disco(s * .37, .16, z, .15, .03, CL, 12); o.disco(s * .37, .16, z * 1.15, .07, .03, PR, 6) } o.cx(0, -.42, .02, 1.0, .22, .26, [.17, .17, .18]); o.cx(0, .16, -.115, 1.42, .52, .02, LA); return o.v },
+    chave() { const o = G(); o.disco(-.5, .1, 0, .42, .16, PR, 18, CZ); o.disco(-.5, .1, .09, .22, .03, LA, 14); o.disco(-.5, .1, -.09, .22, .03, LA, 14); o.cx(.42, .1, 0, 1.1, .17, .09, [.78, .8, .82]); [[.5, .13], [.68, .2], [.86, .12]].forEach(([x, h]) => o.cx(x, .1 - .085 - h / 2, 0, .1, h, .09, [.68, .7, .72])); o.disco(-1.0, .3, 0, .2, .05, OU, 14, OU, .14); return o.v },
+    disco() { const o = G(); o.disco(0, 0, 0, 1.0, .07, [.07, .07, .08], 30, CZ); for (const r of [.86, .7, .54]) for (const z of [.037, -.037]) o.disco(0, 0, z, r, .008, [.16, .16, .18], 30, [.16, .16, .18], r - .03); for (const z of [.042, -.042]) { o.disco(0, 0, z, .36, .012, LA, 20); o.disco(0, 0, z * 1.25, .05, .012, CL, 8) } o.cx(.86, .62, .16, .12, .9, .08, CL); o.cx(.74, .1, .14, .16, .22, .1, VM); return o.v },
+    ficha() { const o = G(), s = .19, L = ["00111100", "01222210", "12233221", "12322321", "12322321", "12233221", "01222210", "00111100"]; L.forEach((l, y) => [...l].forEach((q, x) => { if (q !== "0") o.cx((x - 3.5) * s, (3.5 - y) * s, 0, s, s, q === "3" ? .34 : .26, q === "1" ? [.78, .42, .05] : q === "3" ? [1, .95, .7] : OU) })); return o.v },
+    mesa() { const o = G(); o.cx(0, 0, 0, 1.7, 1.3, .24, [.2, .2, .22]); for (let y = 0; y < 3; y++)for (let x = 0; x < 4; x++)o.cx(-.57 + x * .32, .2 - y * .32, .15, .26, .26, .09, (x + y * 2) % 5 === 0 ? LA : (x + y) % 3 === 0 ? OU : CL); for (let i = 0; i < 4; i++)o.disco(-.57 + i * .32, .5, .15, .09, .1, CZ, 10); o.cx(.72, -.1, .13, .06, .86, .03, PR); o.cx(.72, .05, .18, .16, .1, .1, LA); return o.v },
+    foto() { const o = G(); o.cx(0, 0, 0, 1.3, 1.56, .06, CL); for (const s of [1, -1]) { o.cx(0, .14, s * .033, 1.08, 1.06, .012, [.98, .52, .16]); o.disco(.24, .22, s * .042, .2, .008, [1, .88, .55], 14); o.cx(0, -.22, s * .044, 1.08, .34, .01, [.24, .09, .05]); [-.4, -.2, 0, .2, .4].forEach((x, i) => { const h = [.36, .26, .4, .34, .24][i]; o.cx(x, -.05 + h / 2 - .08, s * .05, .1, h, .01, [.09, .04, .03]); o.disco(x, -.05 + h + -.03, s * .05, .06, .01, [.09, .04, .03], 8) }) } return o.v } };
+  let g, cv, pr, L = [], roda = false; const buf = {};
+  function inicia() { cv = document.createElement("canvas"); cv.width = cv.height = 224; g = cv.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true }); if (!g) return false; const s = (t, c) => { const o = g.createShader(t); g.shaderSource(o, c); g.compileShader(o); return o }; pr = g.createProgram(); g.attachShader(pr, s(g.VERTEX_SHADER, "#version 300 es\nin vec3 p,n,c;uniform float a,b;out vec3 k;void main(){float s=sin(a),q=cos(a);mat3 r=mat3(q,0.,-s,0.,1.,0.,s,0.,q);float d=sin(b),e=cos(b);mat3 x=mat3(1.,0.,0.,0.,e,d,0.,-d,e);vec3 v=x*r*p,m=x*r*n;float l=max(0.,dot(m,normalize(vec3(-.5,.7,.8)))),h=pow(max(0.,dot(m,normalize(vec3(-.25,.35,1.)))),14.);k=c*(.34+.86*l)+vec3(.95,.62,.4)*max(0.,dot(m,normalize(vec3(.9,-.2,.1))))*.32*(.3+c)+h*.5;float z=4.6-v.z;gl_Position=vec4(v.xy*3.35,(z-3.)*.5*z/4.,z);}")); g.attachShader(pr, s(g.FRAGMENT_SHADER, "#version 300 es\nprecision mediump float;in vec3 k;out vec4 o;void main(){o=vec4(k,1.);}")); ["p", "n", "c"].forEach((x, i) => g.bindAttribLocation(pr, i, x)); g.linkProgram(pr); g.useProgram(pr); g.enable(g.DEPTH_TEST); return true }
+  function quadro(t) { if (!roda) return; requestAnimationFrame(quadro); if (document.hidden) return; for (const [i, { c, q }] of L.entries()) { if (!c.isConnected || !c.offsetParent) continue; let b = buf[q]; if (!b) { const v = new Float32Array(FAZ[q]()), a = g.createVertexArray(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, v, g.STATIC_DRAW); [0, 1, 2].forEach(i => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 3, g.FLOAT, false, 36, i * 12) }); b = buf[q] = { a, n: v.length / 9 } } g.viewport(0, 0, 224, 224); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.uniform1f(g.getUniformLocation(pr, "a"), t * .0013 + i * 1.05); g.uniform1f(g.getUniformLocation(pr, "b"), .22 + Math.sin(t * .0009) * .1); g.bindVertexArray(b.a); g.drawArrays(g.TRIANGLES, 0, b.n); const x = c.getContext("2d"); x.clearRect(0, 0, 224, 224); x.drawImage(cv, 0, 0) } }
+  return { poe(c, q) { c.width = c.height = 224; if (!g && !inicia()) return; L.push({ c, q }) }, limpa() { L = [] }, liga() { if (!roda) { roda = true; requestAnimationFrame(quadro) } }, para() { roda = false } };
+})();
+</script>
+<script>const VERSAO="2026-12-29-teste-a",PESO={"v": "?v=255148c4", "motor": 9550079, "porao": ["?v=fa352169", 17880128], "festa": ["?v=eb18c2ee", 12890936], "fuga": ["?v=add0f06c", 16577132], "recolhe": ["?v=ed8e51d9", 527616]};</script>
+<script>"use strict";
+const $ = i => document.getElementById(i), le = (k, d = "") => { try { return localStorage.getItem(k) || d } catch (e) { return d } }, por = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } }, lista = k => { try { const f = JSON.parse(le("ne-" + k, "[]")); return Array.isArray(f) ? f : [] } catch (e) { return [] } };
+const Q = new URLSearchParams(location.search), ORDEM = ["torres", "prince", "mosca", "lipeh", "lazzaro"], NOME = { torres: "Torres", prince: "PrinceTheRich", mosca: "m0sca", lipeh: "MC Lipeh", lazzaro: "Lazzaro" }, dorme = ms => new Promise(r => setTimeout(r, ms));
+/* saiu versao nova? troca sozinho a pagina guardada no celular */
+(() => { let indo = false; const ve = async () => { if (indo || tela === "saindo") return; try { const r = await fetch("versao.json?t=" + Date.now(), { cache: "no-store" }); if (!r.ok) return; const n = (await r.json()).versao, u = new URL(location.href); if (!n || n === VERSAO || u.searchParams.get("v") === n) return; indo = true; await fetch(location.pathname, { cache: "reload" }).catch(() => { }); if (tela === "noite") u.searchParams.set("noite", EU); u.searchParams.set("v", n); location.replace(u) } catch (e) { indo = false } }; setTimeout(ve, 1500); document.addEventListener("visibilitychange", () => { if (!document.hidden) ve() }) })();
+
+/* ================= a noite ================= */
+const FASES = [
+  { id: "rockstar", h: "23h", rel: 23, n: "O porão", f: "Rockstar", d: "Acerte as notas e esquente o show.", ir: "jogos/porao/", c: "porao", k: "#d6330f", kg: "porao" },
+  { id: "festa", h: "01h", rel: 25, n: "A festa", f: "Festa Privada", d: "Monte a mesa e lote a casa.", ir: "jogos/festa/", c: "festa", k: "#e0218c", kg: "festa" },
+  { id: "sombras", h: "03h", rel: 27, n: "A fuga", f: "Sombras", d: "Apague o farol e suma.", ir: "jogos/fuga/", c: "sombras", k: "#2f86e0", kg: "fuga" },
+  { id: "consequencias", h: "06h", rel: 30, n: "O recolhe", f: "Consequências do Trap", d: "Pegue o que é seu e chegue no QG.", ir: "jogos/recolhe/", c: "laje", k: "#ff9440", kg: "recolhe" }];
+let EU = ARTISTAS[le("ne-personagem")] ? le("ne-personagem") : "", tela = "boot", porta = 0, vendo = 0;
+const temSUV = () => ["prince", "lazzaro", "torres"].every(k => lista("sombras").includes(k)), temCabine = () => ["torres", "lazzaro", "lipeh"].every(k => lista("festa").includes(k)), temToda = () => ["torres", "prince", "lipeh"].every(k => lista("rockstar").includes(k)), temSala = () => FASES.every(f => lista(f.id).includes("mosca")), temFicha = () => !!le("ne-ficha"), temFinal = () => !!le("ne-final"), formado = () => FASES.every(f => lista(f.id).length) && temFinal();
+const joga = (id, f) => ARTISTAS[id].faixas.includes(f.id) || (f.id === "sombras" && id === "lipeh" && temSUV()) || (f.id === "consequencias" && id === "torres" && temFicha());
+const quemJoga = f => ORDEM.filter(x => ARTISTAS[x].faixas.includes(f.id)).sort((a, b) => (a === "mosca") - (b === "mosca"));
+const arq = id => formado() && id === EU ? "Formado na Nova Escola" : ARTISTAS[id].arq;
+
+/* ================= troca de tela ================= */
+const POSE = { titulo: "titulo", menu: "menu", artista: "artista", ficha: "ficha", noite: "noite", cartao: "cartao", opcoes: "fim", creditos: "fim" }, PAI = { artista: "menu", ficha: "artista", noite: "menu", cartao: "menu", opcoes: "menu", creditos: "menu" };
+let vindo = "";
+function mostra(n, seg) { const de = tela; tela = n; for (const s of document.querySelectorAll(".t")) if (s.id !== "caixa") s.classList.toggle("on", s.id === n); const S = CENA.S; S.fila = [de, n].some(x => x === "artista" || x === "ficha"); S.solo = [de, n].includes("menu"); CENA.vai(POSE[n], seg === undefined ? .95 : seg); if (n !== "cartao") ICONES.para(); (AO[n] || (() => { }))(de); const f = { menu: "#ops .on", artista: "#aOk", ficha: "#fOk", noite: "#hB .bt" }[n]; if (teclas && f) setTimeout(() => { const e = document.querySelector(f); e && e.focus({ preventScroll: true }) }, 60) }
+const volta = () => { if ($("caixa").classList.contains("on")) return fechaCaixa(); if (tela === "artista" && vindo === "noite") { SOM.toca("volta"); vindo = ""; return mostra("noite") } if (PAI[tela]) { SOM.toca("volta"); mostra(PAI[tela]) } };
+document.querySelectorAll("[data-volta]").forEach(b => b.onclick = volta);
+let teclas = matchMedia("(pointer:fine)").matches;
+
+/* ================= artista em 3D: o video do giro ================= */
+const V = document.createElement("video"); V.muted = true; V.loop = true; V.playsInline = true; V.setAttribute("playsinline", ""); V.setAttribute("muted", ""); V.preload = "auto"; let vDe = "";
+function gira(id) { if (vDe === id) { V.play().catch(() => { }); return } vDe = id; CENA.video(null, ""); V.src = GIRA[id].v; V.currentTime = 0; const eu = id; const pronto = () => { if (vDe === eu) CENA.video(V, eu) }; V.addEventListener("playing", pronto, { once: true }); V.play().catch(() => { }) }
+addEventListener("pointerdown", () => { if (V.src && V.paused && ["menu", "artista", "ficha"].includes(tela)) V.play().catch(() => { }) }, { passive: true });
+
+const AO = {
+  titulo() { },
+  menu() { if (!EU) CENA.S.eu = "torres"; else CENA.S.eu = EU; gira(CENA.S.eu); $("euN").textContent = EU ? NOME[EU] : ""; $("euA").textContent = EU ? arq(EU) : ""; montaMenu(); SOM.musica(0, 0); CENA.S.relogio = 11 },
+  artista(de) { if (de !== "ficha") { vendo = Math.max(0, ORDEM.indexOf(EU || "torres")); CENA.S.lug = vendo } pintaArtista(); SOM.musica(0, 0) },
+  ficha() { pintaFicha() },
+  noite(de) { if (de !== "noite") porta = vezDe(); CENA.S.porta = porta; V.pause(); capas(); pintaNoite() },
+  cartao() { pintaCartao(); ICONES.liga() },
+  opcoes() { pintaOpcoes() }
+};
+
+/* ================= menu ================= */
+let sel = 0; const ITENS = () => { const ini = !FASES.some(f => lista(f.id).length); return [[ini ? "Começar a noite" : "Continuar a noite", () => { SOM.toca("sim"); vindo = ""; mostra(EU ? "noite" : "artista") }], ["Quem te representa", () => { SOM.toca("armario"); vindo = ""; mostra("artista") }], ["Cartão de memória", () => { SOM.toca("sim"); mostra("cartao") }], ["Opções", () => { SOM.toca("sim"); mostra("opcoes") }], ["Créditos", () => { SOM.toca("sim"); mostra("creditos") }]] };
+function montaMenu() { const n = $("ops"); n.textContent = ""; ITENS().forEach(([t, f], i) => { const b = document.createElement("button"); b.className = "op ct" + (i === sel ? " on" : ""); b.textContent = t; b.onpointerenter = e => { if (e.pointerType === "mouse") aponta(i) }; b.onfocus = () => aponta(i); b.onclick = async () => { aponta(i, 1); if (!teclas) await dorme(110); f() }; n.append(b) }) }
+function aponta(i, mudo) { if (i === sel) return; sel = i;[...$("ops").children].forEach((b, k) => b.classList.toggle("on", k === i)); mudo || SOM.toca("anda") }
+
+/* ================= quem te representa ================= */
+const barras = a => a.notas.map(([n, v]) => `<span>${n}</span><i style="--v:${v * 10}%;--w:${100 / v}%" role="img" aria-label="${v} de 10"></i>`).join("");
+function pintaArtista() { const id = ORDEM[vendo], a = ARTISTAS[id]; $("aN").textContent = NOME[id]; $("aA").textContent = a.arq; $("aF").textContent = a.frase; $("aS").innerHTML = barras(a); $("aOk").textContent = id === EU ? "Seguir" : "Escolher"; gira(id) }
+function passaArtista(n) { vendo = (vendo + n + 5) % 5; CENA.S.lug = vendo; SOM.toca("armario"); CENA.vai("artista", .62); pintaArtista() }
+$("aAnt").onclick = () => passaArtista(-1); $("aProx").onclick = () => passaArtista(1); $("aFicha").onclick = () => { SOM.toca("armario"); mostra("ficha", .7) };
+const escolhe = () => { const id = ORDEM[vendo], novo = EU !== id; EU = id; CENA.S.eu = id; por("ne-personagem", id); { const v = lista("vistos"); if (!v.includes(id)) { v.push(id); por("ne-vistos", JSON.stringify(v)) } } SOM.toca("sim"); if (novo) salva("Salvo no cartão"); const foi = vindo; vindo = ""; mostra("noite", 1.25); if (foi === "noite") { porta = Math.max(0, portaAnt); CENA.S.porta = porta; pintaNoite() } }; let portaAnt = 0; $("aOk").onclick = escolhe; $("fOk").onclick = escolhe;
+
+/* ================= ficha ================= */
+let aba = "arm", item = 0;
+function pintaFicha() { const id = ORDEM[vendo], a = ARTISTAS[id]; $("fN").textContent = NOME[id]; $("fA").textContent = a.arq; $("fOk").textContent = "Entrar na noite com o " + ({ prince: "Prince", lipeh: "Lipeh" }[id] || NOME[id]); item = 0; poeAba() }
+function poeAba() { const a = ARTISTAS[ORDEM[vendo]], c = $("fC");[...$("fAb").children].forEach(b => { b.classList.toggle("on", b.dataset.a === aba); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", b.dataset.a === aba) }); c.scrollTop = 0;
+  if (aba === "arm") { c.innerHTML = `<div class="gr">${a.itens.map((t, i) => `<button data-i="${i}" aria-label="${t.nome}"${i === item ? ' class="on"' : ""}><img src="${t.f}" alt=""></button>`).join("")}</div><div class="dz" role="status"></div>`; const d = () => { const t = a.itens[item]; c.querySelector(".dz").innerHTML = `<b>${t.nome}</b><span>${t.desc}</span>` }; d(); c.querySelector(".gr").onclick = e => { const b = e.target.closest("button"); if (!b) return; item = +b.dataset.i; SOM.toca("anda"); c.querySelectorAll(".gr button").forEach((x, i) => x.classList.toggle("on", i === item)); d() } }
+  else if (aba === "his") c.innerHTML = `<p>${a.hist}</p><dl><div><dt>Turno</dt><dd>${a.turno}</dd></div><div><dt>Marca</dt><dd>${a.marca}</dd></div></dl><p class="nb">Textos, notas e objetos em rascunho, a confirmar com o artista.</p>`;
+  else c.innerHTML = `<div class="nt" style="gap:13px 14px;font-size:21px">${barras(a)}</div>` }
+$("fAb").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.a !== aba) { aba = b.dataset.a; SOM.toca("anda"); poeAba() } };
+
+/* ================= a noite: quatro portas ================= */
+const vezDe = () => { const em = FASES.findIndex(f => f.kg === Q.get("em")); if (em >= 0 && !vezDe.x) { vezDe.x = 1; return em } const u = Q.get("de"), i = FASES.findIndex(f => f.kg === u); if (i >= 0 && !vezDe.x) { vezDe.x = 1; const p = FASES.findIndex((f, k) => k > i && joga(EU, f)); return p < 0 ? i : p } const p = FASES.findIndex(f => joga(EU, f) && !lista(f.id).includes(EU)); return p < 0 ? Math.max(0, FASES.findIndex(f => joga(EU, f))) : p };
+const est = f => joga(EU, f) ? EU : quemJoga(f)[0];
+function capas() { FASES.forEach((f, i) => { const q = est(f), b = "palco/capas/", v = ".webp?v=4"; CENA.poeCapa(i, b + "fundo_" + (f.c === "sombras" ? "sombras_" + q : f.c) + v, b + f.c + "_" + q + v) }) }
+let relV = 23; function relogio(alvo) { const de = relV, t0 = performance.now(), eu = relogio.k = {}; const f = t => { if (relogio.k !== eu) return; const k = Math.min(1, (t - t0) / 620), q = de + (alvo - de) * (1 - (1 - k) ** 3); relV = q; const m = Math.round(q * 60) % 1440; $("rel").textContent = String(m / 60 | 0).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); CENA.S.relogio = q % 12; if (k < 1) requestAnimationFrame(f) }; requestAnimationFrame(f) }
+function bot(t, cl, fn, dentro) { const b = document.createElement("button"); b.className = "bt" + (cl ? " " + cl : ""); b.innerHTML = t; b.onclick = fn; (dentro || $("hB")).append(b); return b }
+function pintaNoite() {
+  const f = FASES[porta], pode = joga(EU, f), fez = lista(f.id).includes(EU); $("app").style.setProperty("--hc", f.k); relogio(f.rel); $("trN").innerHTML = "Trocar"; $("trF").style.backgroundImage = `url("${ARTISTAS[EU].retrato}")`; $("trocar").setAttribute("aria-label", "Trocar de artista. Agora: " + NOME[EU]);
+  $("pips").innerHTML = FASES.map((x, i) => `<button data-i="${i}" style="--c:${x.k}" class="${lista(x.id).includes(EU) ? "ja " : ""}${i === porta ? "on" : ""}" aria-label="${x.h}, ${x.n}"></button>`).join("");
+  $("hN").textContent = f.n; $("hF").textContent = f.f; $("hD").textContent = f.d; const q = $("hQ"); q.textContent = ""; $("hB").textContent = "";
+  if (!pode) { const s = document.createElement("span"); s.textContent = `Hoje é com eles:`; q.append(s); quemJoga(f).forEach(id => { const b = document.createElement("button"); b.style.backgroundImage = `url("${ARTISTAS[id].retrato}")`; b.setAttribute("aria-label", "Entrar como " + NOME[id]); b.onclick = () => { EU = id; CENA.S.eu = id; por("ne-personagem", id); SOM.toca("armario"); capas(); pintaNoite() }; q.append(b) }) }
+  if (pode) bot(fez ? "Jogar de novo" : "Entrar", "", () => entra(f, EU)); else { const id = quemJoga(f)[0]; bot("Entrar como " + NOME[id], "", () => { EU = id; por("ne-personagem", id); entra(f, id) }) }
+  const ex = []; if (f.id === "rockstar" && temToda()) ex.push(["Faixa completa", () => sai("porao.html?a=" + EU + "&completa=1")]); if (f.id === "festa" && temCabine()) ex.push(["Cabine livre", () => sai("festa/index.html?a=" + (EU === "prince" ? "torres" : EU) + "&livre=1")]); if (f.id === "sombras" && temSUV() && EU !== "lipeh" && !lista("sombras").includes("lipeh")) ex.push(["Fugir com o Lipeh", () => entra(f, "lipeh")]); if (f.id === "consequencias" && temFicha() && EU !== "torres" && !lista("consequencias").includes("torres")) ex.push(["Jogar com o Torres", () => entra(f, "torres")]); if (f.id === "consequencias" && temFinal()) ex.push(["Rever o final", () => sai(f.ir + "?final=1&a=" + (joga(EU, f) ? EU : "prince"))]);
+  if (ex.length) { const p = document.createElement("div"); p.className = "par"; ex.forEach(([t, g]) => bot(t, "b2", g, p)); $("hB").append(p) }
+  SOM.musica(porta, 1); adianta(f) }
+function passaPorta(n, abs) { const p = abs ? n : porta + n; if (p < 0 || p > 3 || p === porta) return SOM.toca("nao"); porta = p; CENA.S.porta = p; CENA.S.fila = CENA.S.solo = false; SOM.toca("anda"); CENA.vai("noite", .7); pintaNoite() }
+$("nAnt").onclick = () => passaPorta(-1); $("nProx").onclick = () => passaPorta(1); $("pips").onclick = e => { const b = e.target.closest("button"); if (b && +b.dataset.i !== porta) passaPorta(+b.dataset.i, 1) };
+$("trocar").onclick = () => { SOM.toca("armario"); vindo = "noite"; portaAnt = porta; mostra("artista") };
+/* baixa o motor e o jogo da vez enquanto a pessoa olha a porta */
+let adiantou = ""; const adianta = f => { if (adiantou === f.kg) return; adiantou = f.kg; clearTimeout(adianta.k); const net = navigator.connection; if (net && net.saveData) return; adianta.k = setTimeout(async () => { try { await DISCO.pega("jogos/motor/motor.bin" + PESO.v, PESO.motor); if (adiantou === f.kg && tela === "noite") await DISCO.pega(f.ir + "jogo.bin" + PESO[f.kg][0], PESO[f.kg][1]) } catch (e) { adiantou = "" } }, 900) };
+async function sai(u) { if (tela === "saindo") return; tela = "saindo"; SOM.toca("sim"); $("preto").classList.add("on"); SOM.cala(.12); await dorme(460); location.href = u }
+async function entra(f, id) { if (tela === "saindo") return; tela = "saindo"; por("ne-personagem", id); SOM.toca("porta"); SOM.musica(porta, 2); $("noite").classList.remove("on"); CENA.S.fila = false; CENA.vai("entra", 1.0); await dorme(640); $("preto").classList.add("on"); SOM.cala(.16); await dorme(480); location.href = f.ir + "?a=" + id }
+
+/* ================= cartao de memoria ================= */
+const CENAS = [["festa", "Do porão para a festa", "ponte/festa.mp4?v=1", () => lista("rockstar").length, [[4.4, 6.45, "Festa privada. Chegou o endereço."], [6.75, 8.4, "O Prince foi buscar o carro."]]], ["fuga", "Da festa para a fuga", "ponte/fuga.mp4?v=17", () => lista("festa").length, [[2.15, 3.6, "Isso aí não é farol."], [5.2, 6.95, "O Prince já tá no carro."]]], ["fumaca", "A viela", "jogos/fumaca.mp4?v=1", () => lista("sombras").length, [[0.5, 1.9, "A sirene foi embora."], [2.15, 6, "<b>Torres</b> Vou na frente. Encontro vocês no QG."], [8.9, 11.25, "<b>Prince</b> Esse aqui é dos fortes."]]]];
+const PECAS = () => [["fita", "Rockstar inteira", "A faixa completa, com o clipe do porão.", temToda, "Ouvir", () => sai("porao.html?a=" + (EU || "torres") + "&completa=1")], ["disco", "Cabine livre", "A mesa da festa sem regra nenhuma. Troque a voz na hora.", temCabine, "Abrir a cabine", () => sai("festa/index.html?a=" + (!EU || EU === "prince" ? "torres" : EU) + "&livre=1")], ["chave", "A chave do cupê", "O Lipeh entrou na fuga, com carro próprio.", temSUV, "Fugir com o Lipeh", () => sai("jogos/fuga/?a=lipeh")], ["foto", "A foto da laje", "Os cinco no nascer do sol. Quem tirou foi você.", temFinal, "Rever o final", () => sai("jogos/recolhe/?final=1&a=" + (EU || "prince"))], ["ficha", "Ficha de pixel", "Sobrou uma ficha no chão da laje. O Torres entrou n'O Recolhe.", temFicha, "Jogar com o Torres", () => sai("jogos/recolhe/?a=torres")], ["mesa", "Sala do produtor", "Os beats da noite, sem voz.", temSala, "Entrar na sala", () => sai("sala.html")]];
+let peca = -1;
+function pintaCartao() { const p = PECAS(), n = p.filter(x => x[3]()).length, feitas = FASES.reduce((s, f) => s + lista(f.id).filter(x => ARTISTAS[x]).length, 0); $("cL").textContent = n + " de 6 blocos"; $("cF").textContent = feitas + (feitas === 1 ? " fase feita" : " fases feitas"); ICONES.limpa(); const s = $("cS"); s.textContent = ""; if (peca < 0 || !p[peca][3]()) peca = p.findIndex(x => x[3]());
+  p.forEach((x, i) => { const b = document.createElement("button"), on = x[3](); b.className = "slot" + (on ? i === peca ? " on" : "" : " vz"); b.setAttribute("aria-label", on ? x[1] : "Bloco vazio"); b.disabled = !on; if (on) { const c = document.createElement("canvas"); b.append(c); ICONES.poe(c, x[0]); b.onclick = () => { peca = i; SOM.toca("anda");[...s.children].forEach((q, k) => q.classList.toggle("on", k === i)); mostraPeca() } } s.append(b) }); mostraPeca();
+  const c = $("cC"); c.textContent = ""; for (const [id, t, u, tem, leg] of CENAS) { const b = document.createElement("button"), on = !!tem(); b.className = on ? "" : "vz"; b.disabled = !on; b.innerHTML = `<i${on ? ` style="background-image:url(cena/m_${id}.webp)"` : ""}></i>${on ? t : "Vazio"}`; b.onclick = () => { SOM.toca("sim"); SOM.cala(.1); nePonte({ src: u, leg, fim: () => SOM.musica(0, 0) }) }; c.append(b) } }
+function mostraPeca() { const d = $("cD"), p = PECAS()[peca]; if (!p) { d.innerHTML = "<p>Nada guardado ainda. O que você achar durante a noite aparece aqui.</p>"; return } d.innerHTML = `<b>${p[1]}</b><p>${p[2]}</p>`; bot(p[4], "", p[5], d) }
+
+/* ================= opcoes ================= */
+const VOLS = [["Alta", 1], ["Baixa", .4], ["Desligada", 0]];
+function pintaOpcoes() { const o = $("oL"); o.textContent = ""; const li = (t, v, f, cl = "") => { const b = document.createElement("button"); b.className = "li " + cl; b.innerHTML = `${t}<span>${v}</span>`; b.onclick = f; o.append(b) }; let i = +le("ne-op-som", "0"); li("Música do menu", VOLS[i][0], () => { i = (i + 1) % 3; por("ne-op-som", i); SOM.vol = VOLS[i][1]; SOM.toca("anda"); pintaOpcoes() });
+  if (navigator.vibrate) li("Vibração", le("ne-op-vib") === "0" ? "Desligada" : "Ligada", () => { const d = le("ne-op-vib") === "0"; por("ne-op-vib", d ? "1" : "0"); if (d) navigator.vibrate(40); SOM.toca("anda"); pintaOpcoes() });
+  const e = document.documentElement; if (e.requestFullscreen && !matchMedia("(display-mode:standalone)").matches) li("Tela cheia", document.fullscreenElement ? "Ligada" : "Desligada", () => { SOM.toca("anda"); (document.fullscreenElement ? document.exitFullscreen() : e.requestFullscreen()).then(() => setTimeout(pintaOpcoes, 80)).catch(() => { }) });
+  li("Rever a abertura", "", () => { SOM.toca("sim"); mostra("titulo", 1.6) }); li("Apagar o progresso", "", () => pergunta("Apagar tudo o que você já fez? Isso não tem volta.", "Apagar", () => { ["rockstar", "festa", "sombras", "consequencias", "cabine", "ficha", "final", "vistos", "personagem", "festa-montei", "fuga-sabe", "cena-fumaca"].forEach(k => { try { localStorage.removeItem("ne-" + k) } catch (x) { } }); EU = ""; sel = 0; peca = -1; salva("Cartão limpo"); mostra("menu") }), "pg") }
+let sim = null; function pergunta(t, b, f) { SOM.toca("nao"); $("bxT").textContent = t; $("bxS").textContent = b; sim = f; $("caixa").classList.add("on"); $("bxN").focus({ preventScroll: true }) } const fechaCaixa = () => { SOM.toca("volta"); $("caixa").classList.remove("on") }; $("bxN").onclick = fechaCaixa; $("bxS").onclick = () => { $("caixa").classList.remove("on"); SOM.toca("sim"); sim && sim() };
+async function salva(fim) { const e = $("salva"); $("svT").textContent = "Salvando"; e.className = "on g"; await dorme(1100); $("svT").textContent = fim; e.className = "on"; SOM.toca("salvou"); await dorme(1500); e.className = "" }
+
+/* ================= dedo e teclado ================= */
+{ let x0 = null, y0 = 0; const a = $("app"); a.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY }, { passive: true }); a.addEventListener("touchend", e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0, v = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(d) < 46 || Math.abs(v) > Math.abs(d)) return; if (tela === "artista") passaArtista(d < 0 ? 1 : -1); if (tela === "noite") passaPorta(d < 0 ? 1 : -1) }) }
+addEventListener("keydown", e => { teclas = true; const k = e.key; if (tela === "titulo") { if (k === "Enter" || k === " ") { e.preventDefault(); comeca() } return } if (k === "Escape" || k === "Backspace") { e.preventDefault(); return volta() } if ($("caixa").classList.contains("on")) return;
+  if (tela === "menu" && (k === "ArrowDown" || k === "ArrowUp")) { e.preventDefault(); const n = $("ops").children.length, i = (sel + (k === "ArrowDown" ? 1 : n - 1)) % n; $("ops").children[i].focus({ preventScroll: true }) }
+  if (tela === "artista" || tela === "noite") { const d = k === "ArrowRight" ? 1 : k === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); tela === "artista" ? passaArtista(d) : passaPorta(d); setTimeout(() => { const b = document.querySelector(tela === "artista" ? "#aOk" : "#hB .bt"); b && b.focus({ preventScroll: true }) }, 20) } }
+  if (["cartao", "opcoes"].includes(tela) && (k === "ArrowDown" || k === "ArrowUp")) { e.preventDefault(); const l = [...$(tela).querySelectorAll(".mio button:not(:disabled)")], i = l.indexOf(document.activeElement); const p = l[(i + (k === "ArrowDown" ? 1 : l.length - 1)) % l.length]; p && p.focus() } });
+addEventListener("contextmenu", e => e.preventDefault());
+
+/* ================= ligar ================= */
+let comecou = false; async function comeca() { if (comecou || tela !== "titulo") return; comecou = true; SOM.abre(); SOM.vol = VOLS[+le("ne-op-som", "0")][1]; SOM.toca("comeca"); $("titulo").classList.remove("on"); tela = "entrando"; CENA.S.solo = true; CENA.S.eu = EU || "torres"; gira(CENA.S.eu); SOM.musica(0, 0); CENA.S.lug = 0; await CENA.vai("menu", 2.3, "porta"); mostra("menu", 0); comecou = false }
+$("titulo").onclick = comeca; addEventListener("pointerdown", () => { if (tela !== "titulo" && tela !== "boot") SOM.abre() }, { passive: true });
+(async () => {
+  const direto = Q.get("noite") || ((Q.has("de") || Q.has("em")) && EU); if (direto && ARTISTAS[direto]) { EU = direto; por("ne-personagem", EU) } const t0 = performance.now();
+  try { CENA.v = "?v=92cdcdfe"; await CENA.abre($("cena"), "cena/", p => $("bB").style.transform = `scaleX(${p})`) } catch (e) { console.error(e); $("falha").style.display = "block"; $("flT").textContent = "A escola não abriu neste aparelho. Motivo: " + String(e && e.message || e).slice(0, 140); return }
+  CENA.S.eu = EU || "torres"; for (const id of ORDEM) CENA.poeGente(id, GIRA[id] && ARTISTAS[id].palco, GIRA[id]); $("bB").style.transform = "scaleX(1)"; if (document.fonts) await Promise.race([document.fonts.ready, dorme(1200)]);
+  if (direto) { mostra("noite", 0); $("boot").classList.remove("on"); if (Q.get("novo")) salva("Salvo no cartão"); history.replaceState(null, "", location.pathname) ; const liga = () => { SOM.abre(); SOM.vol = VOLS[+le("ne-op-som", "0")][1]; if (tela === "noite") SOM.musica(porta, 1); removeEventListener("pointerdown", liga) }; addEventListener("pointerdown", liga); return }
+  CENA.vai("rua", 0); await dorme(Math.max(0, 2300 - (performance.now() - t0))); $("boot").classList.remove("on"); tela = "titulo"; CENA.vai("titulo", 3.2); await dorme(700); if (tela === "titulo") $("titulo").classList.add("on") })();
+/* voltou pelo botao do celular: a pagina pode vir congelada, com a tela preta */
+addEventListener("pageshow", e => { if (e.persisted) location.reload() });
+</script>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>A festa</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0310">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="noite.css?v=eb18c2ee" rel="stylesheet">
+<style>
+:root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--pe:rgba(14,4,20,.97);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0a0310;color:var(--cl);font:500 16px/1.45 "Barlow",system-ui,sans-serif;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#canvas{position:fixed;inset:0;display:block;outline:none;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+#app{position:fixed;inset:0;overflow:hidden;pointer-events:none}#app>.off{pointer-events:none!important}
+.reg{max-width:480px;z-index:25}
+#ini{pointer-events:none}#ini button{pointer-events:auto}#ini::after{background:linear-gradient(180deg,rgba(14,4,20,.45),transparent 15%,transparent 50%,var(--pe) 78%)}
+#abre{position:absolute;inset:0;z-index:20;background:#0a0310;overflow:hidden;transition:opacity .6s,visibility .6s;pointer-events:auto}#abre.off{opacity:0;visibility:hidden}
+#abre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:chega 20s ease-out both}@keyframes chega{from{transform:scale(1.07)}}
+#abre::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,4,20,.45),transparent 16%,transparent 50%,var(--pe) 82%)}
+#abre .ab{position:absolute;z-index:2;left:20px;right:20px;bottom:calc(30px + var(--b));max-width:460px}
+#abre h1{font:400 clamp(58px,19.5vw,92px)/.96 "Anton",Impact,sans-serif;margin:0 0 12px -2px}
+.et{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-weight:700;font-size:17px}#pct{font:400 22px/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums}
+.barra{height:4px;background:rgba(251,246,238,.24);margin:10px 0 15px;overflow:hidden}.barra i{display:block;height:100%;background:var(--o);transform:scaleX(0);transform-origin:left;transition:transform .3s ease-out}
+#truque{min-height:46px;color:#f0e6f2;font-size:17px}#erro:not(:empty){padding:12px 0}#erro button{text-decoration:underline;font-weight:700;min-height:44px}
+/* parte 1 */
+.pt{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.liga #monta,.toca #hud{opacity:1;visibility:visible}
+.rel{position:absolute;right:20px;top:calc(56px + var(--t));text-align:right;text-shadow:0 2px 9px rgba(10,2,14,.8)}.rel b{display:block;font:400 44px/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums}.rel span{font-weight:600;font-size:15px}.rel.fim b{color:#ffb08f}
+#pas{position:absolute;left:20px;top:calc(60px + var(--t));list-style:none;font-weight:600;font-size:16px;line-height:1;text-shadow:0 1px 8px rgba(10,2,14,.9)}
+#pas li{display:flex;align-items:center;gap:9px;padding:5px 0;opacity:.62}#pas li::before{content:"";width:13px;height:13px;border:2px solid currentColor;border-radius:50%}#pas .ja{opacity:1}#pas .ja::before{background:#35f0a0;border-color:#35f0a0}#pas .ag{opacity:1}#pas .ag::before{background:var(--o);border-color:var(--o)}
+#fala{position:absolute;left:14px;right:14px;bottom:calc(18px + var(--b));max-width:460px;margin:auto;display:flex;gap:14px;align-items:center;padding:14px 16px 14px 14px;background:rgba(16,5,24,.90)}
+#fala i{flex:none;width:58px;height:58px;border-radius:50%;background:#1a1210 50% 20%/150% no-repeat}#fala p{font-size:18px;line-height:1.3;font-weight:600;min-height:47px;display:flex;align-items:center;text-wrap:pretty}#fala b{margin-left:auto;font:400 30px/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+#curto{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(255,240,220,.65),rgba(255,120,40,.20) 45%,transparent 75%);opacity:0;transition:opacity .4s}#curto.x{opacity:1;transition:none}
+/* parte 2 */
+.al{position:absolute;left:20px;right:20px;top:calc(54px + var(--t));display:flex;justify-content:space-between;align-items:flex-start;text-shadow:0 2px 9px rgba(10,2,14,.8)}.al b{display:block;font:400 48px/1 "Anton",Impact,sans-serif;font-variant-numeric:tabular-nums}.al span{font-weight:600;font-size:16px}.al span{display:block}
+#selo{position:relative;width:62px;height:62px;flex:none}#selo i{position:absolute;inset:7px;border-radius:50%;background:#1a1210 50% 20%/150% no-repeat;transition:filter .25s;filter:brightness(.62)}#selo svg{position:absolute;inset:0;width:100%;height:100%}#selo path{fill:none;stroke:rgba(251,246,238,.30);stroke-width:5;transition:stroke .12s}#selo path.x{stroke:#fbf6ee}#anelE{fill:none;stroke:#fbf6ee;stroke-width:5;stroke-dasharray:226;stroke-dashoffset:226}#selo.usa path{opacity:0}#selo.usa i{filter:none}
+.rt{position:absolute;left:0;top:0;width:max-content;font-weight:700;font-size:clamp(20px,6.2vw,27px);line-height:1;translate:-50% -50%;opacity:0;transition:opacity .14s;text-shadow:0 1px 0 rgba(6,2,12,.7),0 0 12px rgba(4,0,10,.95),0 0 4px rgba(4,0,10,.9)}.rt.on{opacity:1}.rt.on.b{animation:bate .4444s infinite}@keyframes bate{0%{transform:scale(1.07)}60%{transform:scale(1)}}#r3{font:400 clamp(42px,12vw,56px)/1 "Anton",Impact,sans-serif;color:#ff6a2a}
+.al,.reg{transition:opacity .4s}.cabo .al,.dt .al,.dt .reg,.cabo .rt,.dt .rt,.liga .rt{opacity:0}.cabo #aviso{top:17%}.cabo #dica{top:auto;transform:none;bottom:calc(120px + var(--b))}.jz{position:absolute;left:0;top:0;width:max-content;translate:-50% -50%;font-weight:700;font-size:clamp(23px,7vw,31px);line-height:1;opacity:0;color:#c9bdd2;text-shadow:0 2px 0 rgba(14,4,20,.8),0 0 14px rgba(14,4,20,.95)}.jz.q1{color:#fff}.jz.a{animation:jz .85s ease-out}#j1{font:400 clamp(40px,12vw,56px)/1 "Anton",Impact,sans-serif}@keyframes jz{0%{opacity:1;transform:scale(1.25)}14%{transform:scale(1)}60%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+#aviso{position:absolute;left:12px;right:12px;top:27%;text-align:center;font:400 clamp(38px,12.5vw,66px)/1.05 "Anton",Impact,sans-serif;opacity:0;text-shadow:0 3px 0 rgba(20,4,26,.75),0 3px 18px rgba(14,2,20,.9);transform:scale(1.2);transition:opacity .2s,transform .2s cubic-bezier(.2,1.6,.4,1);text-wrap:balance}#aviso.vai{opacity:1;transform:none}#aviso.spray{font-family:"Permanent Marker",cursive;font-size:clamp(60px,20vw,100px)}
+#dica{position:absolute;left:50%;top:calc(var(--my,.55)*100% - 34px);transform:translateY(-100%);width:max-content;max-width:min(420px,calc(100vw - 40px));translate:-50% 0;font-weight:700;font-size:clamp(15px,4.3vw,18px);line-height:1.25;text-align:center;padding:9px 14px;background:rgba(16,5,24,.82);opacity:0;transition:opacity .25s;text-wrap:balance}#dica.on{opacity:1}
+#nome{position:absolute;left:0;right:0;top:41%;text-align:center;font:400 clamp(22px,6.6vw,34px)/1 "Anton",Impact,sans-serif;letter-spacing:.16em;text-indent:.16em;opacity:0;transition:opacity .6s;text-shadow:0 2px 12px #0a0310}#nome.on{opacity:1}
+#res{pointer-events:auto}#res .cart .tot{margin-top:clamp(50px,18vw,92px)}#tec{display:none;font-size:15px;color:#e6d9ea;margin-top:8px}@media(hover:hover) and (pointer:fine){#tec{display:block}}
+@media(min-width:760px){#ini,#res{padding-left:5vw;padding-right:calc(95vw - 440px)}#abre .ab{left:5vw}}
+@media(max-height:700px){#abre h1,#ini h1{font-size:54px}#fala{padding:10px 12px}#fala i{width:46px;height:46px}#selo{width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){#abre img,.rt.on.b{animation:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Barlow+Condensed:wght@600;700&display=swap"><style>/* As telas dos quatro jogos com a mesma chapa dos menus da escola. Vem por cima do noite.css e do estilo de cada pagina */
+:root{--got:"Pirata One","Old English Text MT",serif;--cor:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
+#app .abre h1,#app #abre h1{font:400 clamp(64px,20vw,96px)/.9 var(--got);letter-spacing:0;color:#f6edd6;-webkit-text-stroke:6px #120a05;paint-order:stroke fill;text-shadow:4px 5px 0 rgba(0,0,0,.55);margin:0 0 10px}
+#app .larg{font:400 23px/1.15 "Anton",Impact,sans-serif;letter-spacing:.012em;min-height:58px;padding:13px 14px;color:#120a05;background:linear-gradient(180deg,#ff6a2e,#ff4300 46%,#d83600);border:3px solid;border-color:#ffab84 #7c2000 #7c2000 #ffab84}
+#app .larg:active{filter:brightness(1.18);transform:translateY(2px)}
+#app .larg:disabled{color:#f1dfd4;background:linear-gradient(180deg,#4b4440,#2c2724);border-color:#8d837b #14100e #14100e #8d837b}#app #go b{font-weight:400}#app #go i{background:repeating-linear-gradient(90deg,#ff4300 0 9px,#a52c00 9px 12px);opacity:.8}
+#app #go:not(:disabled) i{display:none}
+#app .fios{gap:10px;margin-top:10px}#app .fios button,#app .fios a{flex:1;min-height:50px;padding:10px 8px;text-decoration:none;font:400 19px/1.1 "Anton",Impact,sans-serif;color:#f6edd6;background:linear-gradient(180deg,#5d6f52,#43553b 46%,#2f3d29);border:3px solid;border-color:#a3b58d #141b12 #141b12 #a3b58d}
+#app .fios:has(>[hidden]:only-child){display:none}
+#app .caras{gap:9px;margin-left:0}#app .caras button{width:52px;height:52px;border-radius:0;border:3px solid;border-color:#a3b58d #141b12 #141b12 #a3b58d;background-color:#1b241a;background-position:50% 16%}#app .caras .on{outline:3px solid #ff4300;outline-offset:1px}
+#app .barra{height:14px;border:2px solid;border-color:#0a0d09 #8fa07a #8fa07a #0a0d09;background:#0d120c;padding:1px}#app .barra i{background:repeating-linear-gradient(90deg,#ff4300 0 9px,#0d120c 9px 11px)}
+#app .ba div{height:13px;border:2px solid;border-color:#0a0d09 #8fa07a #8fa07a #0a0d09;background:#0d120c}#app .ba i{background:#ff4300}
+#app .et{font:700 20px/1.2 var(--cor)}
+/* boletim: a chapa verde, com a nota pintada */
+#app .cart{background:linear-gradient(180deg,rgba(52,70,48,.97),rgba(20,28,19,.98));color:#f6edd6;border:3px solid;border-color:#8fa07a #0c100b #0c100b #8fa07a;transform:none;box-shadow:0 14px 34px rgba(0,0,0,.6);padding:16px 18px 18px;margin-bottom:14px;font-family:"Barlow",system-ui,sans-serif}
+@keyframes cart{from{transform:translateY(60px);opacity:0}}
+#app .cart .cab{font:400 21px/1.1 "Anton",Impact,sans-serif;align-items:baseline}#app .cart .cab span+span{font:400 21px/1 "Anton",Impact,sans-serif;color:#ffb48f}
+#app .cart .nota{color:#ff4300;-webkit-text-stroke:7px #120a05;paint-order:stroke fill;text-shadow:4px 5px 0 rgba(0,0,0,.5)}
+#app .cart .num,#app #res{border-color:rgba(163,181,141,.55)}#app .cart .rec{color:#ffd9b8}
+/* pausa e saida */
+#cPausa,#cSai{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top,0px));z-index:27;pointer-events:auto;display:none;align-items:center;justify-content:center;min-height:46px;color:#f6edd6;touch-action:manipulation;cursor:pointer}
+#cPausa{width:46px;background:linear-gradient(180deg,rgba(77,79,74,.85),rgba(32,34,30,.85));border:2px solid;border-color:#8c8f86 #0b0c0a #0b0c0a #8c8f86}#cPausa::before,#cPausa::after{content:"";width:6px;height:18px;margin:0 2.5px;background:#f6edd6}
+#cSai{padding:4px 12px;font:700 18px/1 var(--cor);gap:7px;background:linear-gradient(180deg,rgba(77,79,74,.9),rgba(32,34,30,.9));border:2px solid;border-color:#8c8f86 #0b0c0a #0b0c0a #8c8f86}#cSai::before{content:"";width:9px;height:15px;background:#ff4300;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.cj #cPausa,.cm #cSai{display:flex}.cm .reg{right:112px!important}.cj .reg{right:66px!important}.k-recolhe #cPausa{top:calc(64px + env(safe-area-inset-top,0px))}
+#pausa{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;justify-content:center;align-items:flex-start;padding:0 26px;pointer-events:auto;background:linear-gradient(90deg,rgba(10,15,10,.97),rgba(10,15,10,.88))}#pausa.on{display:flex}
+#pausa h2{font:400 clamp(70px,21vw,104px)/1 var(--got);color:#f6edd6;-webkit-text-stroke:6px #120a05;paint-order:stroke fill;text-shadow:4px 5px 0 rgba(0,0,0,.6);margin:0 0 14px}
+#pausa button{position:relative;min-height:56px;padding:8px 14px 9px 14px;margin-left:-6px;font:400 clamp(27px,7.6vw,35px)/1.1 "Anton",Impact,sans-serif;color:#f6edd6;text-align:left;-webkit-text-stroke:5px #120a05;paint-order:stroke fill;text-shadow:3px 4px 0 rgba(0,0,0,.55);background:none;border:0;cursor:pointer;touch-action:manipulation;transform-origin:0 50%}
+#pausa button:active,#pausa button:focus-visible,#pausa button:hover{color:#ff4300;transform:translateX(10px) scale(1.07);outline:0}
+@media(min-width:760px){#pausa{padding-left:8vw}}
+@media(max-height:700px){#app .abre h1,#app #abre h1{font-size:62px}#app .caras button{width:46px;height:46px}#app .larg{min-height:52px;padding:10px}}
+</style></head>
+<body>
+<canvas id="canvas" tabindex="-1" aria-label="Casa de festa à noite, vista de trás da mesa de DJ"></canvas>
+<div id="app">
+  <i id="curto"></i>
+  <div id="monta" class="pt"><ul id="pas"><li>Força</li><li>Discos</li><li>Caixas</li><li>Volume</li></ul><div class="rel" id="rel"><b id="seg">1:00</b><span>a galera chega</span></div>
+    <div id="fala"><i id="fr"></i><p id="ft" role="status"></p><b id="fc"></b></div></div>
+  <div id="hud" class="pt"><div class="al"><div><b id="ge">6</b><span>na casa</span></div><div id="selo" aria-hidden="true"><i id="pr"></i><svg viewBox="0 0 80 80"><path d="M43.6 4.2A36 36 0 0 1 75.8 36.4"/><path d="M75.8 43.6A36 36 0 0 1 43.6 75.8"/><path d="M36.4 75.8A36 36 0 0 1 4.2 43.6"/><path d="M4.2 36.4A36 36 0 0 1 36.4 4.2"/><circle id="anelE" cx="40" cy="40" r="36" transform="rotate(-90 40 40)"/></svg></div></div>
+    <div class="rt b" id="r0"></div><div class="rt b" id="r1"></div><div class="rt b" id="r2"></div><div class="rt" id="r3"></div><div class="jz" id="j0"></div><div class="jz" id="j1"></div><div class="jz" id="j2"></div></div>
+  <div id="nome">NOVA ESCOLA</div><div id="aviso" role="status"></div><div id="dica"></div>
+  <section class="abre off" id="ini">
+    <h1>A festa</h1>
+    <p class="sub"><b>Festa Privada.</b> A casa está vazia e a mesa, desmontada. Ligue tudo antes de a galera chegar.</p>
+    <p id="tec">No computador: arraste com o mouse. Para tocar: segure A no disco da esquerda, aperte D várias vezes para riscar e segure o espaço no drop.</p>
+    <div class="caras" id="quem" role="group" aria-label="Quem toca com você"></div>
+    <button class="larg" id="vai">Montar a mesa</button><div class="fios"><button id="so" hidden>Pular a montagem</button></div>
+  </section>
+  <section class="bole off" id="res"><div class="cart"><div class="cab"><span>01h, a festa</span><span id="rQ"></span></div><div class="nota" id="rN"></div><div class="tot" id="rC"></div><span>na casa, de 120</span>
+    <div class="num"><div><b id="rA"></b>no tempo</div><div><b id="rS"></b>na batida</div><div><b id="rM"></b>de montagem</div></div><p class="rec">A luz da janela não era farol. Pega o carro.</p></div>
+    <button class="larg claro" id="fugir">Fugir de carro</button><div class="fios"><button id="denovo">Tocar de novo</button><button id="outro">Trocar de artista</button></div></section>
+  <section id="abre" aria-live="polite"><img id="capa" alt="">
+    <div class="ab"><h1>A festa</h1><div class="et"><span id="esp">Subindo as caixas</span><span id="pct">0%</span></div><div class="barra"><i id="carga"></i></div><p id="truque"></p><p id="erro"></p></div></section>
+</div>
+<script>window.JOGO="festa"</script><script>/* Guarda no aparelho o que e pesado (motor e jogos), para baixar uma vez so. DISCO.pega(url, total, conta) -> Uint8Array */
+const DISCO = (() => {
+  const NOME = "nova-escola-1", abre = () => window.caches ? caches.open(NOME).catch(() => null) : Promise.resolve(null), indo = {};
+  const limpa = async (c, u) => { /* apaga a versao velha do mesmo arquivo */ const a = new URL(u, location.href); for (const k of await c.keys()) { const b = new URL(k.url); if (b.pathname === a.pathname && b.search !== a.search) await c.delete(k) } };
+  function pega(u, total = 0, conta) {
+    const x = new URL(u, location.href).href; if (indo[x]) { conta && indo[x].f.push(conta); return indo[x].p } const f = conta ? [conta] : [], diz = n => f.forEach(q => q(n));
+    const p = (async () => {
+      const c = await abre(); if (c) { const r = await c.match(x).catch(() => null); if (r) { const b = new Uint8Array(await r.arrayBuffer()); if (!total || b.length === total) { diz(1); return b } await c.delete(x) } }
+      let r, e0; for (let t = 0; t < 3; t++) { try { r = await fetch(x); if (r.ok) break; e0 = Error(u.split("/").pop() + " deu " + r.status) } catch (e) { e0 = e } r = null; await new Promise(k => setTimeout(k, 700 * (t + 1))) } if (!r) throw e0;
+      let o; if (!r.body || !r.body.getReader) o = new Uint8Array(await r.arrayBuffer()); else { const l = r.body.getReader(), ps = []; let n = 0; for (;;) { const { done, value } = await l.read(); if (done) break; ps.push(value); n += value.length; total && diz(Math.min(.999, n / total)) } o = new Uint8Array(n); let k = 0; for (const q of ps) { o.set(q, k); k += q.length } }
+      if (c) try { await limpa(c, x); await c.put(x, new Response(o.slice(0).buffer, { headers: { "Content-Type": "application/octet-stream" } })) } catch (e) { } diz(1); return o
+    })(); indo[x] = { p, f }; p.catch(() => { }).finally(() => { delete indo[x] }); return p }
+  return { pega, tem: async u => { const c = await abre(); return !!(c && await c.match(new URL(u, location.href).href).catch(() => null)) } };
+})();
+</script><script>/* Casca dos jogos: personagem que veio da escola, pausa de verdade (tempo e som param) e caminho de volta. Carrega antes da pagina do jogo */
+const CASCA = (() => {
+  const K = window.JOGO, Q = new URLSearchParams(location.search), CH = { porao: "rockstar", festa: "festa", fuga: "sombras", recolhe: "consequencias" }, le = k => { try { return localStorage.getItem(k) || "" } catch (e) { return "" } }, foto = () => ["rockstar", "festa", "sombras", "consequencias", "ficha", "final"].map(k => le("ne-" + k)).join("|"), antes = foto();
+  if (Q.get("a")) try { localStorage.setItem("ne-personagem", Q.get("a")) } catch (e) { }
+  if (le("ne-op-vib") === "0" && navigator.vibrate) try { navigator.vibrate = () => false } catch (e) { }
+  /* tempo: na pausa o relogio do jogo congela junto */
+  let pausado = false, t0 = 0, fora = 0, tocando = [], el = null; const agora = performance.now.bind(performance), raf = window.requestAnimationFrame.bind(window), fila = []; performance.now = () => (pausado ? t0 : agora()) - fora;
+  window.requestAnimationFrame = f => pausado ? (fila.push(f), 0) : raf(t => pausado ? fila.push(f) : f(t - fora));
+  const G = n => { try { return (0, eval)(n) } catch (e) { return undefined } }, jogando = () => K === "recolhe" ? !!G("jogando") : G("estado") === "corre";
+  const som = v => { for (const c of G("ctxs") || []) try { v ? c.resume().catch(() => { }) : c.suspend().catch(() => { }) } catch (e) { } };
+  function pausa() { if (pausado || !jogando()) return; pausado = true; t0 = agora(); som(false); tocando = [...document.querySelectorAll("audio,video")].filter(m => !m.paused); tocando.forEach(m => m.pause()); el.classList.add("on"); if (matchMedia("(pointer:fine)").matches) el.querySelector("button").focus() }
+  function segue() { if (!pausado) return; fora += agora() - t0; pausado = false; som(true); tocando.forEach(m => m.play().catch(() => { })); el.classList.remove("on"); const f = fila.splice(0); f.forEach(x => raf(t => x(t - fora))); const c = document.getElementById("canvas"); c && c.focus() }
+  const casa = (q = "em=" + K) => { document.body.style.transition = "opacity .3s"; document.body.style.opacity = 0; setTimeout(() => location.href = "../../index.html?" + q + (foto() !== antes ? "&novo=1" : ""), 320) };
+  const denovo = () => { segue(); const c = G("comeca"); K === "festa" ? c(document.body.classList.contains("liga") || !G("montei")) : c() };
+  addEventListener("pointerdown", e => { if (pausado) e.stopImmediatePropagation() }, true);
+  addEventListener("keydown", e => { if (e.key === "Escape" || (e.key === "p" && jogando())) { if (document.getElementById("nePonte")) return; e.preventDefault(); e.stopImmediatePropagation(); if (e.repeat) return; return pausado ? segue() : pausa() } if (pausado) { e.stopImmediatePropagation(); const b = [...el.querySelectorAll("button")], i = b.indexOf(document.activeElement); if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); b[(i + (e.key === "ArrowDown" ? 1 : b.length - 1)) % b.length].focus() } } }, true);
+  document.addEventListener("visibilitychange", e => { if (document.hidden && !pausado) pausa(); if (pausado) e.stopImmediatePropagation() }, true);
+  document.documentElement.classList.add("k-" + K);
+  function monta() { const a = document.getElementById("app"), p = document.createElement("button"), s = document.createElement("button"); p.id = "cPausa"; p.setAttribute("aria-label", "Pausar"); s.id = "cSai"; s.textContent = "Escola"; s.setAttribute("aria-label", "Voltar para a escola"); a.append(p, s);
+    const para = e => e.stopPropagation(); for (const b of [p, s]) for (const n of ["pointerdown", "touchstart", "mousedown"]) b.addEventListener(n, para, { passive: true }); p.onclick = pausa; s.onclick = () => casa();
+    el = document.createElement("div"); el.id = "pausa"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Pausa"); el.innerHTML = "<h2>Pausa</h2><button>Continuar</button><button>Recomeçar</button><button>Voltar para a escola</button>"; const b = el.querySelectorAll("button"); b[0].onclick = segue; b[1].onclick = denovo; b[2].onclick = () => casa(); document.body.append(el);
+    setInterval(() => { const j = jogando(), f = document.getElementById("finalT"), fim = f && !f.classList.contains("off"); document.documentElement.classList.toggle("cj", j && !fim); document.documentElement.classList.toggle("cm", !j && !fim) }, 160) }
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", monta) : monta();
+  return { K, Q, casa, pausa, segue, joga: (id, k) => { const l = c => { try { return JSON.parse(le("ne-" + c) || "[]") } catch (e) { return [] } }; return { festa: ["torres", "lazzaro", "lipeh", "mosca"].includes(id), fuga: id !== "lipeh" || ["prince", "lazzaro", "torres"].every(x => l("sombras").includes(x)) }[k] }, get pausado() { return pausado } };
+})();
+</script><script>/* Cena em filme entre duas fases. Toca no mesmo toque do botao (no iPhone, so assim o som sai) e depois abre a proxima fase.
+   nePonte({src, capa, leg:[[de, ate, "texto"]], vai:"url"})  |  nePonte.prepara(src) baixa antes, sem tocar */
+(() => {
+  const css = document.createElement("style"); css.textContent = `
+#nePonte{position:fixed;inset:0;z-index:90;background:#000;opacity:0;transition:opacity .45s;overflow:hidden;touch-action:manipulation}
+#nePonte.on{opacity:1}#nePonte video{position:absolute;inset:0;width:100%;height:100%;opacity:1;visibility:visible;object-fit:cover}
+#nePonte .fundo{filter:blur(38px) brightness(.38);transform:scale(1.15);display:none}
+@media(min-aspect-ratio:74/100){#nePonte .cena{object-fit:contain}#nePonte .fundo{display:block}}
+#nePonte p{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);margin:0 auto;padding:0 26px;max-width:560px;text-align:center;font:700 clamp(23px,6.4vw,30px)/1.2 "Barlow Condensed","Barlow",system-ui,sans-serif;color:#f6edd6;-webkit-text-stroke:5px #0b0705;paint-order:stroke fill;text-shadow:2px 3px 0 rgba(0,0,0,.6);opacity:0;transition:opacity .22s;text-wrap:balance}
+#nePonte p.on{opacity:1}#nePonte p b{color:#ff4300;font-weight:700}
+#nePonte button{position:absolute;right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:2;min-height:48px;min-width:48px;padding:12px 16px;background:none;border:0;clip-path:none;color:#f6edd6;-webkit-text-stroke:4px #0b0705;paint-order:stroke fill;font:700 21px "Barlow Condensed","Barlow",system-ui,sans-serif;cursor:pointer}
+#nePonte .preto{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s}#nePonte.sai .preto{opacity:1}`;
+  const pronto = {};
+  const nePonte = o => {
+    if (document.getElementById("nePonte")) return; css.isConnected || document.head.append(css);
+    const d = document.createElement("div"), v = pronto[o.src] || document.createElement("video"), f = document.createElement("canvas"), p = document.createElement("p"), b = document.createElement("button"), k = document.createElement("div");
+    d.id = "nePonte"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "Cena"); v.className = "cena"; v.playsInline = true; v.setAttribute("playsinline", ""); if (!v.src) v.src = o.src;
+    p.setAttribute("aria-live", "polite"); b.type = "button"; b.textContent = "Pular"; k.className = "preto"; f.className = "fundo"; f.width = 27; f.height = 48; f.style.cssText = "position:absolute;inset:0;width:100%;height:100%"; d.append(f, v, k, p, b); document.body.append(d); void d.offsetWidth; d.classList.add("on");
+    let foi = false, parado = 0, ult = -1; const g = f.getContext("2d"), sai = () => { if (foi) return; foi = true; clearInterval(r); d.classList.add("sai"); p.className = ""; const z = setInterval(() => { v.volume = Math.max(0, v.volume - .12) }, 50); setTimeout(() => { clearInterval(z); v.pause(); if (o.vai) location.href = o.vai; else { d.remove(); removeEventListener("keydown", tec); o.fim && o.fim() } }, 560) };
+    const r = setInterval(() => { const t = v.currentTime, l = (o.leg || []).find(l => t >= l[0] && t < l[1]); if (l && p.dataset.t !== l[2]) { p.innerHTML = l[2]; p.dataset.t = l[2] } p.className = l ? "on" : ""; if (f.offsetWidth && v.readyState > 1) g.drawImage(v, 0, 0, 27, 48);
+      parado = t === ult && !document.hidden ? parado + 1 : 0; ult = t; if (parado > 75) sai() /* 9 s sem andar: internet ruim, segue para o jogo */ }, 120);
+    v.onended = v.onerror = sai; b.onclick = sai; const tec = e => { if (e.key === "Escape") { e.stopImmediatePropagation(); sai() } }; addEventListener("keydown", tec, true);
+    document.addEventListener("visibilitychange", () => { if (foi) return; document.hidden ? v.pause() : v.play().catch(() => { }) });
+    v.currentTime = 0; v.play().catch(() => { v.muted = true; v.play().catch(sai) });
+  };
+  nePonte.prepara = s => { if (pronto[s]) return; const v = document.createElement("video"); v.preload = "auto"; v.playsInline = true; v.setAttribute("playsinline", ""); v.src = s; v.load(); pronto[s] = v };
+  window.nePonte = nePonte;
+})();
+</script><script>/* Nova Escola: linha da noite. NOITE.regua(k) cria a linha na hora k (0 = 23h ... 3 = 06h); NOITE.anda(u) leva o ponto de uma hora a outra */
+const NOITE=(()=>{const H=["23h","01h","03h","06h"],DE=[0,33.33,66.66,90],ATE=[33.33,66.66,90,100];let el=null,k=0,ult=-1;
+  return {fundo(e,u){const i=new Image();let t=0;e.dataset.f=u;const p=()=>{if(e.dataset.f===u)e.style.backgroundImage=`url("${i.src}")`};i.onload=p;i.onerror=()=>{if(t++<3)setTimeout(()=>i.src=u+(u.includes("?")?"&":"?")+"t="+t,500*t)};i.src=u},
+    regua(hora,onde){k=hora;el=document.createElement("div");el.className="reg";el.setAttribute("aria-hidden","true");el.innerHTML="<i></i>"+H.map((h,i)=>`<span style="left:${i*33.333}%"${i===k?' class="on"':""}>${h}</span>`).join("");(onde||document.getElementById("app")||document.body).append(el);this.anda(0);return el},
+    anda(u){if(!el)return;const p=Math.round((DE[k]+(ATE[k]-DE[k])*Math.max(0,Math.min(1,u)))*10)/10;if(p===ult)return;ult=p;el.style.setProperty("--p",p+"%")},
+    nota:p=>p>=80?"S":p>=60?"A":p>=40?"B":"C",mil:n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,"."),get el(){return el}}})();
+</script>
+<script>
+"use strict";
+const $ = i => document.getElementById(i), V = "?v=eb18c2ee", le = (k, d) => { try { return localStorage.getItem(k) || d } catch (e) { return d } }, por = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } };
+const QUEM = { torres: ["Torres", "Luz pro alto"], lazzaro: ["Lazzaro", "Fumaça na sala"], lipeh: ["Lipeh", "Todo mundo pula"], mosca: ["m0sca", "m0sca na mesa"] };
+let EU = le("ne-personagem", "torres"), estado = "carrega", montei = le("ne-festa-montei", "") === "1"; if (!QUEM[EU]) EU = "torres";
+$("capa").src = "abre_" + EU + ".webp" + V; NOITE.regua(1);
+const DICAS = ["Uma das tomadas está queimada. Dá para ver qual.", "Fita rosa é disco 1. Fita azul é disco 2.", "O cabo da caixa só trava se você girar.", "No drop, segure o botão, puxe para cima e solte.", "Encheu o anel do artista? Toque na foto.", "De fone é outra festa."]; let di = 0; $("truque").textContent = DICAS[0]; const giraDica = setInterval(() => { $("truque").textContent = DICAS[++di % DICAS.length] }, 3400);
+/* som: a mesa inteira passa por aqui */
+const BT = 60 / 135, ctxs = []; for (const n of ["AudioContext", "webkitAudioContext"]) if (window[n]) try { const A = window[n]; window[n] = class extends A { constructor(...a) { super(...a); ctxs.push(this) } } } catch (e) { }
+const acorda = () => ctxs.forEach(c => c.state !== "running" && c.resume().catch(() => { }));
+const AU = {}, B = {}, pede = (u, t = 3) => fetch(u).then(r => { if (!r.ok) throw Error(u + " deu " + r.status); return r.arrayBuffer() }).catch(e => { if (!t) throw e; return new Promise(r => setTimeout(r, 600 * (4 - t))).then(() => pede(u, t - 1)) });
+const traz = id => AU[id] || (AU[id] = pede("festa_" + id + ".mp3" + V).catch(e => { AU[id] = null; throw e })), EF = ["sobe", "impacto", "freio", "risco"]; for (const n of EF) AU["_" + n] = pede(n + ".mp3" + V).catch(() => null);
+let ctx, N, modo = "", t0 = 0, tl = 0, musica = null, laco = null, soltos = [], sir = null;
+const g_ = v => { const x = ctx.createGain(); x.gain.value = v; return x }, fil = (t, f, q = .7) => { const x = ctx.createBiquadFilter(); x.type = t; x.frequency.value = f; x.Q.value = q; return x }, vai = (p, v, k = .03) => p.setTargetAtTime(v, ctx.currentTime, k);
+const abreSom = async () => {
+  if (!ctx) { try { if (navigator.audioSession) navigator.audioSession.type = "playback" } catch (e) { } ctx = new (window.AudioContext || window.webkitAudioContext)({ latencyHint: "interactive" });
+    N = { lp: fil("lowpass", 20000, .8), hp: fil("highpass", 20, .9), vol: g_(1), an: ctx.createAnalyser(), geral: g_(1), fx: g_(.8), sobe: g_(0), e: g_(1), d: g_(1), fone: g_(1), chia: g_(0), comp: ctx.createDynamicsCompressor() };
+    N.an.fftSize = 1024; N.an.smoothingTimeConstant = .5; N.dados = new Uint8Array(N.an.frequencyBinCount); N.comp.threshold.value = -8; N.comp.ratio.value = 4; N.comp.release.value = .12;
+    const s = ctx.createChannelSplitter(2), m = ctx.createChannelMerger(2); N.ent = g_(1); N.ent.channelCount = 2; N.ent.channelCountMode = "explicit"; N.ent.connect(s); s.connect(N.e, 0); s.connect(N.d, 1); N.e.connect(m, 0, 0); N.d.connect(m, 0, 1); m.connect(N.lp); N.lp.connect(N.hp); N.hp.connect(N.vol); N.vol.connect(N.an); N.an.connect(N.geral); N.sobe.connect(N.fx); N.fx.connect(N.geral); N.geral.connect(N.comp); N.comp.connect(ctx.destination);
+    N.faixas = { "1e": [fil("lowpass", 150)], "1d": [fil("highpass", 150), fil("lowpass", 900)], "2e": [fil("highpass", 900), fil("lowpass", 4200)], "2d": [fil("highpass", 4200)] }; N.lent = g_(1); N.fhp = fil("highpass", 20); N.fhp.connect(N.fone); N.fone.connect(N.ent); for (const k in N.faixas) { const f = N.faixas[k], v = g_(0); N.lent.connect(f[0]); f.reduce((a, b) => (a.connect(b), b)).connect(v); v.connect(N.fhp); f.v = v }
+    const o = ctx.createOscillator(); o.frequency.value = 1180; const o2 = ctx.createOscillator(); o2.frequency.value = 1770; o.connect(N.chia); o2.connect(N.chia); N.chia.connect(N.geral); o.start(); o2.start() }
+  await ctx.resume(); const dec = async (k, p) => { if (B[k]) return; const a = await p; if (a) B[k] = await ctx.decodeAudioData(a.slice(0)) };
+  await Promise.all([dec(EU, traz(EU)), dec("mosca", traz("mosca")), ...EF.map(n => dec("_" + n, AU["_" + n]))]);
+  if (!N.ris && B._risco) { const f = B._risco, r = ctx.createBuffer(1, f.length, f.sampleRate), a = f.getChannelData(0), b = r.getChannelData(0); for (let i = 0; i < a.length; i++)b[i] = a[a.length - 1 - i]; N.ris = [f, r].map(x => { const s = ctx.createBufferSource(); s.buffer = x; s.loop = true; s.playbackRate.value = .01; const v = g_(0); s.connect(v); v.connect(N.fx); s.start(); return { s, v } }) }
+};
+const para = () => { for (const s of soltos) try { s.stop() } catch (e) { } soltos = []; if (musica) try { musica.stop() } catch (e) { } musica = null; if (laco) try { laco.stop() } catch (e) { } laco = null; if (sir) { try { sir.o.stop(); sir.l.stop() } catch (e) { } sir = null } modo = "" };
+const zera = () => { for (const p of [N.lp.frequency, N.hp.frequency, N.vol.gain, N.e.gain, N.d.gain, N.sobe.gain, N.chia.gain]) p.cancelScheduledValues(0); N.lp.frequency.value = 20000; N.hp.frequency.value = 20; N.vol.gain.value = 1; N.e.gain.value = N.d.gain.value = 1; N.sobe.gain.value = N.chia.gain.value = 0 };
+const tocaLaco = () => { para(); zera(); laco = ctx.createBufferSource(); laco.buffer = B.mosca; laco.loop = true; laco.loopStart = 7.0962; laco.loopEnd = 21.3185; laco.connect(N.lent); tl = ctx.currentTime + .12; laco.start(tl, 7.0962); modo = "liga"; window.somCamadas("") };
+window.somCamadas = t => { if (!ctx) return; if (modo === "musica") { const c = t === "caiu"; vai(N.e.gain, c ? .12 : 1, .02); vai(N.d.gain, c ? .55 : 1, .02); return }
+  const l = t.split(","), ce = l.includes("ce"), cd = l.includes("cd"); for (const k in N.faixas) vai(N.faixas[k].v.gain, l.includes(k) ? 1 : 0, .05); vai(N.fone.gain, ce || cd ? .62 : .26, .05); vai(N.fhp.frequency, ce || cd ? 20 : 260, .05); vai(N.e.gain, ce || !cd ? 1 : .05); vai(N.d.gain, cd || !ce ? 1 : .05) };
+window.tempoMusica = () => !ctx || ctx.state !== "running" ? -99 : modo === "liga" ? Math.max(0, ctx.currentTime - tl) : modo === "musica" ? ctx.currentTime - t0 - Math.min(.22, ctx.outputLatency || ctx.baseLatency || .02) : -99;
+window.graveMusica = () => { if (!ctx || !modo) return 0; N.an.getByteFrequencyData(N.dados); let s = 0; for (let i = 1; i < 5; i++)s += N.dados[i]; return s / 1020 };
+window.somMesa = (lp, hp, v, sobe, risco) => { if (!ctx || !modo) return; vai(N.lp.frequency, lp, .035); vai(N.hp.frequency, hp, .035); vai(N.vol.gain, v, .03); vai(N.sobe.gain, modo === "musica" ? sobe * .95 : 0, .05); vai(N.chia.gain, modo === "liga" ? sobe * .07 : 0, .04);
+  if (N.ris) { const x = risco, a = Math.min(1, Math.abs(x) * .9), k = Math.max(.05, Math.min(2.6, Math.abs(x) * .85)); N.ris.forEach((r, i) => { const on = (i === 0) === (x >= 0); vai(r.s.playbackRate, k, .012); vai(r.v.gain, on && a > .06 && modo === "musica" ? a * .62 : 0, .012) }) } };
+window.somToca = (n, v) => { if (!ctx || !B["_" + n]) return; const s = ctx.createBufferSource(), a = g_(v); s.buffer = B["_" + n]; s.connect(a); a.connect(N.fx); s.start(); soltos.push(s) };
+const SOBES = [[8, 4], [36, 8], [68, 8], [100, 8]];
+const tocaMusica = () => { const a = ctx.currentTime; if (laco) { vai(N.fone.gain, 0, .12); const l = laco; laco = null; setTimeout(() => { try { l.stop() } catch (e) { } }, 900) } zera(); modo = "musica"; t0 = a + 1.2; musica = ctx.createBufferSource(); musica.buffer = B[EU]; musica.connect(N.ent); musica.start(t0); window.somToca("impacto", .5);
+  if (B._sobe) for (const [c, d] of SOBES) { const q = ctx.createBufferSource(); q.buffer = B._sobe; q.connect(N.sobe); q.start(t0 + 1.7629 + c * BT, Math.max(0, (8 - d) * BT)); soltos.push(q) } };
+const foge = () => { const n = ctx.currentTime; try { musica.playbackRate.setValueAtTime(1, n); musica.playbackRate.linearRampToValueAtTime(.05, n + .75); vai(N.geral.gain, 1); N.vol.gain.cancelScheduledValues(0); N.vol.gain.setTargetAtTime(0, n + .45, .1); musica.stop(n + 1.3) } catch (e) { } modo = "fuga"; window.somToca("freio", .9);
+  const o = ctx.createOscillator(), l = ctx.createOscillator(), lg = g_(330), f = fil("lowpass", 1100), v = g_(0); o.type = "triangle"; o.frequency.value = 880; l.frequency.value = .42; l.connect(lg); lg.connect(o.frequency); f.frequency.linearRampToValueAtTime(3200, n + 3); v.gain.setTargetAtTime(.2, n + .35, .55); o.connect(f); f.connect(v); v.connect(N.geral); o.start(); l.start(); sir = { o, l, v }; setTimeout(() => sir && vai(sir.v.gain, 0, .3), 5200) };
+/* escolha */
+const pinta = () => { for (const x of $("quem").children) { x.className = x.dataset.id === EU ? "on" : ""; x.setAttribute("aria-pressed", x.dataset.id === EU) } const r = `url(rosto_${EU}.webp)`; $("fr").style.backgroundImage = $("pr").style.backgroundImage = r; $("so").hidden = !montei };
+for (const id in QUEM) { const b = document.createElement("button"); b.style.backgroundImage = `url(rosto_${id}.webp)`; b.setAttribute("aria-label", QUEM[id][0]); b.dataset.id = id; b.onclick = () => { if (EU === id) return; EU = id; por("ne-personagem", id); pinta(); traz(id).catch(() => { }); window.jogoMostra && window.jogoMostra(id) }; $("quem").append(b) }
+const vitrine = () => { estado = "vitrine"; document.body.className = ""; if (ctx) para(); NOITE.anda(0); pinta(); $("nome").className = ""; $("res").classList.add("off"); $("ini").classList.remove("off"); window.jogoMostra(EU) };
+let abrindo = false; const comeca = async montar => { if (abrindo) return; abrindo = true; const b = $("vai"), t = b.textContent; b.textContent = "Abrindo o som"; try { await abreSom() } catch (e) { console.warn(e); b.textContent = "O som não abriu. Toque de novo"; abrindo = false; return } b.textContent = t; abrindo = false;
+  for (const i of ["ini", "res"]) $(i).classList.add("off"); $("dica").className = $("nome").className = ""; $("selo").className = "";  NOITE.anda(0); estado = "corre"; $("canvas").focus();
+  if (montar) { document.body.className = "liga"; tocaLaco() } else para(); window.jogoComeca(EU, montar ? 1 : 0) };
+$("vai").onclick = () => comeca(true); $("so").onclick = $("denovo").onclick = () => comeca(false); $("outro").onclick = vitrine;
+const aviso = (t, c = "", ms = 1300) => { const a = $("aviso"); a.className = c; void a.offsetWidth; a.textContent = t; a.className = "vai " + c; clearTimeout(aviso.k); aviso.k = setTimeout(() => a.className = c, ms) };
+const treme = v => { if (navigator.vibrate) try { navigator.vibrate(v) } catch (e) { } };
+let passoA = -1;
+window.doJogo = (o, v) => {
+  if (o === "liga") { const [p, n, de, r, g] = v.split("|").map(Number), s = Math.ceil(r); $("seg").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); $("rel").classList.toggle("fim", s <= 10); $("fc").textContent = p < 3 ? n + "/" + de : ""; if (r <= 0 && !$("rel").dataset.z) { $("rel").dataset.z = 1; $("rel").lastChild.textContent = "chegaram cedo" } }
+  else if (o === "passo") { const [p, , t] = v.split("|"); passoA = +p; if (passoA === 0) { delete $("rel").dataset.z; $("rel").lastChild.textContent = "a galera chega" } $("ft").textContent = t; [...$("pas").children].forEach((x, i) => x.className = i < p ? "ja" : i == p ? "ag" : "") }
+  else if (o === "certo") treme(18); else if (o === "errado") { const d = $("curto"); d.className = "x"; requestAnimationFrame(() => requestAnimationFrame(() => d.className = "")); treme([40, 40, 40]); if (passoA === 0) $("ft").textContent = "Essa queimou! Procure uma tomada boa."; else $("ft").textContent = passoA === 1 ? "Aí não. Olhe a cor da fita e a do plugue." : "Troque o lado dessa caixa." }
+  else if (o === "abre") { if (montei !== true) { montei = true; por("ne-festa-montei", "1") } document.body.className = "toca"; tocaMusica(); aviso("Abriu a casa"); treme(60) }
+  else if (o === "hud") { const [g, c, e, u, on] = v.split("|").map(Number); $("ge").textContent = g; [...$("selo").querySelectorAll("path")].forEach((x, i) => x.classList.toggle("x", i < c)); $("anelE").style.strokeDashoffset = 226 * (1 - e); $("selo").classList.toggle("usa", !!on); NOITE.anda(u) }
+  else if (o === "rotulo") { const l = v.split("|"); for (let i = 0; i < 4; i++) { const r = $("r" + i); if (l[i]) r.textContent = l[i]; r.classList.toggle("on", !!l[i]) } if (!document.body.classList.contains("cabo")) { if (l[4]) $("dica").textContent = l[4]; $("dica").classList.toggle("on", !!l[4]) } }
+  else if (o === "lugar") { const [x, y, b, m] = v.split("|").map(Number), poe = (i, X, Y) => { $(i).style.left = X * 100 + "%"; $(i).style.top = Y }; document.body.style.setProperty("--my", m); poe("r0", x, y * 100 + "%"); poe("r2", 1 - x, y * 100 + "%"); poe("j0", x, y * 100 - 4 + "%"); poe("j2", 1 - x, y * 100 - 4 + "%"); poe("r1", .5, b * 100 + "%"); poe("r3", .5, m * 100 - 8 + "%"); poe("j1", .5, m * 100 - 10 + "%") }
+  else if (o === "pop") { const [l, x, q] = v.split("|"), j = $("j" + l); j.className = "jz"; void j.offsetWidth; j.textContent = x; j.className = "jz a q" + q; if (+q) treme(l === "1" ? [60, 40, 80] : 12) }
+  else if (o === "fala") aviso(v, "", 1500);
+  else if (o === "cabo") { document.body.classList.add("cabo"); aviso("Caiu um cabo!", "", 1600); $("dica").textContent = "Esbarraram na mesa. Ligue de volta, rápido!"; $("dica").className = "on"; treme(90) }
+  else if (o === "voltou") { $("dica").className = ""; document.body.classList.remove("cabo"); aviso("Voltou!"); treme(40) }
+  else if (o === "data") document.body.classList.add("dt"), setTimeout(() => { if (estado === "corre") { $("nome").className = "on"; setTimeout(() => $("nome").className = "", 1900) } }, 1300);
+  else if (o === "fuga") { foge(); aviso("CORRE!", "spray", 2600); document.body.className = ""; treme([200, 100, 200]) }
+  else if (o === "aquece") diz("Testando as luzes", 95 + v * 4);
+  else if (o === "pronto") { pronto = true; clearTimeout(relogio); clearInterval(giraDica); diz2("Pode entrar", 100); setTimeout(() => { $("abre").classList.add("off"); vitrine() }, 350) }
+  else if (o === "fim") fim(JSON.parse(v))
+};
+function fim(r) { estado = "fim"; let f = []; try { f = JSON.parse(le("ne-festa", "[]")) } catch (e) { } if (Array.isArray(f) && !f.includes(EU)) { f.push(EU); por("ne-festa", JSON.stringify(f)) }
+  $("rQ").textContent = QUEM[EU][0]; $("rN").textContent = r.nota >= 88 ? "S" : r.nota >= 65 ? "A" : r.nota >= 40 ? "B" : "C"; $("rC").textContent = r.casa; $("rA").textContent = r.certas + "/" + r.total; $("rS").textContent = r.perf; $("rM").textContent = (60 - r.tempo) + " s"; $("rM").parentElement.hidden = !r.montou; $("res").classList.remove("off"); NOITE.anda(1); $("fugir").textContent = CASCA.joga(EU, "fuga") ? "Fugir de carro" : "Seguir a noite"; nePonte.prepara("../../ponte/fuga.mp4?v=17") }
+$("fugir").onclick = () => { para(); nePonte({ src: "../../ponte/fuga.mp4?v=17", vai: CASCA.joga(EU, "fuga") ? "../fuga/" : "../../index.html?de=festa&novo=1", leg: [[2.15, 3.6, "Isso aí não é farol."], [5.2, 6.95, "O Prince já tá no carro."]] }) };
+/* teclado */
+const TEC = { a: 0, A: 0, d: 2, D: 2, " ": 1 };
+addEventListener("keydown", e => { if (estado !== "corre" || e.repeat) return; if (e.key in TEC) { e.preventDefault(); window.jogoTecla && window.jogoTecla(TEC[e.key], 1) } }); addEventListener("keyup", e => { if (e.key in TEC && window.jogoTecla) window.jogoTecla(TEC[e.key], 0) });
+document.addEventListener("visibilitychange", () => { if (document.hidden) ctxs.forEach(c => c.suspend().catch(() => { })); else acorda() }); addEventListener("pointerdown", () => { if (estado === "corre") acorda() }, { passive: true, capture: true }); addEventListener("contextmenu", e => e.preventDefault());
+/* carrega por etapas, com plano B em cada uma, e conta na tela o que falhou */
+let etapa = "começando", pronto = false, relogio = 0; const diz2 = (t, p) => { $("esp").textContent = t; $("pct").textContent = (p | 0) + "%"; $("carga").style.transform = `scaleX(${p / 100})` };
+const falhou = e => { if (pronto) return; clearTimeout(relogio); console.error(e); $("esp").textContent = "Não abriu neste aparelho"; $("truque").textContent = "Etapa: " + etapa + ". Motivo: " + String(e && e.message || e).slice(0, 180); clearInterval(giraDica); $("erro").innerHTML = "<button>Tentar de novo</button>"; $("erro").firstChild.onclick = () => location.reload() };
+const diz = (t, p) => { if (pronto) return; diz2(t, p); clearTimeout(relogio); relogio = setTimeout(() => falhou(Error("parou por 40 segundos")), 40000) };
+addEventListener("error", e => { if (e.message) falhou(e.error || Error(e.message)) });
+const script = u => new Promise((ok, no) => { const x = document.createElement("script"); x.src = u; x.onload = ok; x.onerror = () => no(Error("não baixou " + u.split("/").pop())); document.head.append(x) });
+const baixa = (u, total, de, ate) => DISCO.pega(/^motor/.test(u) ? "../motor/motor.bin?v=255148c4" : u, total, q => { const p = de + (ate - de) * q; diz("Subindo as caixas", p) });
+async function baixaAntiga(u, total, de, ate) { const r = await fetch(u); if (!r.ok) throw Error(u + " deu " + r.status); if (!r.body || !r.body.getReader) return new Uint8Array(await r.arrayBuffer());
+  const l = r.body.getReader(), ps = []; let n = 0; for (;;) { const { done, value } = await l.read(); if (done) break; ps.push(value); n += value.length; diz("Subindo as caixas", Math.min(ate, de + (ate - de) * n / total)) } const o = new Uint8Array(n); let k = 0; for (const x of ps) { o.set(x, k); k += x.length } return o }
+async function abre(z) { if (z[0] === 0 && z[1] === 0x61) return z; if (window.DecompressionStream) try { return new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) } catch (e) { console.warn(e) } await script("https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"); return pako.ungzip(z) }
+(async () => { const TAM = {"z": 9550079, "index.pck": 12890936, "index.wasm": 32012415}; try {
+  diz("Subindo as caixas", 0); etapa = "aparelho"; if (typeof WebAssembly !== "object") throw Error("sem WebAssembly"); if (!document.createElement("canvas").getContext("webgl2")) throw Error("sem WebGL 2");
+  etapa = "baixar o motor"; const z = await baixa("motor.bin", TAM.z, 0, 66); etapa = "baixar o jogo"; const jogo = await baixa("jogo.bin" + V, TAM["index.pck"], 66, 90); traz(EU); traz("mosca");
+  etapa = "abrir o motor"; diz("Ligando o motor", 91); const motor = await abre(z); etapa = "ligar o motor"; diz("Ligando o motor", 94); await script("../motor/motor.js?v=255148c4");
+  const f0 = window.fetch.bind(window); window.fetch = async (u, o) => { const s = String(u && u.url || u); return /index\.wasm/.test(s) ? new Response(motor, { headers: { "Content-Type": "application/wasm" } }) : /index\.pck/.test(s) ? new Response(jogo) : f0(u, o) };
+  await new Engine({ args: [], canvasResizePolicy: 2, executable: "index", canvas: $("canvas"), focusCanvas: false, experimentalVK: false, fileSizes: { "index.pck": TAM["index.pck"], "index.wasm": TAM["index.wasm"] }, gdextensionLibs: [], unloadAfterInit: true, onExit: c => falhou(Error("o motor fechou, código " + c)) }).startGame();
+} catch (e) { falhou(e) } })();
+</script>
+</body>
+</html>

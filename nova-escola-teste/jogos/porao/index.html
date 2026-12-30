@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0d0610">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link href="noite.css?v=9c976dca" rel="stylesheet">
+<link href="noite.css?v=ee62aced" rel="stylesheet">
 <style>
 :root{--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--pe:rgba(10,3,2,.97);color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -193,16 +193,16 @@ const NOITE=(()=>{const H=["23h","01h","03h","06h"],DE=[0,33.33,66.66,90],ATE=[3
     const D = ["Stream, cachê e merch: tudo isso é seu.", "Contrato ruim não se assina. Pule por cima.", "Os fãs só querem uma selfie. Corra.", "Caiu em cima do carrão? Ele vira trampolim."], $ = i => document.getElementById(i); let n = 0; $("truque").textContent = D[0]; const gira = setInterval(() => $("truque").textContent = D[++n % D.length], 3400);
     const ve = () => { const go = $("go"), p = parseFloat($("bar").style.width) || 0; if (!go.disabled) { const ok = !/Tentar/.test($("txt").textContent); clearInterval(gira); ob.disconnect(); if (ok) { $("esp").textContent = "Pode correr"; $("pct").textContent = "100%"; $("carga").style.transform = "scaleX(1)" } setTimeout(() => a.classList.add("off"), ok ? 350 : 0); return } $("esp").textContent = p < 94 ? "Contando as notas" : "Ligando o motor"; $("pct").textContent = (p | 0) + "%"; $("carga").style.transform = `scaleX(${p / 100})` };
     const ob = new MutationObserver(ve); addEventListener("DOMContentLoaded", () => { ob.observe($("go"), { attributes: true, childList: true, subtree: true, characterData: true }); ve() }) }
-  const f = "../carga/" + K + ".webp?v=cf0e48f8", q = document.createElement("div"), fu = document.createElement("div"); fu.className = "cFu"; fu.style.backgroundImage = `url(${f})`; q.className = "cArte"; const im = document.getElementById("capa"); im.src = f; a.prepend(fu, q); q.append(im); q.insertAdjacentHTML("beforeend", LUZ[K]); q.style.setProperty("--arte", `url(${f})`)
+  const f = "../carga/" + K + ".webp?v=c84b8edc", q = document.createElement("div"), fu = document.createElement("div"); fu.className = "cFu"; fu.style.backgroundImage = `url(${f})`; q.className = "cArte"; const im = document.getElementById("capa"); im.src = f; a.prepend(fu, q); q.append(im); q.insertAdjacentHTML("beforeend", LUZ[K]); q.style.setProperty("--arte", `url(${f})`)
 })();
 </script>
 <script>
 "use strict";
-const $ = i => document.getElementById(i), V = "?v=9c976dca", le = (k, d) => { try { return localStorage.getItem(k) || d } catch (e) { return d } }, por = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } };
+const $ = i => document.getElementById(i), V = "?v=ee62aced", le = (k, d) => { try { return localStorage.getItem(k) || d } catch (e) { return d } }, por = (k, v) => { try { localStorage.setItem(k, v) } catch (e) { } };
 const QUEM = { torres: "Torres", prince: "PrinceTheRich", lipeh: "MC Lipeh", mosca: "m0sca" };
 let EU = new URLSearchParams(location.search).get("a") || le("ne-personagem", "torres"), estado = "carrega"; if (!QUEM[EU]) EU = "torres";
  NOITE.regua(0);
-const DICAS = ["Deslize para cima para pular, para baixo para escorregar.", "Deslize quando o anel fechar na seta.", "Acertou no tempo, sai manobra. Fora do tempo, só o pulo.", "Cada artista tem as próprias manobras.", "No trecho livre, deslize para cima e mande mais uma.", "No muro, a turma pinta e você vigia. Veio a luz, manda abaixar."]; let di = 0; $("truque").textContent = DICAS[0]; const giraDica = setInterval(() => { $("truque").textContent = DICAS[++di % DICAS.length] }, 3400);
+const DICAS = ["Deslize para cima para pular, para baixo para escorregar.", "A faixa laranja no telhado mostra de onde sair.", "Acertou no tempo, sai manobra. Fora do tempo, só o pulo.", "Cada artista tem as próprias manobras.", "No trecho livre, deslize para cima e mande mais uma.", "No muro, a turma pinta e você vigia. Veio a luz, manda abaixar."]; let di = 0; $("truque").textContent = DICAS[0]; const giraDica = setInterval(() => { $("truque").textContent = DICAS[++di % DICAS.length] }, 3400);
 /* som */
 const ctxs = []; for (const n of ["AudioContext", "webkitAudioContext"]) if (window[n]) try { const A = window[n]; window[n] = class extends A { constructor(...a) { super(...a); ctxs.push(this) } } } catch (e) { }
 const acorda = () => ctxs.forEach(c => c.state !== "running" && c.resume().catch(() => { }));
@@ -226,12 +226,12 @@ const pinta = () => { for (const x of $("quem").children) { x.className = x.data
 for (const id in QUEM) { const b = document.createElement("button"); b.style.backgroundImage = `url(rosto_${id}.webp)`; b.setAttribute("aria-label", QUEM[id]); b.dataset.id = id; b.onclick = () => { if (EU === id) return; EU = id; por("ne-personagem", id); pinta(); traz(id).catch(() => { }); window.jogoMostra && window.jogoMostra(id) }; $("quem").append(b) }
 const vitrine = () => { estado = "vitrine"; document.body.className = ""; para(); NOITE.anda(0); pinta(); $("res").classList.add("off"); $("ini").classList.remove("off"); window.jogoMostra(EU) };
 let abrindo = false; const comeca = async (volta = -4) => { if (abrindo) return; abrindo = true; const b = volta > 0 || estado === "preso" ? $("prV") : estado === "fim" ? $("denovo") : $("vai"), t = b.textContent; b.textContent = "Abrindo o som"; try { await abreSom() } catch (e) { console.warn(e); b.textContent = "O som não abriu. Toque de novo"; abrindo = false; return } b.textContent = t; abrindo = false;
-  for (const i of ["ini", "res", "preso"]) $(i).classList.add("off"); NOITE.anda(0); estado = "corre"; por("ne-personagem", EU); if (volta < 0) $("sc").textContent = "0"; $("sg").className = "x"; $("solta").className = ""; document.body.className = "toca"; $("canvas").focus(); if (volta < 0) ajuda("Deslize o dedo quando o <b>anel fechar</b>: para cima pula, para baixo escorrega.", 7000); tocaMusica((volta + 4) * 60 / 95 + (volta > 0 ? .12 : 0)); window.jogoComeca(EU + "|" + volta) };
+  for (const i of ["ini", "res", "preso"]) $(i).classList.add("off"); NOITE.anda(0); estado = "corre"; por("ne-personagem", EU); if (volta < 0) $("sc").textContent = "0"; $("sg").className = "x"; $("solta").className = ""; document.body.className = "toca"; $("canvas").focus(); if (volta < 0) ajuda("Chegou na <b>faixa laranja</b>, deslize o dedo: para cima pula, para baixo escorrega.", 7000); tocaMusica((volta + 4) * 60 / 95 + (volta > 0 ? .12 : 0)); window.jogoComeca(EU + "|" + volta) };
 const ajuda = (h, ms) => { const c = $("como"); c.innerHTML = h; c.className = "on"; clearTimeout(ajuda.k); ajuda.k = setTimeout(() => c.className = "", ms) }; let deOnde = -4;
 $("vai").onclick = $("denovo").onclick = () => comeca(); $("prV").onclick = () => comeca(deOnde); $("outro").onclick = $("prO").onclick = () => { $("preso").classList.add("off"); vitrine() };
 const pisca = (e, t, c) => { e.className = c; void e.offsetWidth; e.textContent = t; e.className = c + " a" };
 const treme = v => { if (navigator.vibrate) try { navigator.vibrate(v) } catch (e) { } };
-const NOMES = { "3": "No estilo", "2": "Perfeito", "1": "Boa", "0": "Ok" }, MAN = { mortal: "Mortal", tras: "Mortal pra trás", duplo: "Duplo mortal", giro: "Giro 360", estrela: "Estrela no ar", parafuso: "Parafuso", peixinho: "Mergulho", monkey: "Monkey", dash: "Dash", escondeu: "Ninguém viu", desliza: "Deslize", queda: "Pela claraboia" }; let cAnt = 0;
+const NOMES = { "3": "No estilo", "2": "Perfeito", "1": "Boa", "0": "Ok" }, MAN = { mortal: "Mortal", tras: "Mortal pra trás", duplo: "Duplo mortal", giro: "Giro 360", estrela: "Estrela no ar", parafuso: "Parafuso", peixinho: "Mergulho", monkey: "Monkey", passada: "Passada", escondeu: "Ninguém viu", desliza: "Deslize", queda: "Pela claraboia" }; let cAnt = 0;
 window.doJogo = (o, v) => {
   if (o === "hud") { const [p, c, u, k] = v.split("|").map(Number); $("sc").textContent = NOITE.mil(p); if (c !== cAnt) { cAnt = c; if (c >= 3) $("cmb").textContent = c; $("sg").className = c < 3 ? "x" : "" } $("fas").style.setProperty("--k", Math.max(.04, k)); $("fas").className = k > .62 ? "per" : ""; NOITE.anda(u) }
   else if (o === "pop") { const [, g, m] = v.split("|"), e = $("man"), n = +g; e.className = ""; void e.offsetWidth; e.children[0].textContent = n < 0 ? "Tropeçou" : MAN[m] || "Passou"; e.children[1].textContent = n < 0 ? "Os fãs chegaram perto" : NOMES[g]; e.className = (n < 0 ? "f" : "g" + (n > 1 ? 2 : 1)) + " a"; treme(n < 0 ? [30, 30, 50] : 8); if (n > 0 && MAN[m] && m !== "desliza" && m !== "escondeu") somToca("vento", .5) }
@@ -267,7 +267,7 @@ async function baixaAntiga(u, total, de, ate) { for (let t = 1; ; t++) try { ret
 async function baixa1(u, total, de, ate) { const r = await fetch(u); if (!r.ok) throw Error(u + " deu " + r.status); if (!r.body || !r.body.getReader) return new Uint8Array(await r.arrayBuffer());
   const l = r.body.getReader(), ps = []; let n = 0; for (;;) { const { done, value } = await l.read(); if (done) break; ps.push(value); n += value.length; diz("Subindo o prédio", Math.min(ate, de + (ate - de) * n / total)) } const o = new Uint8Array(n); let k = 0; for (const x of ps) { o.set(x, k); k += x.length } return o }
 async function abre(z) { if (z[0] === 0 && z[1] === 0x61) return z; if (window.DecompressionStream) try { return new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()) } catch (e) { console.warn(e) } await script("https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"); return pako.ungzip(z) }
-(async () => { const TAM = {"z": 9550079, "index.pck": 3007596, "index.wasm": 32012415}; try {
+(async () => { const TAM = {"z": 9550079, "index.pck": 4985080, "index.wasm": 32012415}; try {
   diz("Subindo o prédio", 0); etapa = "aparelho"; if (typeof WebAssembly !== "object") throw Error("sem WebAssembly"); if (!document.createElement("canvas").getContext("webgl2")) throw Error("sem WebGL 2");
   etapa = "baixar o motor"; const z = await baixa("motor.bin", TAM.z, 0, 66); etapa = "baixar o jogo"; const jogo = await baixa("jogo.bin" + V, TAM["index.pck"], 66, 90); traz(EU);
   etapa = "abrir o motor"; diz("Ligando o motor", 91); const motor = await abre(z); etapa = "ligar o motor"; diz("Ligando o motor", 94); await script("../motor/motor.js?v=255148c4");

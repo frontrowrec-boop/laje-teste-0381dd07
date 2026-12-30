@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0605">
 <title>Nova Escola</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icone/icone-192.png?v=c84b8edc"><link rel="apple-touch-icon" href="icone/apple-touch-icon.png?v=c84b8edc">
+<link rel="icon" type="image/png" href="icone/icone-192.png?v=32576be8"><link rel="apple-touch-icon" href="icone/apple-touch-icon.png?v=32576be8">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Nova Escola">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@500;600;700&family=Barlow+Condensed:wght@600;700&family=Permanent+Marker&family=Pirata+One&display=swap">
@@ -153,7 +153,7 @@ h2{font:400 31px/1 var(--got);margin:6px 0 9px}
   </section>
 
   <section class="t" id="menu" aria-label="Menu principal">
-    <img class="lg" src="logo.webp?v=c84b8edc" alt="Nova Escola">
+    <img class="lg" src="logo.webp?v=32576be8" alt="Nova Escola">
     <div class="cab"><button class="vt ct" data-volta aria-label="Voltar para a abertura"><i>‹</i>Abertura</button></div>
     <nav id="ops"></nav>
     <div id="eu" class="ct"><b id="euN"></b><span id="euA"></span></div>
@@ -208,7 +208,7 @@ h2{font:400 31px/1 var(--got);margin:6px 0 9px}
 
   <div id="salva" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 3h19l6 6v28H8z" fill="#2c3b2a" stroke="#a3b58d" stroke-width="2.4"/><path d="M13 22h15v11H13z" fill="#ff4300"/><path d="M13 7h3v6h-3zM18 7h3v6h-3zM23 7h3v6h-3z" fill="#f6edd6"/></svg><span id="svT"></span></div>
   <section class="t" id="caixa" role="dialog" aria-modal="true"><div><p id="bxT"></p><button class="bt" id="bxS"></button><button class="bt b2" id="bxN">Voltar</button></div></section>
-  <section class="t on" id="boot"><img src="logo-frontrow-g.png" alt="FRONTROW Records"><p>Do asfalto à primeira fileira</p><div id="cg"><img src="carga.webp?v=c84b8edc" alt="Capa da Nova Escola"></div><div class="bar"><i id="bB"></i></div><div id="falha"><p style="position:static;animation:none;opacity:1" id="flT"></p><button class="bt" onclick="location.reload()">Tentar de novo</button></div></section>
+  <section class="t on" id="boot"><img src="logo-frontrow-g.png" alt="FRONTROW Records"><p>Do asfalto à primeira fileira</p><div id="cg"><img src="carga.webp?v=32576be8" alt="Capa da Nova Escola"></div><div class="bar"><i id="bB"></i></div><div id="falha"><p style="position:static;animation:none;opacity:1" id="flT"></p><button class="bt" onclick="location.reload()">Tentar de novo</button></div></section>
   <div id="preto"></div>
 </div>
 <script>/* Textos, notas e objetos = RASCUNHO. A confirmar com cada artista. */
@@ -512,7 +512,7 @@ const ICONES = (() => {
   function quadro(t) { if (!roda) return; requestAnimationFrame(quadro); if (document.hidden) return; for (const [i, { c, q }] of L.entries()) { if (!c.isConnected || !c.offsetParent) continue; let b = buf[q]; if (!b) { const v = new Float32Array(FAZ[q]()), a = g.createVertexArray(); g.bindVertexArray(a); g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, v, g.STATIC_DRAW); [0, 1, 2].forEach(i => { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 3, g.FLOAT, false, 36, i * 12) }); b = buf[q] = { a, n: v.length / 9 } } g.viewport(0, 0, 224, 224); g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT); g.uniform1f(g.getUniformLocation(pr, "a"), t * .0013 + i * 1.05); g.uniform1f(g.getUniformLocation(pr, "b"), .22 + Math.sin(t * .0009) * .1); g.bindVertexArray(b.a); g.drawArrays(g.TRIANGLES, 0, b.n); const x = c.getContext("2d"); x.clearRect(0, 0, 224, 224); x.drawImage(cv, 0, 0) } }
   return { poe(c, q) { c.width = c.height = 224; if (!g && !inicia()) return; L.push({ c, q }) }, limpa() { L = [] }, liga() { if (!roda) { roda = true; requestAnimationFrame(quadro) } }, para() { roda = false } };
 })();
-</script><script>const VERSAO="2026-12-29-teste-m",PESO={"v": "?v=255148c4", "motor": 9550079, "porao": ["?v=ee62aced", 4985080], "festa": ["?v=29764a57", 12874632], "fuga": ["?v=79b33b28", 16770556], "recolhe": ["?v=73df31b7", 527632]};</script>
+</script><script>const VERSAO="2026-12-29-teste-n",PESO={"v": "?v=255148c4", "motor": 9550079, "porao": ["?v=ee62aced", 4985080], "festa": ["?v=29764a57", 12874632], "fuga": ["?v=79b33b28", 16770556], "recolhe": ["?v=73df31b7", 527632]};</script>
 <script>/* A TV da sala de video: capa da fase, depois um trecho do jogo. E a lousa atras, com as quatro horas. TVE.canal(i, fase, artista) / TVE.lousa(lista) */
 const TVE = (() => {
   const W = 480, H = 360, c = document.createElement("canvas"), x = c.getContext("2d", { alpha: false }); c.width = W; c.height = H;
@@ -521,7 +521,7 @@ const TVE = (() => {
   const HOR = [[1, .20, .05], [1, .12, .60], [.18, .48, 1], [1, .55, .2]], CAPA = 1.7;
   const pega = u => img[u] || (img[u] = CENA.imagem(u).then(async i => { try { return await createImageBitmap(i, { resizeWidth: 540, resizeHeight: Math.round(540 * i.height / i.width), resizeQuality: "medium" }) } catch (e) { return i } }).catch(() => { delete img[u] }));
   /* trechos: baixa um por vez, o da vez primeiro */
-  const video = n => { const o = clip[n] = clip[n] || {}; return o.p = o.p || fetch("tv/" + n + ".mp4?v=c84b8edc").then(r => { if (!r.ok) throw r.status; return r.blob() }).then(b => { const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.preload = "auto"; v.addEventListener("ended", () => { if (o === clip[f && f.kg]) { modo = "capa"; t0 = agora; sujo = true } }); v.src = URL.createObjectURL(b); v.load(); o.v = v }).catch(() => { o.p = null }) };
+  const video = n => { const o = clip[n] = clip[n] || {}; return o.p = o.p || fetch("tv/" + n + ".mp4?v=32576be8").then(r => { if (!r.ok) throw r.status; return r.blob() }).then(b => { const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.preload = "auto"; v.addEventListener("ended", () => { if (o === clip[f && f.kg]) { modo = "capa"; t0 = agora; sujo = true } }); v.src = URL.createObjectURL(b); v.load(); o.v = v }).catch(() => { o.p = null }) };
   async function adianta() { const L = FASES.map(z => z.kg), i = L.indexOf(f.kg); for (const d of [0, 1, 2, 3]) await video(L[(i + d) % 4]) }
   const urls = (z, a) => { const b = "palco/capas/", v = ".webp?v=4"; return [b + "fundo_" + (z.c === "sombras" ? "sombras_" + a : z.c) + v, b + z.c + "_" + a + v] };
   function canal(i, fase, quem) { quer = 1; const u = urls(fase, quem); if (i === k && quem === id) return; const nova = { i, fase, quem, u, ims: null }; Promise.all(u.map(pega)).then(r => { nova.ims = r }); troca = nova; for (const n in clip) clip[n].v && clip[n].v.pause() }
@@ -668,7 +668,7 @@ void main(){
   const visto = () => lista("arm-" + id), anim = (ms, f) => new Promise(r => { const t = performance.now(), eu = carga; const p = n => { if (eu !== carga) return r(); const k = Math.min(1, (n - t) / ms); f(k); k < 1 ? requestAnimationFrame(p) : r() }; requestAnimationFrame(p) }), sua = k => k * k * (3 - 2 * k);
   async function abre(quem) { const eu = ++carga; if (!g) faz(); id = quem; modo = "fechado"; item = -1; lente = 0; cv.style.opacity = 0; Object.assign(c, { foco: 0, porta: 0, liga: 0, sx: 0, sy: 0, z: 1 }); pinta(); const a = ARTISTAS[id];
     const F = document.fonts ? Promise.race([Promise.all(["40px Anton", '40px "Permanent Marker"', '40px "Pirata One"', "500 40px Barlow", "600 40px Barlow", '600 40px "Barlow Condensed"'].map(f => document.fonts.load(f, "Aãé0"))), new Promise(r => setTimeout(r, 1500))]) : 0;
-    let R; try { R = await Promise.all([pega("arm/" + id + ".webp?v=c84b8edc"), pega("arm/porta.webp?v=c84b8edc"), pega(a.retrato), pega(a.itens.find(i => i.id === ADES[id]).f), pega("arm/p_" + id + ".webp?v=c84b8edc"), F]) } catch (e) { if (eu === carga) { $("aT1").textContent = "O armário emperrou"; $("aT2").textContent = "A internet falhou. Volte e tente de novo." } return } if (eu !== carga) return;
+    let R; try { R = await Promise.all([pega("arm/" + id + ".webp?v=32576be8"), pega("arm/porta.webp?v=32576be8"), pega(a.retrato), pega(a.itens.find(i => i.id === ADES[id]).f), pega("arm/p_" + id + ".webp?v=32576be8"), F]) } catch (e) { if (eu === carga) { $("aT1").textContent = "O armário emperrou"; $("aT2").textContent = "A internet falhou. Volte e tente de novo." } return } if (eu !== carga) return;
     poe(0, R[0]); poe(1, frente(a, R[1], R[3])); poe(2, verso(a, R[4], R[2])); poe(3, R[1]); mede(); mira(); Object.assign(c, { x: m.x, y: m.y, z: 1.16, ex: m.ex }); if (!vivo) { vivo = true; ant = performance.now(); requestAnimationFrame(quadro) } cv.style.opacity = 1; setTimeout(() => { if (eu === carga) CENA.parado = true }, 420);
     await dormeA(520, eu); if (eu !== carga) return; SOM.toca("armario"); await anim(150, k => c.porta = .05 * k); if (eu !== carga) return; modo = "aberto"; mira(); pinta(); SOM.toca("porta"); setTimeout(() => { if (eu === carga) SOM.toca("luz") }, 430); let l0 = 0; anim(1350, k => c.porta = .05 + (Math.PI - .05) * (k < 1 ? 1 - Math.pow(1 - sua(k), 1.5) : 1)); await dormeA(330, eu); await anim(900, k => { if (id === "lipeh" || id === "mosca") c.liga = k < .16 ? .5 : k < .26 ? .08 : k < .4 ? .75 : k < .47 ? .2 : 1; else if (id === "prince") c.liga = [.0, .4, .05, .55, .15, .8, .3, 1, .7, 1][Math.min(9, k * 10 | 0)]; else c.liga = sua(k) }); if (eu === carga) { c.liga = 1; brilho = { t: 1.5 } } }
   const dormeA = ms => new Promise(r => setTimeout(r, ms));
@@ -684,7 +684,7 @@ void main(){
   function acha(x, y) { const [X, Y] = ponto(x, y), f = 26 / (base() * c.z); let r = -1, mm = 1e9; ARTISTAS[id].itens.forEach((t, i) => { const k = CX[id][t.id].map(v => v / P), ox = Math.max(0, f - (k[2] - k[0]) / 2) + .008, oy = Math.max(0, f - (k[3] - k[1]) / 2) + .008; if (X > k[0] - ox && X < k[2] + ox && Y > k[1] - oy && Y < k[3] + oy) { const d = (k[2] - k[0]) * (k[3] - k[1]) + Math.hypot(X - (k[0] + k[2]) / 2, Y - (k[1] + k[3]) / 2) * .05; if (d < mm) { mm = d; r = i } } }); return r }
   function liga() { const e = $("aC"); e.addEventListener("pointerdown", v => { dedo = { x: v.clientX, y: v.clientY, sx: m.sx, sy: m.sy, id: v.pointerId }; try { e.setPointerCapture(v.pointerId) } catch (x) { } }); e.addEventListener("pointermove", v => { if (dedo) { m.sx = Math.max(-.2, Math.min(.2, dedo.sx - (v.clientX - dedo.x) / W * .55)); m.sy = Math.max(-.14, Math.min(.14, dedo.sy - (v.clientY - dedo.y) / HH * .5)) } else if (v.pointerType === "mouse" && vivo) { m.sx = (v.clientX / innerWidth - .5) * .16; m.sy = (v.clientY / innerHeight - .5) * .10; e.style.cursor = modo !== "fechado" && acha(v.clientX, v.clientY) >= 0 ? "pointer" : "" } });
     const solta = v => { if (!dedo) return; const dx = v.clientX - dedo.x, dy = v.clientY - dedo.y; dedo = null; if (v.type === "pointercancel" || modo === "fechado") return; if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.2) { if (modo === "item") passa(dx < 0 ? 1 : -1); else if (!larga) { if (dx < 0 && modo === "aberto") vaiPorta(1); if (dx > 0 && modo === "porta") vaiPorta(0) } return } if (Math.hypot(dx, dy) > 14) return; if (modo === "porta") { const d = POR[id], [X, Y] = ponto(v.clientX, v.clientY), y = d.corte[1] + (Y - PY[0]) / (PY[1] - PY[0]) * d.corte[2] * 1.8656, n = X < H ? 0 : y < d.hist[1] - 20 ? 1 : y < d.notas[1] - 24 ? 2 : 3; lente = lente || !n ? 0 : n; SOM.toca(lente ? "luz" : "volta"); mira(); return } const i = acha(v.clientX, v.clientY); if (i >= 0 && i !== item) olha(i); else if (modo === "item") sai() }; e.addEventListener("pointerup", solta); e.addEventListener("pointercancel", solta); addEventListener("resize", () => { if (vivo) { mede(); mira(); pinta() } }) }
-  return { abre, fecha, liga, volta() { if (modo === "item") { sai(); return true } if (modo === "porta" && !larga) { vaiPorta(0); return true } return false }, tecla(d) { if (modo === "item") passa(d); else if (modo === "aberto") olha(d > 0 ? 0 : 7) }, prepara(x) { pega("arm/" + x + ".webp?v=c84b8edc").catch(() => { }); pega("arm/porta.webp?v=c84b8edc").catch(() => { }) }, olha, sai, vaiPorta, get estado() { return { modo, item, liga: c.liga, porta: c.porta, q, lento, z: c.z } } };
+  return { abre, fecha, liga, volta() { if (modo === "item") { sai(); return true } if (modo === "porta" && !larga) { vaiPorta(0); return true } return false }, tecla(d) { if (modo === "item") passa(d); else if (modo === "aberto") olha(d > 0 ? 0 : 7) }, prepara(x) { pega("arm/" + x + ".webp?v=32576be8").catch(() => { }); pega("arm/porta.webp?v=32576be8").catch(() => { }) }, olha, sai, vaiPorta, get estado() { return { modo, item, liga: c.liga, porta: c.porta, q, lento, z: c.z } } };
 })();
 </script><script>/* A sala de video: cada hora da noite e uma fita. A escolhida sai da pilha, entra no videocassete e a TV liga. A luz da sala e a propria imagem da TV.
    Medidas em "unidades da sala": o desenho do Blender com 2000 de altura e o centro em x = 1050. */
@@ -798,7 +798,7 @@ void main(){if(uM==0){float t=texture(tO,u).r;o=vec4(uCo.rgb*t,t*.0);}else if(uM
   }
   /* a folha larga e para computador; no celular vai so o meio, mais nitido e leve */
   let carga = null; const larguras = () => { const w = innerWidth, h = innerHeight; return w >= 760 || w / h > .72 ? ["larga", 3800] : ["meio", 1500] };
-  function prepara() { const [n] = larguras(); return Promise.all([pega("fitas/" + n + "_a.webp?v=c84b8edc"), pega("fitas/" + n + "_b.webp?v=c84b8edc"), pega("fitas/fitas.webp?v=c84b8edc")]) }
+  function prepara() { const [n] = larguras(); return Promise.all([pega("fitas/" + n + "_a.webp?v=32576be8"), pega("fitas/" + n + "_b.webp?v=32576be8"), pega("fitas/fitas.webp?v=32576be8")]) }
   async function abre(espera) {
     if (falha) return; const meu = ++eu; $("noite").classList.add("vcr"); zoom = null; let R; try { if (!g) faz(); R = await prepara() } catch (e) { console.warn("fitas", e && e.message); if (meu === eu) morre(); return } if (meu !== eu) return;
     const [n, l] = larguras(); if (T.qual !== n) { for (const k of ["a", "b"]) T[k] && g.deleteTexture(T[k]); T.a = tex(R[0], false, true); T.b = tex(R[1], false, true); T.larg = l; T.qual = n } if (!T.f) { T.f = tex(R[2], true, false); T.selo = tex(sel, true, true) }
@@ -819,7 +819,7 @@ const Q = new URLSearchParams(location.search), ORDEM = ["torres", "prince", "mo
 
 /* ================= a noite ================= */
 const FASES = [
-  { id: "rockstar", h: "23h", rel: 23, n: "Os telhados", f: "Rockstar", d: "Pule na batida até chegar no palco.", ir: "jogos/porao/", c: "porao", k: "#d6330f", kg: "porao" },
+  { id: "rockstar", h: "23h", rel: 23, n: "Os telhados", f: "Rockstar", d: "Pule na batida até chegar no palco.", ir: "jogos/porao/", c: "telhados", k: "#d6330f", kg: "porao" },
   { id: "festa", h: "01h", rel: 25, n: "A festa", f: "Festa Privada", d: "Monte a mesa e lote a casa.", ir: "jogos/festa/", c: "festa", k: "#e0218c", kg: "festa" },
   { id: "sombras", h: "03h", rel: 27, n: "A fuga", f: "Sombras", d: "Apague o farol e suma.", ir: "jogos/fuga/", c: "sombras", k: "#2f86e0", kg: "fuga" },
   { id: "consequencias", h: "06h", rel: 30, n: "O recolhe", f: "Consequências do Trap", d: "Pegue o que é seu e chegue na HUB.", ir: "jogos/recolhe/", c: "laje", k: "#ff9440", kg: "recolhe" }];
@@ -917,7 +917,7 @@ let comecou = false; async function comeca() { if (comecou || tela !== "titulo")
 $("titulo").onclick = comeca; addEventListener("pointerdown", () => { if (tela !== "titulo" && tela !== "boot") SOM.abre() }, { passive: true });
 (async () => {
   const direto = Q.get("noite") || ((Q.has("de") || Q.has("em")) && EU); if (direto && ARTISTAS[direto]) { EU = direto; por("ne-personagem", EU) } const t0 = performance.now(), CP = $("cg").firstChild; if (!direto) (CP.decode ? CP.decode().catch(() => { }) : dorme(0)).then(async () => { await dorme(Math.max(0, 1500 - (performance.now() - t0))); $("boot").classList.add("capa"); CP.t = performance.now() });
-  try { CENA.v = "?v=c84b8edc"; await CENA.abre($("cena"), "cena/", p => $("bB").style.transform = `scaleX(${p})`) } catch (e) { console.error(e); $("falha").style.display = "block"; $("flT").textContent = "A escola não abriu neste aparelho. Motivo: " + String(e && e.message || e).slice(0, 140); return }
+  try { CENA.v = "?v=32576be8"; await CENA.abre($("cena"), "cena/", p => $("bB").style.transform = `scaleX(${p})`) } catch (e) { console.error(e); $("falha").style.display = "block"; $("flT").textContent = "A escola não abriu neste aparelho. Motivo: " + String(e && e.message || e).slice(0, 140); return }
   CENA.S.eu = EU || "torres"; await Promise.race([Promise.all(ORDEM.map(id => CENA.poeGente(id, "gira/" + id, GIRA[id]).catch(() => { }))), dorme(6000)]); $("bB").style.transform = "scaleX(1)"; if (document.fonts) await Promise.race([Promise.all(['64px "Permanent Marker"', "64px Anton", '64px "Pirata One"'].map(f => document.fonts.load(f, "Aãéh03"))).then(() => document.fonts.ready), dorme(1500)]);
   ORDEM.forEach(id => CENA.imagem(ARTISTAS[id].retrato).catch(() => { }));
   if (direto) { mostra("noite", 0); $("boot").classList.remove("on"); if (Q.get("novo")) salva("Salvo no cartão"); history.replaceState(null, "", location.pathname) ; const liga = () => { SOM.abre(); SOM.vol = VOLS[+le("ne-op-som", "0")][1]; if (tela === "noite") SOM.musica(porta, 1); removeEventListener("pointerdown", liga) }; addEventListener("pointerdown", liga); return }

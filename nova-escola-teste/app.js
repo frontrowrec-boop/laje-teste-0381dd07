@@ -6,7 +6,7 @@ const Q = new URLSearchParams(location.search), ORDEM = ["torres", "prince", "mo
 
 /* ================= a noite ================= */
 const FASES = [
-  { id: "rockstar", h: "23h", rel: 23, n: "Os telhados", f: "Rockstar", d: "Pule na batida até chegar no palco.", ir: "jogos/porao/", c: "porao", k: "#d6330f", kg: "porao" },
+  { id: "rockstar", h: "23h", rel: 23, n: "Os telhados", f: "Rockstar", d: "Pule na batida até chegar no palco.", ir: "jogos/porao/", c: "telhados", k: "#d6330f", kg: "porao" },
   { id: "festa", h: "01h", rel: 25, n: "A festa", f: "Festa Privada", d: "Monte a mesa e lote a casa.", ir: "jogos/festa/", c: "festa", k: "#e0218c", kg: "festa" },
   { id: "sombras", h: "03h", rel: 27, n: "A fuga", f: "Sombras", d: "Apague o farol e suma.", ir: "jogos/fuga/", c: "sombras", k: "#2f86e0", kg: "fuga" },
   { id: "consequencias", h: "06h", rel: 30, n: "O recolhe", f: "Consequências do Trap", d: "Pegue o que é seu e chegue na HUB.", ir: "jogos/recolhe/", c: "laje", k: "#ff9440", kg: "recolhe" }];
@@ -104,7 +104,7 @@ let comecou = false; async function comeca() { if (comecou || tela !== "titulo")
 $("titulo").onclick = comeca; addEventListener("pointerdown", () => { if (tela !== "titulo" && tela !== "boot") SOM.abre() }, { passive: true });
 (async () => {
   const direto = Q.get("noite") || ((Q.has("de") || Q.has("em")) && EU); if (direto && ARTISTAS[direto]) { EU = direto; por("ne-personagem", EU) } const t0 = performance.now(), CP = $("cg").firstChild; if (!direto) (CP.decode ? CP.decode().catch(() => { }) : dorme(0)).then(async () => { await dorme(Math.max(0, 1500 - (performance.now() - t0))); $("boot").classList.add("capa"); CP.t = performance.now() });
-  try { CENA.v = "?v=c84b8edc"; await CENA.abre($("cena"), "cena/", p => $("bB").style.transform = `scaleX(${p})`) } catch (e) { console.error(e); $("falha").style.display = "block"; $("flT").textContent = "A escola não abriu neste aparelho. Motivo: " + String(e && e.message || e).slice(0, 140); return }
+  try { CENA.v = "?v=32576be8"; await CENA.abre($("cena"), "cena/", p => $("bB").style.transform = `scaleX(${p})`) } catch (e) { console.error(e); $("falha").style.display = "block"; $("flT").textContent = "A escola não abriu neste aparelho. Motivo: " + String(e && e.message || e).slice(0, 140); return }
   CENA.S.eu = EU || "torres"; await Promise.race([Promise.all(ORDEM.map(id => CENA.poeGente(id, "gira/" + id, GIRA[id]).catch(() => { }))), dorme(6000)]); $("bB").style.transform = "scaleX(1)"; if (document.fonts) await Promise.race([Promise.all(['64px "Permanent Marker"', "64px Anton", '64px "Pirata One"'].map(f => document.fonts.load(f, "Aãéh03"))).then(() => document.fonts.ready), dorme(1500)]);
   ORDEM.forEach(id => CENA.imagem(ARTISTAS[id].retrato).catch(() => { }));
   if (direto) { mostra("noite", 0); $("boot").classList.remove("on"); if (Q.get("novo")) salva("Salvo no cartão"); history.replaceState(null, "", location.pathname) ; const liga = () => { SOM.abre(); SOM.vol = VOLS[+le("ne-op-som", "0")][1]; if (tela === "noite") SOM.musica(porta, 1); removeEventListener("pointerdown", liga) }; addEventListener("pointerdown", liga); return }

@@ -110,7 +110,7 @@ void main(){if(uM==0){float t=texture(tO,u).r;o=vec4(uCo.rgb*t,t*.0);}else if(uM
   }
   /* a folha larga e para computador; no celular vai so o meio, mais nitido e leve */
   let carga = null; const larguras = () => { const w = innerWidth, h = innerHeight; return w >= 760 || w / h > .72 ? ["larga", 3800] : ["meio", 1500] };
-  function prepara() { const [n] = larguras(); return Promise.all([pega("fitas/" + n + "_a.webp?v=c84b8edc"), pega("fitas/" + n + "_b.webp?v=c84b8edc"), pega("fitas/fitas.webp?v=c84b8edc")]) }
+  function prepara() { const [n] = larguras(); return Promise.all([pega("fitas/" + n + "_a.webp?v=32576be8"), pega("fitas/" + n + "_b.webp?v=32576be8"), pega("fitas/fitas.webp?v=32576be8")]) }
   async function abre(espera) {
     if (falha) return; const meu = ++eu; $("noite").classList.add("vcr"); zoom = null; let R; try { if (!g) faz(); R = await prepara() } catch (e) { console.warn("fitas", e && e.message); if (meu === eu) morre(); return } if (meu !== eu) return;
     const [n, l] = larguras(); if (T.qual !== n) { for (const k of ["a", "b"]) T[k] && g.deleteTexture(T[k]); T.a = tex(R[0], false, true); T.b = tex(R[1], false, true); T.larg = l; T.qual = n } if (!T.f) { T.f = tex(R[2], true, false); T.selo = tex(sel, true, true) }

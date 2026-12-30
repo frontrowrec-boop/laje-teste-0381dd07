@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Barlow:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link href="noite.css?v=ed8e51d9" rel="stylesheet">
+<link href="noite.css?v=73df31b7" rel="stylesheet">
 <style>
 :root{--o:#ff4300;--tinta:#140702;--cl:#fbf6ee;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -109,7 +109,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 <div id="app">
   <section class="abre" id="ini">
     <h1>O recolhe</h1>
-    <p class="sub" id="sub"><b>Consequências do Trap.</b> Pegue o que é seu e chegue no QG. Os fãs vêm atrás.</p>
+    <p class="sub" id="sub"><b>Consequências do Trap.</b> Pegue o que é seu e chegue na HUB. Os fãs vêm atrás.</p>
     <p id="tec">No computador: setas andam, espaço pula, E usa o poder.</p>
     <div class="caras" id="quem" role="group" aria-label="Quem joga"></div>
     <button class="larg" id="go" disabled><i id="bar"></i><b id="txt">Carregando</b></button>
@@ -121,7 +121,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
     <button class="larg" id="sol">Ver o sol nascer</button>
     <div class="fios"><button id="de">De novo</button><button id="outro">Trocar</button></div>
   </section>
-  <section id="finalT" class="off" aria-label="O final, na laje do QG">
+  <section id="finalT" class="off" aria-label="O final, na laje da HUB">
     <video id="fv" playsinline webkit-playsinline preload="none"></video><canvas id="ffoto"></canvas><i id="fluz"></i><canvas id="ftr"></canvas>
     <div id="fleg" role="status"></div>
     <div id="fvisor"><i class="q"></i><i class="foco"></i><p id="fdica" role="status">Espera eles se ajeitarem</p><button id="fclique" aria-label="Tirar a foto"></button></div>
@@ -212,7 +212,7 @@ const NOITE=(()=>{const H=["23h","01h","03h","06h"],DE=[0,33.33,66.66,90],ATE=[3
 </script><script>/* Tela de carregamento dos quatro jogos: uma ilustracao por hora, com a luz mexendo, e a mesma barra. A arte sai de arte/carrega */
 (() => {
   const K = window.JOGO, app = document.getElementById("app"); let a = document.getElementById("abre");
-  const LUZ = { porao: '<i class="pu" style="left:14%;top:21%;width:46%;--c:255,86,40"></i><i class="pu b" style="left:72%;top:23%;width:50%;--c:255,110,50"></i><i class="pu" style="left:93%;top:22%;width:40%;--c:255,60,60"></i><u></u>',
+  const LUZ = { porao: '<i class="pu len" style="left:97%;top:24%;width:80%;--c:255,190,130"></i><i class="pu b" style="left:39%;top:83.5%;width:22%;--c:170,190,255"></i><i class="pu" style="left:65%;top:87.5%;width:16%;--c:170,190,255"></i>',
     festa: '<i class="pu" style="left:12%;top:19%;width:52%;--c:255,70,190"></i><i class="pu b" style="left:70%;top:16%;width:60%;--c:150,205,255"></i><i class="pu c" style="left:92%;top:36%;width:62%;--c:200,70,255"></i><s></s>',
     fuga: '<i class="si" style="left:54%;top:14.4%;width:46%;--c:60,120,255"></i><i class="si b" style="left:61%;top:14%;width:52%;--c:255,40,50"></i><i class="fa" style="left:77%;top:58%;width:30%;--c:255,238,190"></i><i class="fa" style="left:44%;top:47%;width:26%;--c:255,226,160"></i>',
     recolhe: '<i class="pu len" style="left:24%;top:23%;width:80%;--c:255,190,90"></i>' + [[8, 62, 0], [30, 48, 1.4], [52, 68, .7], [70, 44, 2.1], [90, 58, 2.9], [42, 34, 3.4]].map(([x, y, d]) => `<b style="left:${x}%;top:${y}%;animation-delay:-${d}s"></b>`).join("") };
@@ -221,7 +221,7 @@ const NOITE=(()=>{const H=["23h","01h","03h","06h"],DE=[0,33.33,66.66,90],ATE=[3
     const D = ["Stream, cachê e merch: tudo isso é seu.", "Contrato ruim não se assina. Pule por cima.", "Os fãs só querem uma selfie. Corra.", "Caiu em cima do carrão? Ele vira trampolim."], $ = i => document.getElementById(i); let n = 0; $("truque").textContent = D[0]; const gira = setInterval(() => $("truque").textContent = D[++n % D.length], 3400);
     const ve = () => { const go = $("go"), p = parseFloat($("bar").style.width) || 0; if (!go.disabled) { const ok = !/Tentar/.test($("txt").textContent); clearInterval(gira); ob.disconnect(); if (ok) { $("esp").textContent = "Pode correr"; $("pct").textContent = "100%"; $("carga").style.transform = "scaleX(1)" } setTimeout(() => a.classList.add("off"), ok ? 350 : 0); return } $("esp").textContent = p < 94 ? "Contando as notas" : "Ligando o motor"; $("pct").textContent = (p | 0) + "%"; $("carga").style.transform = `scaleX(${p / 100})` };
     const ob = new MutationObserver(ve); addEventListener("DOMContentLoaded", () => { ob.observe($("go"), { attributes: true, childList: true, subtree: true, characterData: true }); ve() }) }
-  const f = "../carga/" + K + ".webp?v=2d7acfe7", q = document.createElement("div"), fu = document.createElement("div"); fu.className = "cFu"; fu.style.backgroundImage = `url(${f})`; q.className = "cArte"; const im = document.getElementById("capa"); im.src = f; a.prepend(fu, q); q.append(im); q.insertAdjacentHTML("beforeend", LUZ[K]); q.style.setProperty("--arte", `url(${f})`)
+  const f = "../carga/" + K + ".webp?v=cf0e48f8", q = document.createElement("div"), fu = document.createElement("div"); fu.className = "cFu"; fu.style.backgroundImage = `url(${f})`; q.className = "cArte"; const im = document.getElementById("capa"); im.src = f; a.prepend(fu, q); q.append(im); q.insertAdjacentHTML("beforeend", LUZ[K]); q.style.setProperty("--arte", `url(${f})`)
 })();
 </script>
 <script>
@@ -276,16 +276,16 @@ async function abre(z) {
   await script("https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"); return pako.ungzip(z)
 }
 </script>
-<script src="final.js?v=ed8e51d9"></script>
+<script src="final.js?v=73df31b7"></script>
 <script>
 (async () => {
-  const TAM = {"z":9550079,"index.pck":527616,"index.wasm":32012415};
+  const TAM = {"z":9550079,"index.pck":527632,"index.wasm":32012415};
   try {
     diz("Baixando 0%", 0);
     etapa = "aparelho"; if (typeof WebAssembly !== "object") throw Error("sem WebAssembly");
     if (!document.createElement("canvas").getContext("webgl2")) throw Error("sem WebGL 2");
     etapa = "baixar o motor"; const z = await baixa("motor.bin", TAM.z, 0, 88);
-    etapa = "baixar o jogo"; const jogo = await baixa("jogo.bin?v=ed8e51d9", TAM["index.pck"], 88, 92);
+    etapa = "baixar o jogo"; const jogo = await baixa("jogo.bin?v=73df31b7", TAM["index.pck"], 88, 92);
     etapa = "abrir o motor"; diz("Abrindo", 94); const motor = await abre(z);
     etapa = "ligar o motor"; diz("Ligando", 97); await script("../motor/motor.js?v=255148c4");
     const f0 = window.fetch.bind(window); window.fetch = async (u, o) => { const s = String(u && u.url || u); return /index\.wasm/.test(s) ? new Response(motor, { headers: { "Content-Type": "application/wasm" } }) : /index\.pck/.test(s) ? new Response(jogo) : f0(u, o) };

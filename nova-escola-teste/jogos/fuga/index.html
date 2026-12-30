@@ -208,7 +208,7 @@ const NOITE=(()=>{const H=["23h","01h","03h","06h"],DE=[0,33.33,66.66,90],ATE=[3
 </script><script>/* Tela de carregamento dos quatro jogos: uma ilustracao por hora, com a luz mexendo, e a mesma barra. A arte sai de arte/carrega */
 (() => {
   const K = window.JOGO, app = document.getElementById("app"); let a = document.getElementById("abre");
-  const LUZ = { porao: '<i class="pu" style="left:14%;top:21%;width:46%;--c:255,86,40"></i><i class="pu b" style="left:72%;top:23%;width:50%;--c:255,110,50"></i><i class="pu" style="left:93%;top:22%;width:40%;--c:255,60,60"></i><u></u>',
+  const LUZ = { porao: '<i class="pu len" style="left:97%;top:24%;width:80%;--c:255,190,130"></i><i class="pu b" style="left:39%;top:83.5%;width:22%;--c:170,190,255"></i><i class="pu" style="left:65%;top:87.5%;width:16%;--c:170,190,255"></i>',
     festa: '<i class="pu" style="left:12%;top:19%;width:52%;--c:255,70,190"></i><i class="pu b" style="left:70%;top:16%;width:60%;--c:150,205,255"></i><i class="pu c" style="left:92%;top:36%;width:62%;--c:200,70,255"></i><s></s>',
     fuga: '<i class="si" style="left:54%;top:14.4%;width:46%;--c:60,120,255"></i><i class="si b" style="left:61%;top:14%;width:52%;--c:255,40,50"></i><i class="fa" style="left:77%;top:58%;width:30%;--c:255,238,190"></i><i class="fa" style="left:44%;top:47%;width:26%;--c:255,226,160"></i>',
     recolhe: '<i class="pu len" style="left:24%;top:23%;width:80%;--c:255,190,90"></i>' + [[8, 62, 0], [30, 48, 1.4], [52, 68, .7], [70, 44, 2.1], [90, 58, 2.9], [42, 34, 3.4]].map(([x, y, d]) => `<b style="left:${x}%;top:${y}%;animation-delay:-${d}s"></b>`).join("") };
@@ -217,7 +217,7 @@ const NOITE=(()=>{const H=["23h","01h","03h","06h"],DE=[0,33.33,66.66,90],ATE=[3
     const D = ["Stream, cachê e merch: tudo isso é seu.", "Contrato ruim não se assina. Pule por cima.", "Os fãs só querem uma selfie. Corra.", "Caiu em cima do carrão? Ele vira trampolim."], $ = i => document.getElementById(i); let n = 0; $("truque").textContent = D[0]; const gira = setInterval(() => $("truque").textContent = D[++n % D.length], 3400);
     const ve = () => { const go = $("go"), p = parseFloat($("bar").style.width) || 0; if (!go.disabled) { const ok = !/Tentar/.test($("txt").textContent); clearInterval(gira); ob.disconnect(); if (ok) { $("esp").textContent = "Pode correr"; $("pct").textContent = "100%"; $("carga").style.transform = "scaleX(1)" } setTimeout(() => a.classList.add("off"), ok ? 350 : 0); return } $("esp").textContent = p < 94 ? "Contando as notas" : "Ligando o motor"; $("pct").textContent = (p | 0) + "%"; $("carga").style.transform = `scaleX(${p / 100})` };
     const ob = new MutationObserver(ve); addEventListener("DOMContentLoaded", () => { ob.observe($("go"), { attributes: true, childList: true, subtree: true, characterData: true }); ve() }) }
-  const f = "../carga/" + K + ".webp?v=2d7acfe7", q = document.createElement("div"), fu = document.createElement("div"); fu.className = "cFu"; fu.style.backgroundImage = `url(${f})`; q.className = "cArte"; const im = document.getElementById("capa"); im.src = f; a.prepend(fu, q); q.append(im); q.insertAdjacentHTML("beforeend", LUZ[K]); q.style.setProperty("--arte", `url(${f})`)
+  const f = "../carga/" + K + ".webp?v=cf0e48f8", q = document.createElement("div"), fu = document.createElement("div"); fu.className = "cFu"; fu.style.backgroundImage = `url(${f})`; q.className = "cArte"; const im = document.getElementById("capa"); im.src = f; a.prepend(fu, q); q.append(im); q.insertAdjacentHTML("beforeend", LUZ[K]); q.style.setProperty("--arte", `url(${f})`)
 })();
 </script>
 <script>
@@ -285,7 +285,7 @@ function fim(r) {
   $("rE").textContent = String(r.escuro).replace(".", ",") + " s"; $("rN").textContent = r.letras; $("rB").textContent = r.batidas; $("rD").textContent = String(Math.round(r.metros / 100) / 10).replace(".", ",") + " km"; $("suv").className = !antes && temSUV() ? "on" : ""; $("res").classList.remove("off"); NOITE.anda(r.fugiu ? 1 : 0);
   const d = setInterval(() => { if (estado !== "fim") return clearInterval(d); mus.volume = Math.max(0, mus.volume - .03); if (mus.volume <= .01) { mus.pause(); clearInterval(d) } }, 60)
 }
-$("segue").onclick = () => nePonte({ src: "../fumaca.mp4?v=1", vai: "../recolhe/", leg: [[0.5, 1.9, "A sirene foi embora."], [2.15, 6, "<b>Torres</b> Vou na frente. Encontro vocês no QG."], [8.9, 11.25, "<b>Prince</b> Esse aqui é dos fortes."]] });
+$("segue").onclick = () => nePonte({ src: "../fumaca.mp4?v=1", vai: "../recolhe/", leg: [[0.5, 1.9, "A sirene foi embora."], [2.15, 6, "<b>Torres</b> Vou na frente. Encontro vocês na HUB."], [8.9, 11.25, "<b>Prince</b> Esse aqui é dos fortes."]] });
 let volta = false; document.addEventListener("visibilitychange", () => { if (document.hidden) { volta = !mus.paused; mus.pause(); ctxs.forEach(c => c.suspend().catch(() => { })) } else { if (volta) { acorda(); mus.play().catch(() => { }) } if (estado === "vitrine") vid.play().catch(() => { }) } });
 addEventListener("pointerdown", () => { if (estado === "corre") acorda(); if (vid.paused && estado === "vitrine") vid.play().catch(() => { }) }, { passive: true, capture: true }); addEventListener("contextmenu", e => e.preventDefault());
 /* carrega por etapas, com plano B em cada uma, e conta na tela o que falhou */

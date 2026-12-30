@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Press+Start+2P&family=Barlow:wght@500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
-<link href="noite.css?v=73df31b7" rel="stylesheet">
+<link href="noite.css?v=e2353b52" rel="stylesheet">
 <style>
 :root{--o:#ff4300;--tinta:#140702;--cl:#fbf6ee;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -58,6 +58,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @media(max-height:700px){#ffim .alto{top:calc(var(--ft) + 18px)}#ffim .dia{font-size:42px;margin-bottom:9px}#fmoeda{bottom:calc(var(--fb) + 132px)}#fprev{height:36vh}}
 @media(prefers-reduced-motion:reduce){.foto #ffoto,.pronto #fclique,.visor #fv{animation:none}.foto #fluz{animation-duration:.3s}}
 @media(min-aspect-ratio:9/16){.visor #fv,.foto #ffoto{object-fit:cover;object-position:50% 62%}#fvisor .q{height:100%}#fvisor .foco{top:59%}}
+#finalT .dia{pointer-events:none}#fmoeda{z-index:6}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Barlow+Condensed:wght@600;700&display=swap"><style>/* As telas dos quatro jogos com a mesma chapa dos menus da escola. Vem por cima do noite.css e do estilo de cada pagina */
 :root{--got:"Pirata One","Old English Text MT",serif;--cor:"Barlow Condensed","Arial Narrow",system-ui,sans-serif}
@@ -221,13 +222,15 @@ const NOITE=(()=>{const H=["23h","01h","03h","06h"],DE=[0,33.33,66.66,90],ATE=[3
     const D = ["Stream, cachê e merch: tudo isso é seu.", "Contrato ruim não se assina. Pule por cima.", "Os fãs só querem uma selfie. Corra.", "Caiu em cima do carrão? Ele vira trampolim."], $ = i => document.getElementById(i); let n = 0; $("truque").textContent = D[0]; const gira = setInterval(() => $("truque").textContent = D[++n % D.length], 3400);
     const ve = () => { const go = $("go"), p = parseFloat($("bar").style.width) || 0; if (!go.disabled) { const ok = !/Tentar/.test($("txt").textContent); clearInterval(gira); ob.disconnect(); if (ok) { $("esp").textContent = "Pode correr"; $("pct").textContent = "100%"; $("carga").style.transform = "scaleX(1)" } setTimeout(() => a.classList.add("off"), ok ? 350 : 0); return } $("esp").textContent = p < 94 ? "Contando as notas" : "Ligando o motor"; $("pct").textContent = (p | 0) + "%"; $("carga").style.transform = `scaleX(${p / 100})` };
     const ob = new MutationObserver(ve); addEventListener("DOMContentLoaded", () => { ob.observe($("go"), { attributes: true, childList: true, subtree: true, characterData: true }); ve() }) }
-  const f = "../carga/" + K + ".webp?v=32576be8", q = document.createElement("div"), fu = document.createElement("div"); fu.className = "cFu"; fu.style.backgroundImage = `url(${f})`; q.className = "cArte"; const im = document.getElementById("capa"); im.src = f; a.prepend(fu, q); q.append(im); q.insertAdjacentHTML("beforeend", LUZ[K]); q.style.setProperty("--arte", `url(${f})`)
+  const f = "../carga/" + K + ".webp?v=72a23a87", q = document.createElement("div"), fu = document.createElement("div"); fu.className = "cFu"; fu.style.backgroundImage = `url(${f})`; q.className = "cArte"; const im = document.getElementById("capa"); im.src = f; a.prepend(fu, q); q.append(im); q.insertAdjacentHTML("beforeend", LUZ[K]); q.style.setProperty("--arte", `url(${f})`)
 })();
 </script>
 <script>
 "use strict";
 const $ = i => document.getElementById(i), lim = (x, a, b) => Math.max(a, Math.min(b, x)), le = (k, d) => { try { return localStorage.getItem(k) || d } catch (e) { return d } };
-const GENTE = { prince: "PrinceTheRich", lipeh: "MC Lipeh", lazzaro: "Lazzaro", mosca: "m0sca" }; if (le("ne-ficha")) GENTE.torres = "Torres";
+const GENTE = { prince: "PrinceTheRich", lipeh: "MC Lipeh", lazzaro: "Lazzaro", mosca: "m0sca" }; /* o Torres so entra para quem terminou com os tres que cantam a faixa (m0sca nao conta) e pegou a ficha na laje */
+const temTrio = () => { try { const f = JSON.parse(le("ne-consequencias") || "[]"); return ["lazzaro", "prince", "lipeh"].every(x => f.includes(x)) } catch (e) { return false } };
+if (le("ne-ficha") && temTrio()) GENTE.torres = "Torres";
 let EU = GENTE[le("ne-personagem")] ? le("ne-personagem") : "prince", jogando = false, alvo = 1, musId = "", ULT = null, rever = false;
 const mus = $("mus"); mus.preservesPitch = false; mus.webkitPreservesPitch = false; NOITE.regua(3);
 /* o som do jogo so acorda com um toque: guarda os contextos para acordar no botao */
@@ -276,7 +279,7 @@ async function abre(z) {
   await script("https://cdnjs.cloudflare.com/ajax/libs/pako/2.1.0/pako.min.js"); return pako.ungzip(z)
 }
 </script>
-<script src="final.js?v=73df31b7"></script>
+<script src="final.js?v=e2353b52"></script>
 <script>
 (async () => {
   const TAM = {"z":9550079,"index.pck":527632,"index.wasm":32012415};
@@ -285,7 +288,7 @@ async function abre(z) {
     etapa = "aparelho"; if (typeof WebAssembly !== "object") throw Error("sem WebAssembly");
     if (!document.createElement("canvas").getContext("webgl2")) throw Error("sem WebGL 2");
     etapa = "baixar o motor"; const z = await baixa("motor.bin", TAM.z, 0, 88);
-    etapa = "baixar o jogo"; const jogo = await baixa("jogo.bin?v=73df31b7", TAM["index.pck"], 88, 92);
+    etapa = "baixar o jogo"; const jogo = await baixa("jogo.bin?v=e2353b52", TAM["index.pck"], 88, 92);
     etapa = "abrir o motor"; diz("Abrindo", 94); const motor = await abre(z);
     etapa = "ligar o motor"; diz("Ligando", 97); await script("../motor/motor.js?v=255148c4");
     const f0 = window.fetch.bind(window); window.fetch = async (u, o) => { const s = String(u && u.url || u); return /index\.wasm/.test(s) ? new Response(motor, { headers: { "Content-Type": "application/wasm" } }) : /index\.pck/.test(s) ? new Response(jogo) : f0(u, o) };
